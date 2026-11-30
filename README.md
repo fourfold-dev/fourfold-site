@@ -23,6 +23,7 @@ npm run dev
   npm run lint
 ```
 
-  `format` makes the code style identical for everyone, so PRs only show real changes.
+`format` makes the code style identical for everyone, so PRs only show real changes.
+
 - Empty folders contain a `.gitkeep` file so Git keeps them.
   When you add the first real file to a folder, delete its `.gitkeep`.
