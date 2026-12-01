@@ -12,6 +12,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "typecheck": "tsc -b"
   },
   "dependencies": {
