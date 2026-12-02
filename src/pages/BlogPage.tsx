@@ -15,6 +15,13 @@ export default function BlogPage() {
             </Link>
           </h2>
           <p>{post.description}</p>
+          <p>
+            <Link to="/team/$slug" params={{ slug: post.author }}>
+              {post.author}
+            </Link>
+            {' · '}
+            <time dateTime={post.date}>{post.date}</time>
+          </p>
         </article>
       ))}
     </section>
