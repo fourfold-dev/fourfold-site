@@ -9,10 +9,17 @@ export default function PostPage() {
   const post = posts.find((post) => post.slug === slug)
 
   if (!post) return <NotFoundPage />
+  const wordCount = post.body.join(' ').match(/\S+/g)?.length ?? 0
+  const readingMinutes = Math.max(1, Math.ceil(wordCount / 200))
 
   return (
     <article>
       <h1>{post.title}</h1>
+      <p>
+        <time dateTime={post.date}>{post.date}</time>
+        {' · '}
+        {readingMinutes} دقیقه مطالعه
+      </p>
       {post.body.map((paragraph, index) => (
         <p key={index}>{paragraph}</p>
       ))}
