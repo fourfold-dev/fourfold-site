@@ -1,4 +1,4 @@
-import { getRouteApi } from '@tanstack/react-router'
+import { getRouteApi, Link } from '@tanstack/react-router'
 import { posts } from '../data/posts'
 import NotFoundPage from './NotFoundPage'
 
@@ -16,6 +16,10 @@ export default function PostPage() {
     <article>
       <h1>{post.title}</h1>
       <p>
+        <Link to="/team/$slug" params={{ slug: post.author }}>
+          {post.author}
+        </Link>
+        {' · '}
         <time dateTime={post.date}>{post.date}</time>
         {' · '}
         {readingMinutes} دقیقه مطالعه
