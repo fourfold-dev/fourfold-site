@@ -1,0 +1,45 @@
+[
+  {
+    "id": "team-site",
+    "title": "Fourfold",
+    "subtitle": "our team website",
+    "description": "one shared codebase for four members' resumes, projects and blog posts.",
+    "problem": "Four people needed four resumes, and the easy way — four separate pages — would drift apart in look and content within a week.",
+    "solution": "We built one site from one shared data source. Members, projects and posts live in JSON files, and only one folder in the code is allowed to fetch them; every page, including each member's resume, is built from that data by slug. A shared set of design tokens and components keeps every page consistent. We split the work by parts of the site — home and shared layout, members and resumes, projects and deployment, blog and search — and every change goes through a reviewed pull request with automatic checks.",
+    "learned": [
+      "Agreeing on the data types on day one let everyone work in parallel without waiting for each other.",
+      "JSON files are not checked by TypeScript, so we added a test that validates our data in CI.",
+      "Putting filter state in the URL made Back, refresh and sharing work for free.",
+      "A red CI that blocks merges is annoying for a day and a relief for a week."
+    ],
+    "tags": ["React", "TypeScript", "Vite", "Router", "Docker", "CSS"],
+    "collaborators": ["fatemeh", "hamed", "rozhin", "shayan"],
+    "liveUrl": "https://fourfold-site.vercel.app/",
+    "repoUrl": "https://github.com/fourfold-dev/fourfold-site",
+    "kind": "Team project",
+    "date": "2026-11",
+    "duration": "2 weeks"
+  },
+  {
+    "id": "grocery-shop",
+    "title": "Big-O",
+    "subtitle": "a Persian grocery shop",
+    "description": "A Persian right-to-left grocery shop built during the Hamrah-e Avval frontend bootcamp.",
+    "problem": "Frontend concepts like components, state, routing, data loading and deployment are easy to forget when they are learned one by one from examples. The Hamrah-e Avval frontend bootcamp asked us to learn them together by building one real project, a grocery shop, week after week.",
+    "solution": "I built the shop as a Persian right-to-left React and TypeScript app and added one new concept each week: components and shared state for the cart and theme, routes with filters kept in the URL, a data layer that is the only code allowed to fetch, a responsive and accessible layout, and finally shipping it with Docker, a GitHub Actions pipeline and a live Vercel site.",
+    "learned": [
+      "State that belongs in the URL, like the price sort, should live there: then refresh, Back and sharing a link all work without extra code.",
+      "Keeping every fetch in one folder is not enough if several components ask for the same data: checking the network tab showed each JSON file loaded twice.",
+      "Vite reads environment variables at build time, so a Docker build that ignores .env files needs the API address set inside the Dockerfile.",
+      "Content that appears after data loads pushes the page around: Lighthouse measured this as a layout shift and held Performance at 77 until space is reserved for it.",
+      "An AI assistant can sound sure and still be wrong: its changelog lines only became trustworthy after I made it check each one against the code."
+    ],
+    "tags": ["React", "TypeScript", "Vite", "Router", "Docker", "CSS"],
+    "collaborators": ["fatemeh"],
+    "liveUrl": "https://big-o-shop.vercel.app/",
+    "repoUrl": "https://github.com/FatemehTayebiSalar/big-o-shop",
+    "kind": "Gang of Forty",
+    "date": "2026-11",
+    "duration": "7 weeks"
+  }
+]
