@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router'
-import { posts } from '../data/posts'
+import { getSortedPosts } from '../lib/posts'
 
 export default function BlogPage() {
-  const sortedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date))
+  const sortedPosts = getSortedPosts()
 
   return (
     <section>
