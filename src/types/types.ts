@@ -35,6 +35,7 @@ export type ProjectKind = (typeof PROJECT_KINDS)[number]
 export type Project = {
   id: string
   title: string
+  subtitle: string
   description: string
   problem: string
   solution: string
@@ -43,6 +44,9 @@ export type Project = {
   collaborators: string[]
   liveUrl?: string
   repoUrl?: string
+  kind: ProjectKind
+  date: string
+  duration?: string
 }
 
 export type Post = {
