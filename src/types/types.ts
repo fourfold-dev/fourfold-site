@@ -19,7 +19,18 @@ export type Member = {
   resumeUrl: string
 }
 
-type Tag = 'React' | 'TypeScript' | 'Vite' | 'Router' | 'Docker' | 'CSS'
+export const TAGS = [
+  'React',
+  'TypeScript',
+  'Vite',
+  'Router',
+  'Docker',
+  'CSS',
+] as const
+export type Tag = (typeof TAGS)[number]
+
+export const PROJECT_KINDS = ['Team project', 'Gang of Forty'] as const
+export type ProjectKind = (typeof PROJECT_KINDS)[number]
 
 export type Project = {
   id: string
