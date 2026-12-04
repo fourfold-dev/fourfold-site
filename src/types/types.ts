@@ -1,4 +1,4 @@
-type Experience = {
+export type Experience = {
   title: string
   company: string
   startDate: string
