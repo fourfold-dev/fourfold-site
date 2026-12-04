@@ -11,8 +11,10 @@ import PostPage from './pages/PostPage.tsx'
 import ProjectDetails from './pages/ProjectDetails.tsx'
 import ProjectsPage from './pages/ProjectsPage.tsx'
 import TeamPage from './pages/TeamPage.tsx'
+import SiteLayout from './components/layout/SiteLayout.tsx'
 
 const rootRoute = createRootRoute({
+  component: SiteLayout,
   notFoundComponent: NotFoundPage,
 })
 
