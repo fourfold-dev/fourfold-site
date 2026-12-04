@@ -1,6 +1,10 @@
 :root {
   color-scheme: dark;
-
+  --font-body: system-ui, sans-serif;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
   --color-background: #0b0c0e;
   --color-surface: #14161a;
   --color-hero: #f1f2ec;
@@ -23,7 +27,7 @@
 
   background-color: var(--color-background);
   color: var(--color-text);
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
 }
 
 :root[data-theme='light'] {
