@@ -8,3 +8,9 @@
   font: inherit;
   cursor: pointer;
 }
+
+.ui-button:disabled {
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}

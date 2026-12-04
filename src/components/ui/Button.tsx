@@ -1,16 +1,18 @@
-import type { MouseEventHandler, ReactNode } from 'react'
+import type { ComponentProps } from 'react'
 import './Button.css'
 
-type ButtonProps = {
-  children: ReactNode
-  /** Called when the user activates the button, including with the keyboard. */
-  onClick?: MouseEventHandler<HTMLButtonElement>
-}
+type ButtonProps = ComponentProps<'button'>
 
-export default function Button({ children, onClick }: ButtonProps) {
+export default function Button({
+  type = 'button',
+  className,
+  ...props
+}: ButtonProps) {
   return (
-    <button type="button" className="ui-button" onClick={onClick}>
-      {children}
-    </button>
+    <button
+      {...props}
+      type={type}
+      className={className ? `ui-button ${className}` : 'ui-button'}
+    />
   )
 }
