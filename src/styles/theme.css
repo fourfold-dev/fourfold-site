@@ -9,6 +9,7 @@
   --color-surface: #14161a;
   --color-hero: #f1f2ec;
   --color-band: #f1f2ec;
+  --color-text-on-light: #0b0c0e;
   --color-border: #25272c;
   --color-border-strong: #3a3d44;
   --color-control-border: var(--color-text-muted);
@@ -49,6 +50,19 @@
 
 body {
   margin: 0;
+}
+
+.theme-hero {
+  background-color: var(--color-hero);
+}
+
+.theme-band {
+  background-color: var(--color-band);
+}
+
+/* These sections use a light background in both themes. */
+:where(.theme-hero, .theme-band) {
+  color: var(--color-text-on-light);
 }
 
 :where(a) {
