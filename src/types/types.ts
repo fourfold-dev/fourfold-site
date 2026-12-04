@@ -1,4 +1,4 @@
-type Experience = {
+export type Experience = {
   title: string
   company: string
   startDate: string
@@ -19,11 +19,23 @@ export type Member = {
   resumeUrl: string
 }
 
-type Tag = 'React' | 'TypeScript' | 'Vite' | 'Router' | 'Docker' | 'CSS'
+export const TAGS = [
+  'React',
+  'TypeScript',
+  'Vite',
+  'Router',
+  'Docker',
+  'CSS',
+] as const
+export type Tag = (typeof TAGS)[number]
+
+export const PROJECT_KINDS = ['Team project', 'Gang of Forty'] as const
+export type ProjectKind = (typeof PROJECT_KINDS)[number]
 
 export type Project = {
   id: string
   title: string
+  subtitle: string
   description: string
   problem: string
   solution: string
@@ -32,6 +44,9 @@ export type Project = {
   collaborators: string[]
   liveUrl?: string
   repoUrl?: string
+  kind: ProjectKind
+  date: string
+  duration?: string
 }
 
 export type Post = {
