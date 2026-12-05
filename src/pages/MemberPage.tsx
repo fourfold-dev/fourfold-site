@@ -105,6 +105,21 @@ export default function MemberPage() {
         <h2 id="resume-about">دربارهٔ من</h2>
         <p>{member.about}</p>
       </section>
+      {member.skills.length > 0 && (
+        <section
+          className="member-resume__section"
+          aria-labelledby="resume-skills"
+        >
+          <h2 id="resume-skills">مهارت‌ها</h2>
+          <ul className="member-resume__skills">
+            {member.skills.map((skill) => (
+              <li key={skill}>
+                <bdi>{skill}</bdi>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   )
 }
