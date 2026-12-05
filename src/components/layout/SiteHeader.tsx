@@ -1,5 +1,6 @@
 import { Link, useRouter } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
+import { navigation } from '../../data/navigation.ts'
 import Button from '../ui/Button.tsx'
 import './SiteHeader.css'
 
@@ -42,29 +43,22 @@ export default function SiteHeader() {
       <Button
         ref={toggleRef}
         className="site-header__toggle"
-        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+        aria-label={menuOpen ? 'بستن منو' : 'باز کردن منو'}
         aria-expanded={menuOpen}
         aria-controls="site-navigation"
         onClick={() => setMenuOpen((open) => !open)}
       />
       <nav
         id="site-navigation"
-        aria-label="Main navigation"
+        aria-label="منوی اصلی"
         className="site-header__nav"
         data-open={menuOpen}
       >
-        <Link to="/" onClick={closeMenu}>
-          Home
-        </Link>
-        <Link to="/team" onClick={closeMenu}>
-          Members
-        </Link>
-        <Link to="/projects" onClick={closeMenu}>
-          Projects
-        </Link>
-        <Link to="/blog" onClick={closeMenu}>
-          Blog
-        </Link>
+        {navigation.map(({ to, label }) => (
+          <Link key={to} to={to} onClick={closeMenu}>
+            {label}
+          </Link>
+        ))}
       </nav>
     </header>
   )
