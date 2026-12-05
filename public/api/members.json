@@ -1,10 +1,10 @@
 [
   {
     "slug": "fatemeh",
-    "name": "Fatemeh Tayebi Salar",
-    "position": "Frontend Developer",
-    "duty": "Projects & Deployment",
-    "about": "Computer engineering graduate focused on frontend development with React and TypeScript, with backend experience in Node.js, Express, and MongoDB.",
+    "name": "فاطمه طیبی سالار",
+    "position": "توسعه‌دهندهٔ فرانت‌اند",
+    "duty": "پروژه‌ها و انتشار سایت",
+    "about": "فارغ‌التحصیل مهندسی کامپیوتر با تمرکز بر توسعهٔ فرانت‌اند با React و TypeScript و تجربهٔ توسعهٔ بک‌اند با Node.js، Express و MongoDB.",
     "skills": [
       "React",
       "TypeScript",
@@ -17,17 +17,17 @@
     ],
     "experience": [
       {
-        "title": "Advanced Frontend Engineering Bootcamp",
-        "company": "Hamrah-e-Aval Academy",
+        "title": "بوت‌کمپ پیشرفتهٔ مهندسی فرانت‌اند",
+        "company": "آکادمی همراه اول",
         "startDate": "2026-09",
-        "description": "Built and deployed a storefront using Docker, GitHub Actions, and Vercel."
+        "description": "یک فروشگاه آنلاین با Docker، GitHub Actions و Vercel ساختم و منتشر کردم."
       },
       {
-        "title": "B.Sc. in Computer Engineering",
-        "company": "University of Zanjan",
+        "title": "کارشناسی مهندسی کامپیوتر",
+        "company": "دانشگاه زنجان",
         "startDate": "2017",
         "endDate": "2022",
-        "description": "Completed a bachelor's degree in computer engineering."
+        "description": "دورهٔ کارشناسی مهندسی کامپیوتر را به پایان رساندم."
       }
     ],
     "links": {
@@ -40,10 +40,10 @@
   },
   {
     "slug": "rozhin",
-    "name": "Rozhin Hesadi",
-    "position": "Frontend Developer",
-    "duty": "Home Page & Shared Layout",
-    "about": "Computer engineering student interested in frontend development, software engineering, and artificial intelligence. Enjoys solving problems and collaborating on software projects.",
+    "name": "روژین حسادی",
+    "position": "توسعه‌دهندهٔ فرانت‌اند",
+    "duty": "صفحهٔ اصلی و چیدمان مشترک",
+    "about": "دانشجوی مهندسی کامپیوتر و علاقه‌مند به توسعهٔ فرانت‌اند، مهندسی نرم‌افزار و هوش مصنوعی. به حل مسئله و همکاری در پروژه‌های نرم‌افزاری علاقه دارم.",
     "skills": [
       "React",
       "TypeScript",
@@ -57,10 +57,10 @@
     ],
     "experience": [
       {
-        "title": "B.Sc. in Computer Engineering",
-        "company": "Kharazmi University",
+        "title": "کارشناسی مهندسی کامپیوتر",
+        "company": "دانشگاه خوارزمی",
         "startDate": "2025",
-        "description": "Studying computer engineering."
+        "description": "در رشتهٔ مهندسی کامپیوتر مشغول به تحصیل هستم."
       }
     ],
     "links": {
@@ -73,10 +73,10 @@
   },
   {
     "slug": "hamed",
-    "name": "Hamed Abbasi",
-    "position": "Frontend Developer",
-    "duty": "Blog, Search & Docker",
-    "about": "Junior frontend developer building responsive web applications with React, TypeScript, and Tailwind CSS. Focuses on reusable components and maintainable code.",
+    "name": "حامد عباسی",
+    "position": "توسعه‌دهندهٔ فرانت‌اند",
+    "duty": "وبلاگ، جست‌وجو و Docker",
+    "about": "توسعه‌دهندهٔ فرانت‌اند در ابتدای مسیر حرفه‌ای. با React، TypeScript و Tailwind CSS برنامه‌های وب واکنش‌گرا می‌سازم و روی کامپوننت‌های قابل استفادهٔ مجدد و کد قابل نگهداری تمرکز دارم.",
     "skills": [
       "React",
       "TypeScript",
@@ -91,30 +91,30 @@
     ],
     "experience": [
       {
-        "title": "Advanced Frontend Engineering Bootcamp",
-        "company": "Hamrah-e-Aval Academy",
+        "title": "بوت‌کمپ پیشرفتهٔ مهندسی فرانت‌اند",
+        "company": "آکادمی همراه اول",
         "startDate": "2026-09",
-        "description": "Building frontend projects as part of the academy bootcamp."
+        "description": "در بوت‌کمپ آکادمی روی پروژه‌های فرانت‌اند کار می‌کنم."
       },
       {
-        "title": "Frontend Development Bootcamp",
-        "company": "Quera",
+        "title": "بوت‌کمپ توسعهٔ فرانت‌اند",
+        "company": "کوئرا",
         "startDate": "2026-05",
         "endDate": "2026-08",
-        "description": "Completed a frontend development bootcamp focused on React."
+        "description": "دورهٔ توسعهٔ فرانت‌اند با تمرکز بر React را به پایان رساندم."
       },
       {
-        "title": "Master's in Software Engineering",
-        "company": "Islamic Azad University, Science and Research Branch",
+        "title": "کارشناسی ارشد مهندسی نرم‌افزار",
+        "company": "دانشگاه آزاد اسلامی، واحد علوم و تحقیقات",
         "startDate": "2023",
-        "description": "Studying software engineering at the graduate level."
+        "description": "در مقطع کارشناسی ارشد مهندسی نرم‌افزار مشغول به تحصیل هستم."
       },
       {
-        "title": "Bachelor's in Computer Engineering",
-        "company": "Islamic Azad University, South Tehran Branch",
+        "title": "کارشناسی مهندسی کامپیوتر",
+        "company": "دانشگاه آزاد اسلامی، واحد تهران جنوب",
         "startDate": "2019-01",
         "endDate": "2023",
-        "description": "Completed a bachelor's degree in computer engineering."
+        "description": "دورهٔ کارشناسی مهندسی کامپیوتر را به پایان رساندم."
       }
     ],
     "links": {
@@ -127,10 +127,10 @@
   },
   {
     "slug": "shayan",
-    "name": "Shayan Khoshniyat",
-    "position": "Frontend Developer",
-    "duty": "Members & Resume Pages",
-    "about": "Computer engineering graduate focused on frontend development. Builds personal and business websites and develops web applications with React and TypeScript.",
+    "name": "شایان خوش‌نیت",
+    "position": "توسعه‌دهندهٔ فرانت‌اند",
+    "duty": "صفحهٔ اعضا و رزومه‌ها",
+    "about": "فارغ‌التحصیل مهندسی کامپیوتر با تمرکز بر توسعهٔ فرانت‌اند. وب‌سایت‌های شخصی و شرکتی می‌سازم و با React و TypeScript برنامه‌های وب توسعه می‌دهم.",
     "skills": [
       "React",
       "TypeScript",
@@ -145,25 +145,25 @@
     ],
     "experience": [
       {
-        "title": "Intern",
+        "title": "کارآموز",
         "company": "InfoTech",
         "startDate": "2021",
         "endDate": "2021",
-        "description": "Completed an internship at InfoTech."
+        "description": "دورهٔ کارآموزی را در InfoTech گذراندم."
       },
       {
-        "title": "Employee",
+        "title": "کارمند",
         "company": "Arman Vision",
         "startDate": "2019",
         "endDate": "2022",
-        "description": "Worked at Arman Vision."
+        "description": "در Arman Vision کار کردم."
       },
       {
-        "title": "B.Sc. in Computer Engineering (Software)",
-        "company": "Islamic Azad University, South Tehran Branch",
+        "title": "کارشناسی مهندسی کامپیوتر، گرایش نرم‌افزار",
+        "company": "دانشگاه آزاد اسلامی، واحد تهران جنوب",
         "startDate": "2019-09",
         "endDate": "2023-07",
-        "description": "Completed a bachelor's degree in computer engineering with a software focus."
+        "description": "دورهٔ کارشناسی مهندسی کامپیوتر با گرایش نرم‌افزار را به پایان رساندم."
       }
     ],
     "links": {
