@@ -120,6 +120,46 @@ export default function MemberPage() {
           </ul>
         </section>
       )}
+      {member.experience.length > 0 && (
+        <section
+          className="member-resume__section"
+          aria-labelledby="resume-experience"
+        >
+          <h2 id="resume-experience">سوابق و تحصیلات</h2>
+          <ol className="member-resume__timeline">
+            {member.experience.map((entry) => (
+              <li
+                key={JSON.stringify([
+                  entry.title,
+                  entry.company,
+                  entry.startDate,
+                ])}
+              >
+                <p className="member-resume__dates">
+                  <time dateTime={entry.startDate} dir="ltr">
+                    {entry.startDate}
+                  </time>
+                  {entry.endDate !== entry.startDate && (
+                    <>
+                      {' تا '}
+                      {entry.endDate ? (
+                        <time dateTime={entry.endDate} dir="ltr">
+                          {entry.endDate}
+                        </time>
+                      ) : (
+                        'اکنون'
+                      )}
+                    </>
+                  )}
+                </p>
+                <h3>{entry.title}</h3>
+                <p>{entry.company}</p>
+                <p>{entry.description}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </main>
   )
 }
