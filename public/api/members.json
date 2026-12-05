@@ -35,7 +35,7 @@
       "github": "https://github.com/FatemehTayebiSalar",
       "linkedin": "https://www.linkedin.com/in/fatemehtayebisalar/"
     },
-    "photo": "/images/fatemeh.jpg",
+    "photo": "/images/fatemeh.webp",
     "resumeUrl": "/resumes/Fatemeh-TayebiSalar-Resume.pdf"
   },
   {
@@ -68,7 +68,7 @@
       "github": "https://github.com/rojinh84-lgtm",
       "linkedin": "https://www.linkedin.com/in/rozhinhesadi-dev1385/"
     },
-    "photo": "/images/rozhin.jpg",
+    "photo": "/images/rozhin.webp",
     "resumeUrl": "/resumes/Rozhin-Hesadi-Resume.pdf"
   },
   {
@@ -122,7 +122,7 @@
       "github": "https://github.com/hamed-abbassi",
       "linkedin": "https://www.linkedin.com/in/hamed-abbassi/"
     },
-    "photo": "/images/hamed.jpg",
+    "photo": "/images/hamed.webp",
     "resumeUrl": "/resumes/Hamed-Abbasi-Resume.pdf"
   },
   {
@@ -171,7 +171,7 @@
       "github": "https://github.com/ShayanKhoshniyat",
       "linkedin": "https://www.linkedin.com/in/shayan-khoshniyat-0b3945353/"
     },
-    "photo": "/images/shayan.jpg",
+    "photo": "/images/shayan.webp",
     "resumeUrl": "/resumes/Shayan-Khoshniyat-Resume.pdf"
   }
 ]
