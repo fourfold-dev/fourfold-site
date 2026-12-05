@@ -1,0 +1,105 @@
+.member-resume {
+  --resume-accent: var(--color-accent-ink);
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-block: 2.5rem clamp(4rem, 10vw, 8rem);
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.member-resume[data-member='rozhin'] {
+  --resume-accent: var(--color-accent-violet-ink);
+}
+
+.member-resume[data-member='hamed'] {
+  --resume-accent: var(--color-accent-coral-ink);
+}
+
+.member-resume[data-member='shayan'] {
+  --resume-accent: var(--color-accent-cyan-ink);
+}
+
+.member-resume__breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.member-resume__profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem);
+}
+
+.member-resume__identity h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 6vw, 6rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.member-resume__position {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: clamp(1.25rem, 3vw, 1.875rem);
+}
+
+.member-resume__duty {
+  margin: 0;
+  color: var(--resume-accent);
+  font-weight: 600;
+}
+
+.member-resume__frame {
+  position: relative;
+  justify-self: center;
+  width: calc(100% - 0.5rem);
+  max-width: 28.75rem;
+  aspect-ratio: 4 / 5;
+}
+
+.member-resume__frame::before {
+  position: absolute;
+  inset: 0;
+  inset-block-start: 0.5rem;
+  inset-block-end: -0.5rem;
+  inset-inline-start: 0.5rem;
+  inset-inline-end: -0.5rem;
+  border: 2px solid var(--resume-accent);
+  border-radius: 1.125rem;
+  content: '';
+}
+
+.member-resume__frame img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.125rem;
+  background-color: var(--color-surface);
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.member-resume__section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--space-8);
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.member-resume__section > h2,
+.member-resume__section > p {
+  margin: 0;
+}
+
+.member-resume__section > p {
+  color: var(--color-text-soft);
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  line-height: 1.8;
+}

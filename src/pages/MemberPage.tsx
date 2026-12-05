@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { getMembers } from '../api/members'
 import { getMemberBySlug } from '../lib/members'
 import type { Member } from '../types/types'
+import './MemberPage.css'
 
 const memberRoute = getRouteApi('/team/$slug')
 
@@ -31,7 +32,7 @@ export default function MemberPage() {
 
   if (members === 'loading' || members === 'error') {
     return (
-      <main lang="fa" dir="rtl">
+      <main className="member-resume" lang="fa" dir="rtl">
         <h1>رزومهٔ عضو</h1>
         {members === 'loading' ? (
           <p role="status">در حال بارگذاری رزومه…</p>
@@ -45,7 +46,7 @@ export default function MemberPage() {
   const member = getMemberBySlug(members, slug)
   if (!member) {
     return (
-      <main lang="fa" dir="rtl">
+      <main className="member-resume" lang="fa" dir="rtl">
         <h1>۴۰۴ · عضو پیدا نشد</h1>
         <p>رزومه‌ای برای این آدرس پیدا نشد.</p>
         <nav aria-label="بازگشت از صفحهٔ رزومه">
@@ -63,8 +64,34 @@ export default function MemberPage() {
   }
 
   return (
-    <main lang="fa" dir="rtl">
-      <h1>{member.name}</h1>
+    <main
+      className="member-resume"
+      lang="fa"
+      dir="rtl"
+      data-member={member.slug}
+    >
+      <nav className="member-resume__breadcrumb" aria-label="مسیر صفحه">
+        <Link to="/team">اعضای تیم</Link>
+        <span aria-hidden="true">‹</span>
+        <span aria-current="page">{member.name}</span>
+      </nav>
+      <header className="member-resume__profile">
+        <div className="member-resume__identity">
+          <h1>{member.name}</h1>
+          <p className="member-resume__position">{member.position}</p>
+          <p className="member-resume__duty">{member.duty}</p>
+        </div>
+        <div className="member-resume__frame">
+          <img src={member.photo} alt="" />
+        </div>
+      </header>
+      <section
+        className="member-resume__section"
+        aria-labelledby="resume-about"
+      >
+        <h2 id="resume-about">دربارهٔ من</h2>
+        <p>{member.about}</p>
+      </section>
     </main>
   )
 }
