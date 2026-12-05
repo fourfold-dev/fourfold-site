@@ -1,11 +1,14 @@
 import { getRouteApi, Link } from '@tanstack/react-router'
+import { getMemberBySlug } from '../lib/members'
 import { getPostBySlug, getReadingMinutes, getOtherPosts } from '../lib/posts'
+import { useMembers } from '../lib/useMembers'
 import NotFoundPage from './NotFoundPage'
 import './Blog.css'
 
 const postRoute = getRouteApi('/blog/$slug')
 
 export default function PostPage() {
+  const members = useMembers()
   const { slug } = postRoute.useParams()
   const post = getPostBySlug(slug)
 
@@ -20,7 +23,9 @@ export default function PostPage() {
         <h1 dir="auto">{post.title}</h1>
         <p className="blog-meta">
           <Link to="/team/$slug" params={{ slug: post.author }}>
-            <bdi>{post.author}</bdi>
+            <bdi>
+              {getMemberBySlug(members, post.author)?.name || post.author}
+            </bdi>
           </Link>
           {' · '}
           <time dir="ltr" dateTime={post.date}>
