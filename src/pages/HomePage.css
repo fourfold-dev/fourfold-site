@@ -1,0 +1,22 @@
+.home-hero {
+  padding-block: clamp(var(--space-8), 7vw, 6rem);
+  padding-inline: var(--space-4);
+}
+
+.home-hero__intro {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.home-hero__intro h1,
+.home-hero__intro p {
+  margin: 0;
+}
+
+.home-hero__intro h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.25;
+}
