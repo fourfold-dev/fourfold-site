@@ -44,7 +44,7 @@ function isMember(value: unknown): value is Member {
 }
 
 export async function getMembers(): Promise<Member[]> {
-  const rawMembers = await fetchJson(MEMBERS_FILE)
+  const rawMembers = await fetchJson(MEMBERS_FILE, { expectArray: true })
   const seenSlugs = new Set<string>()
 
   function isUniqueMember(value: unknown): value is Member {

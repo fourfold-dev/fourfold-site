@@ -1,0 +1,103 @@
+.member-card {
+  --member-accent-ink: var(--color-accent-ink);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  min-width: 0;
+  padding-inline-end: 0.5rem;
+}
+
+.member-card[data-member='rozhin'] {
+  --member-accent-ink: var(--color-accent-violet-ink);
+}
+
+.member-card[data-member='hamed'] {
+  --member-accent-ink: var(--color-accent-coral-ink);
+}
+
+.member-card[data-member='shayan'] {
+  --member-accent-ink: var(--color-accent-cyan-ink);
+}
+
+.member-card__frame {
+  position: relative;
+  margin-block-end: 0.5rem;
+  aspect-ratio: 4 / 5;
+}
+
+.member-card__frame::before {
+  position: absolute;
+  inset: 0;
+  inset-block-start: 0.5rem;
+  inset-block-end: -0.5rem;
+  inset-inline-start: 0.5rem;
+  inset-inline-end: -0.5rem;
+  border: 2px solid var(--member-accent-ink);
+  border-radius: 1.125rem;
+  content: '';
+}
+
+.member-card__photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.125rem;
+  background-color: var(--color-surface);
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.member-card__identity {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.member-card__identity > * {
+  margin: 0;
+}
+
+.member-card__identity h2 {
+  font-size: clamp(1.3rem, 2.1vw, 2rem);
+}
+
+.member-card__duty {
+  color: var(--member-accent-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.member-card__position {
+  color: var(--color-text-muted);
+}
+
+.member-card__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-card__resume {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-block-start: auto;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-control-border);
+  border-radius: 999px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.member-card__resume:hover {
+  border-color: var(--member-accent-ink);
+  color: var(--member-accent-ink);
+}
