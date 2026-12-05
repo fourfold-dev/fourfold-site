@@ -28,6 +28,7 @@ function isMember(value: unknown): value is Member {
   return (
     isRecord(value) &&
     typeof value.slug === 'string' &&
+    value.slug.trim().length > 0 &&
     typeof value.name === 'string' &&
     typeof value.position === 'string' &&
     typeof value.duty === 'string' &&
@@ -44,5 +45,16 @@ function isMember(value: unknown): value is Member {
 
 export async function getMembers(): Promise<Member[]> {
   const rawMembers = await fetchJson(MEMBERS_FILE)
-  return keepValidData(rawMembers, isMember, MEMBERS_FILE)
+  const seenSlugs = new Set<string>()
+
+  function isUniqueMember(value: unknown): value is Member {
+    if (!isMember(value) || seenSlugs.has(value.slug)) {
+      return false
+    }
+
+    seenSlugs.add(value.slug)
+    return true
+  }
+
+  return keepValidData(rawMembers, isUniqueMember, MEMBERS_FILE)
 }
