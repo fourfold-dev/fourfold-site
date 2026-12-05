@@ -1,1 +1,177 @@
-[]
+[
+  {
+    "slug": "fatemeh",
+    "name": "Fatemeh Tayebi Salar",
+    "position": "Frontend Developer",
+    "duty": "Projects & Deployment",
+    "about": "Computer engineering graduate focused on frontend development with React and TypeScript, with backend experience in Node.js, Express, and MongoDB.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Docker",
+      "GitHub Actions",
+      "Vercel"
+    ],
+    "experience": [
+      {
+        "title": "Advanced Frontend Engineering Bootcamp",
+        "company": "Hamrah-e-Aval Academy",
+        "startDate": "2026-09",
+        "description": "Built and deployed a storefront using Docker, GitHub Actions, and Vercel."
+      },
+      {
+        "title": "B.Sc. in Computer Engineering",
+        "company": "University of Zanjan",
+        "startDate": "2017",
+        "endDate": "2022",
+        "description": "Completed a bachelor's degree in computer engineering."
+      }
+    ],
+    "links": {
+      "email": "",
+      "github": "https://github.com/FatemehTayebiSalar",
+      "linkedin": "https://www.linkedin.com/in/fatemehtayebisalar/"
+    },
+    "photo": "/images/fatemeh.jpg",
+    "resumeUrl": "/resumes/Fatemeh-TayebiSalar-Resume.pdf"
+  },
+  {
+    "slug": "rozhin",
+    "name": "Rozhin Hesadi",
+    "position": "Frontend Developer",
+    "duty": "Home Page & Shared Layout",
+    "about": "Computer engineering student interested in frontend development, software engineering, and artificial intelligence. Enjoys solving problems and collaborating on software projects.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Responsive Design",
+      "Python",
+      "Java",
+      "Git"
+    ],
+    "experience": [
+      {
+        "title": "B.Sc. in Computer Engineering",
+        "company": "Kharazmi University",
+        "startDate": "2025",
+        "description": "Studying computer engineering."
+      }
+    ],
+    "links": {
+      "email": "",
+      "github": "https://github.com/rojinh84-lgtm",
+      "linkedin": "https://www.linkedin.com/in/rozhinhesadi-dev1385/"
+    },
+    "photo": "/images/rozhin.jpg",
+    "resumeUrl": "/resumes/Rozhin-Hesadi-Resume.pdf"
+  },
+  {
+    "slug": "hamed",
+    "name": "Hamed Abbasi",
+    "position": "Frontend Developer",
+    "duty": "Blog, Search & Docker",
+    "about": "Junior frontend developer building responsive web applications with React, TypeScript, and Tailwind CSS. Focuses on reusable components and maintainable code.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "React Router",
+      "React Query",
+      "Zustand",
+      "Axios",
+      "Vite",
+      "Tailwind CSS",
+      "Git"
+    ],
+    "experience": [
+      {
+        "title": "Advanced Frontend Engineering Bootcamp",
+        "company": "Hamrah-e-Aval Academy",
+        "startDate": "2026-09",
+        "description": "Building frontend projects as part of the academy bootcamp."
+      },
+      {
+        "title": "Frontend Development Bootcamp",
+        "company": "Quera",
+        "startDate": "2026-05",
+        "endDate": "2026-08",
+        "description": "Completed a frontend development bootcamp focused on React."
+      },
+      {
+        "title": "Master's in Software Engineering",
+        "company": "Islamic Azad University, Science and Research Branch",
+        "startDate": "2023",
+        "description": "Studying software engineering at the graduate level."
+      },
+      {
+        "title": "Bachelor's in Computer Engineering",
+        "company": "Islamic Azad University, South Tehran Branch",
+        "startDate": "2019-01",
+        "endDate": "2023",
+        "description": "Completed a bachelor's degree in computer engineering."
+      }
+    ],
+    "links": {
+      "email": "",
+      "github": "https://github.com/hamed-abbassi",
+      "linkedin": "https://www.linkedin.com/in/hamed-abbassi/"
+    },
+    "photo": "/images/hamed.jpg",
+    "resumeUrl": "/resumes/Hamed-Abbasi-Resume.pdf"
+  },
+  {
+    "slug": "shayan",
+    "name": "Shayan Khoshniyat",
+    "position": "Frontend Developer",
+    "duty": "Members & Resume Pages",
+    "about": "Computer engineering graduate focused on frontend development. Builds personal and business websites and develops web applications with React and TypeScript.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Python",
+      "Git",
+      "REST APIs",
+      "WordPress"
+    ],
+    "experience": [
+      {
+        "title": "Intern",
+        "company": "InfoTech",
+        "startDate": "2021",
+        "endDate": "2021",
+        "description": "Completed an internship at InfoTech."
+      },
+      {
+        "title": "Employee",
+        "company": "Arman Vision",
+        "startDate": "2019",
+        "endDate": "2022",
+        "description": "Worked at Arman Vision."
+      },
+      {
+        "title": "B.Sc. in Computer Engineering (Software)",
+        "company": "Islamic Azad University, South Tehran Branch",
+        "startDate": "2019-09",
+        "endDate": "2023-07",
+        "description": "Completed a bachelor's degree in computer engineering with a software focus."
+      }
+    ],
+    "links": {
+      "email": "",
+      "github": "https://github.com/ShayanKhoshniyat",
+      "linkedin": "https://www.linkedin.com/in/shayan-khoshniyat-0b3945353/"
+    },
+    "photo": "/images/shayan.jpg",
+    "resumeUrl": "/resumes/Shayan-Khoshniyat-Resume.pdf"
+  }
+]
