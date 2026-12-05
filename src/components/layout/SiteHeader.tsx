@@ -37,6 +37,33 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <Link to="/" className="site-header__brand" onClick={closeMenu}>
+        <svg
+          className="site-header__mark"
+          width="36"
+          height="36"
+          viewBox="0 0 120 120"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g
+            stroke="currentColor"
+            strokeWidth="5.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M54 16H24C19.5817 16 16 19.5817 16 24V52H26" />
+            <path d="M66 16H96C100.418 16 104 19.5817 104 24V52H94" />
+            <path d="M54 104H24C19.5817 104 16 100.418 16 96V68H26" />
+            <path d="M66 104H96C100.418 104 104 100.418 104 96V68H94" />
+            <path d="M40 30L30 40L40 50" />
+            <path d="M80 30L90 40L80 50" />
+            <path d="M40 70L30 80L40 90" />
+            <path d="M80 70L90 80L80 90" />
+            <path d="M45 75L76 44L60 28L44 44L55 55" />
+            <path d="M65 65L75 75" />
+          </g>
+        </svg>
         fourfold
       </Link>
 
