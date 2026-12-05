@@ -13,6 +13,8 @@ export function filterProjects(
   const searchText = filters.searchTerm
     ? filters.searchTerm.trim().toLowerCase()
     : ''
+  const memberText = filters.member ? filters.member.trim().toLowerCase() : ''
+  const tagText = filters.tag ? filters.tag.trim().toLowerCase() : ''
   const results = projects.filter((project) => {
     const fields = [
       project.title,
@@ -23,8 +25,9 @@ export function filterProjects(
     return (
       (searchText === '' ||
         fields.some((f) => f.toLowerCase().includes(searchText))) &&
-      (!filters.tag || project.tags.some((t) => t === filters.tag)) &&
-      (!filters.member || project.collaborators.includes(filters.member))
+      (tagText === '' ||
+        project.tags.some((t) => t.toLowerCase() === tagText)) &&
+      (memberText === '' || project.collaborators.includes(memberText))
     )
   })
   return results
@@ -37,6 +40,7 @@ export function getProjectById(
   const result = projects.find((p) => p.id === id)
   return result
 }
+
 export function getProjectsByMember(
   projects: Project[],
   memberSlug: string,
