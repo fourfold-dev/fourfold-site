@@ -80,6 +80,19 @@ export default function MemberPage() {
           <h1>{member.name}</h1>
           <p className="member-resume__position">{member.position}</p>
           <p className="member-resume__duty">{member.duty}</p>
+          <nav className="member-resume__contacts" aria-label="راه‌های ارتباطی">
+            {member.links.email && (
+              <a href={`mailto:${member.links.email}`}>ایمیل</a>
+            )}
+            <a href={member.links.github} lang="en">
+              GitHub
+            </a>
+            {member.links.linkedin && (
+              <a href={member.links.linkedin} lang="en">
+                LinkedIn
+              </a>
+            )}
+          </nav>
         </div>
         <div className="member-resume__frame">
           <img src={member.photo} alt="" />
