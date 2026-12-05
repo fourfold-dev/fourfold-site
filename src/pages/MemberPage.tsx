@@ -1,9 +1,8 @@
-import { getRouteApi } from '@tanstack/react-router'
+import { getRouteApi, Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { getMembers } from '../api/members'
 import { getMemberBySlug } from '../lib/members'
 import type { Member } from '../types/types'
-import NotFoundPage from './NotFoundPage'
 
 const memberRoute = getRouteApi('/team/$slug')
 
@@ -44,7 +43,24 @@ export default function MemberPage() {
   }
 
   const member = getMemberBySlug(members, slug)
-  if (!member) return <NotFoundPage />
+  if (!member) {
+    return (
+      <main lang="fa" dir="rtl">
+        <h1>۴۰۴ · عضو پیدا نشد</h1>
+        <p>رزومه‌ای برای این آدرس پیدا نشد.</p>
+        <nav aria-label="بازگشت از صفحهٔ رزومه">
+          <ul>
+            <li>
+              <Link to="/team">اعضای تیم</Link>
+            </li>
+            <li>
+              <Link to="/">صفحهٔ اصلی</Link>
+            </li>
+          </ul>
+        </nav>
+      </main>
+    )
+  }
 
   return (
     <main lang="fa" dir="rtl">
