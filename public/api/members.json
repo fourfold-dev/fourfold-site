@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "fatemeh",
+    "name": "فاطمه طیبی سالار",
+    "position": "توسعه‌دهندهٔ فرانت‌اند",
+    "duty": "پروژه‌ها و انتشار سایت",
+    "about": "فارغ‌التحصیل مهندسی کامپیوتر با تمرکز بر توسعهٔ فرانت‌اند با React و TypeScript و تجربهٔ توسعهٔ بک‌اند با Node.js، Express و MongoDB.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Docker",
+      "GitHub Actions",
+      "Vercel"
+    ],
+    "experience": [
+      {
+        "title": "بوت‌کمپ پیشرفتهٔ مهندسی فرانت‌اند",
+        "company": "آکادمی همراه اول",
+        "startDate": "2026-09",
+        "description": "یک فروشگاه آنلاین با Docker، GitHub Actions و Vercel ساختم و منتشر کردم."
+      },
+      {
+        "title": "کارشناسی مهندسی کامپیوتر",
+        "company": "دانشگاه زنجان",
+        "startDate": "2017",
+        "endDate": "2022",
+        "description": "دورهٔ کارشناسی مهندسی کامپیوتر را به پایان رساندم."
+      }
+    ],
+    "links": {
+      "email": "fatemehtayebi98@gmail.com",
+      "github": "https://github.com/FatemehTayebiSalar",
+      "linkedin": "https://www.linkedin.com/in/fatemehtayebisalar/"
+    },
+    "photo": "/images/fatemeh.jpg",
+    "resumeUrl": "/resumes/Fatemeh-TayebiSalar-Resume.pdf"
+  },
+  {
+    "slug": "rozhin",
+    "name": "روژین حسادی",
+    "position": "توسعه‌دهندهٔ فرانت‌اند",
+    "duty": "صفحهٔ اصلی و چیدمان مشترک",
+    "about": "دانشجوی مهندسی کامپیوتر و علاقه‌مند به توسعهٔ فرانت‌اند، مهندسی نرم‌افزار و هوش مصنوعی. به حل مسئله و همکاری در پروژه‌های نرم‌افزاری علاقه دارم.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Responsive Design",
+      "Python",
+      "Java",
+      "Git"
+    ],
+    "experience": [
+      {
+        "title": "کارشناسی مهندسی کامپیوتر",
+        "company": "دانشگاه خوارزمی",
+        "startDate": "2025",
+        "description": "در رشتهٔ مهندسی کامپیوتر مشغول به تحصیل هستم."
+      }
+    ],
+    "links": {
+      "email": "rojinh84@gmail.com",
+      "github": "https://github.com/rojinh84-lgtm",
+      "linkedin": "https://www.linkedin.com/in/rozhinhesadi-dev1385/"
+    },
+    "photo": "/images/rozhin.jpg",
+    "resumeUrl": "/resumes/Rozhin-Hesadi-Resume.pdf"
+  },
+  {
+    "slug": "hamed",
+    "name": "حامد عباسی",
+    "position": "توسعه‌دهندهٔ فرانت‌اند",
+    "duty": "وبلاگ، جست‌وجو و Docker",
+    "about": "توسعه‌دهندهٔ فرانت‌اند در ابتدای مسیر حرفه‌ای. با React، TypeScript و Tailwind CSS برنامه‌های وب واکنش‌گرا می‌سازم و روی کامپوننت‌های قابل استفادهٔ مجدد و کد قابل نگهداری تمرکز دارم.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "React Router",
+      "React Query",
+      "Zustand",
+      "Axios",
+      "Vite",
+      "Tailwind CSS",
+      "Git"
+    ],
+    "experience": [
+      {
+        "title": "بوت‌کمپ پیشرفتهٔ مهندسی فرانت‌اند",
+        "company": "آکادمی همراه اول",
+        "startDate": "2026-09",
+        "description": "در بوت‌کمپ آکادمی روی پروژه‌های فرانت‌اند کار می‌کنم."
+      },
+      {
+        "title": "بوت‌کمپ توسعهٔ فرانت‌اند",
+        "company": "کوئرا",
+        "startDate": "2026-05",
+        "endDate": "2026-08",
+        "description": "دورهٔ توسعهٔ فرانت‌اند با تمرکز بر React را به پایان رساندم."
+      },
+      {
+        "title": "کارشناسی ارشد مهندسی نرم‌افزار",
+        "company": "دانشگاه آزاد اسلامی، واحد علوم و تحقیقات",
+        "startDate": "2023",
+        "description": "در مقطع کارشناسی ارشد مهندسی نرم‌افزار مشغول به تحصیل هستم."
+      },
+      {
+        "title": "کارشناسی مهندسی کامپیوتر",
+        "company": "دانشگاه آزاد اسلامی، واحد تهران جنوب",
+        "startDate": "2019-01",
+        "endDate": "2023",
+        "description": "دورهٔ کارشناسی مهندسی کامپیوتر را به پایان رساندم."
+      }
+    ],
+    "links": {
+      "email": "abbassi1379.ha@gmail.com",
+      "github": "https://github.com/hamed-abbassi",
+      "linkedin": "https://www.linkedin.com/in/hamed-abbassi/"
+    },
+    "photo": "/images/hamed.jpg",
+    "resumeUrl": "/resumes/Hamed-Abbasi-Resume.pdf"
+  },
+  {
+    "slug": "shayan",
+    "name": "شایان خوش‌نیت",
+    "position": "توسعه‌دهندهٔ فرانت‌اند",
+    "duty": "صفحهٔ اعضا و رزومه‌ها",
+    "about": "فارغ‌التحصیل مهندسی کامپیوتر با تمرکز بر توسعهٔ فرانت‌اند. وب‌سایت‌های شخصی و شرکتی می‌سازم و با React و TypeScript برنامه‌های وب توسعه می‌دهم.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Python",
+      "Git",
+      "REST APIs",
+      "WordPress"
+    ],
+    "experience": [
+      {
+        "title": "کارآموز",
+        "company": "InfoTech",
+        "startDate": "2021",
+        "endDate": "2021",
+        "description": "دورهٔ کارآموزی را در InfoTech گذراندم."
+      },
+      {
+        "title": "کارمند",
+        "company": "Arman Vision",
+        "startDate": "2019",
+        "endDate": "2022",
+        "description": "در Arman Vision کار کردم."
+      },
+      {
+        "title": "کارشناسی مهندسی کامپیوتر، گرایش نرم‌افزار",
+        "company": "دانشگاه آزاد اسلامی، واحد تهران جنوب",
+        "startDate": "2019-09",
+        "endDate": "2023-07",
+        "description": "دورهٔ کارشناسی مهندسی کامپیوتر با گرایش نرم‌افزار را به پایان رساندم."
+      }
+    ],
+    "links": {
+      "email": "shayan2001kh@gmail.com",
+      "github": "https://github.com/ShayanKhoshniyat",
+      "linkedin": "https://www.linkedin.com/in/shayan-khoshniyat-0b3945353/"
+    },
+    "photo": "/images/shayan.jpg",
+    "resumeUrl": "/resumes/Shayan-Khoshniyat-Resume.pdf"
+  }
+]
