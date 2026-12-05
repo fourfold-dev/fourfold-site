@@ -1,6 +1,27 @@
 .home-hero {
+  position: relative;
+  isolation: isolate;
   padding-block: clamp(var(--space-8), 7vw, 6rem);
   padding-inline: var(--space-4);
+}
+
+.home-hero::before {
+  --hero-grid-line: color-mix(
+    in srgb,
+    var(--color-text-on-light) 7%,
+    transparent
+  );
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(90deg, var(--hero-grid-line) 1px, transparent 1px),
+    linear-gradient(var(--hero-grid-line) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 14%, transparent 85%);
+  pointer-events: none;
+  content: '';
 }
 
 .home-hero__intro {
@@ -33,23 +54,14 @@
   list-style: none;
 }
 
-.home-hero__portraits li {
-  position: relative;
-}
-
-.home-hero__portraits li:hover,
-.home-hero__portraits li:focus-within {
-  z-index: 1;
-}
-
 .home-hero__portrait {
   --portrait-accent: var(--color-accent);
   --portrait-neighbor-accent: var(--color-accent-cyan);
 
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  gap: var(--space-2);
   color: var(--color-text-on-light);
   text-align: center;
   text-decoration: none;
@@ -71,6 +83,7 @@
 }
 
 .home-hero__portrait img {
+  position: relative;
   display: block;
   inline-size: calc(100% + var(--portrait-overlap));
   block-size: auto;
@@ -81,17 +94,56 @@
     drop-shadow(4px 2px 0 var(--portrait-neighbor-accent));
 }
 
+.home-hero__portrait:is(:hover, :focus-visible) img {
+  z-index: 1;
+}
+
+.home-hero__badge {
+  position: absolute;
+  inset-inline: var(--space-2);
+  inset-block-end: clamp(var(--space-2), 3vw, var(--space-6));
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-2);
+  row-gap: 0.125rem;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: calc(100% - 2 * var(--space-2));
+  margin-inline: auto;
+  padding: var(--space-2);
+  border-radius: 0.75rem;
+  background-color: var(--color-text-on-light);
+  color: var(--color-band);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: start;
+}
+
+.home-hero__badge::before {
+  grid-row: 1 / span 2;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--portrait-accent);
+  content: '';
+}
+
+.home-hero__badge > * {
+  grid-column: 2;
+}
+
 .home-hero__portrait:focus-visible {
   outline-color: currentColor;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home-hero__portrait img {
+  .home-hero__portrait :is(img, .home-hero__badge) {
     transition: transform 180ms ease-out;
   }
 
-  .home-hero__portrait:hover img,
-  .home-hero__portrait:focus-visible img {
+  .home-hero__portrait:is(:hover, :focus-visible) :is(img, .home-hero__badge) {
     transform: translateY(-5px);
   }
 }

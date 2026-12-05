@@ -35,6 +35,7 @@ export default function HomePage() {
         <ul className="home-hero__portraits" aria-label="اعضای تیم">
           {homePortraits.map(({ slug, width, height }) => {
             const member = getMemberBySlug(members, slug)
+            const dutyId = `home-portrait-duty-${slug}`
 
             return (
               <li key={slug}>
@@ -44,6 +45,7 @@ export default function HomePage() {
                   className="home-hero__portrait"
                   data-member={slug}
                   aria-label={`رزومهٔ ${member?.name ?? slug}`}
+                  aria-describedby={member ? dutyId : undefined}
                 >
                   <img
                     src={`${import.meta.env.BASE_URL}images/home/${slug}-cut.webp`}
@@ -51,7 +53,12 @@ export default function HomePage() {
                     width={width}
                     height={height}
                   />
-                  {member && <span>{member.name}</span>}
+                  {member && (
+                    <span className="home-hero__badge">
+                      <strong>{member.name}</strong>
+                      <span id={dutyId}>{member.duty}</span>
+                    </span>
+                  )}
                 </Link>
               </li>
             )
