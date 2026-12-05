@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { getMembers } from '../api/members.ts'
+import FeaturedProjects from '../components/home/FeaturedProjects.tsx'
 import { homePortraits, team } from '../data/team.ts'
 import { getMemberBySlug } from '../lib/members.ts'
 import type { Member } from '../types/types.ts'
@@ -65,6 +66,7 @@ export default function HomePage() {
           })}
         </ul>
       </section>
+      <FeaturedProjects members={members} />
     </main>
   )
 }
