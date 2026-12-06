@@ -1,6 +1,8 @@
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { getMembers } from '../api/members'
+import MemberPosts from '../components/team/MemberPosts'
+import MemberProjects from '../components/team/MemberProjects'
 import { getMemberBySlug } from '../lib/members'
 import type { Member } from '../types/types'
 import './MemberPage.css'
@@ -82,14 +84,54 @@ export default function MemberPage() {
           <p className="member-resume__duty">{member.duty}</p>
           <nav className="member-resume__contacts" aria-label="راه‌های ارتباطی">
             {member.links.email && (
-              <a href={`mailto:${member.links.email}`}>ایمیل</a>
+              <a href={`mailto:${member.links.email}`} aria-label="ایمیل">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect x="2" y="4" width="14" height="10" rx="2" />
+                  <path d="M2.5 5l6.5 5 6.5-5" />
+                </svg>
+              </a>
             )}
-            <a href={member.links.github} lang="en">
-              GitHub
+            <a href={member.links.github} lang="en" aria-label="GitHub">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M6.5 15c-3 1-3-1.5-4.5-2m9 3.5v-2.6a2.3 2.3 0 0 0-.6-1.7c2.2-.3 4.6-1.1 4.6-5a3.9 3.9 0 0 0-1-2.7 3.6 3.6 0 0 0-.1-2.7s-.8-.2-2.7 1a9.4 9.4 0 0 0-4.9 0C4.4 1.6 3.6 1.8 3.6 1.8a3.6 3.6 0 0 0-.1 2.7 3.9 3.9 0 0 0-1 2.7c0 3.9 2.4 4.7 4.6 5a2.3 2.3 0 0 0-.6 1.7v2.6" />
+              </svg>
             </a>
             {member.links.linkedin && (
-              <a href={member.links.linkedin} lang="en">
-                LinkedIn
+              <a href={member.links.linkedin} lang="en" aria-label="LinkedIn">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect x="2" y="2" width="14" height="14" rx="2.5" />
+                  <path d="M5.5 8v4.5M5.5 5.5v.01M8.5 12.5V8m0 2.2c0-1.4 1-2.2 2-2.2s2 .6 2 2.2v2.3" />
+                </svg>
               </a>
             )}
           </nav>
@@ -107,7 +149,7 @@ export default function MemberPage() {
       </section>
       {member.skills.length > 0 && (
         <section
-          className="member-resume__section"
+          className="member-resume__section member-resume__section--skills"
           aria-labelledby="resume-skills"
         >
           <h2 id="resume-skills">مهارت‌ها</h2>
@@ -160,6 +202,8 @@ export default function MemberPage() {
           </ol>
         </section>
       )}
+      <MemberProjects slug={member.slug} />
+      <MemberPosts slug={member.slug} />
     </main>
   )
 }
