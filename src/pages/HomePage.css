@@ -7,22 +7,24 @@
 }
 
 .home-posts__heading {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
   align-items: baseline;
-  justify-content: space-between;
   gap: var(--space-2) var(--space-4);
   margin-block-end: var(--space-4);
 }
 
 .home-posts__heading h2 {
+  grid-column: 2;
   margin: 0;
   font-size: clamp(1.625rem, 4vw, 3.25rem);
+  text-align: center;
 }
 
 .home-posts__all {
   display: inline-flex;
   align-items: center;
+  justify-self: end;
   gap: var(--space-2);
   min-block-size: 44px;
 }
@@ -86,6 +88,20 @@
 }
 
 @media (max-width: 700px) {
+  .home-posts__heading {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0;
+  }
+
+  .home-posts__heading h2 {
+    grid-column: 1;
+  }
+
+  .home-posts__all {
+    justify-self: center;
+  }
+
   .home-posts__row {
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: var(--space-2);
