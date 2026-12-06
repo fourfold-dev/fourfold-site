@@ -2,7 +2,6 @@ import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { getMembers } from '../api/members.ts'
 import FeaturedProjects from '../components/home/FeaturedProjects.tsx'
-import Button from '../components/ui/Button.tsx'
 import { homePortraits, team } from '../data/team.ts'
 import { getMemberBySlug } from '../lib/members.ts'
 import type { Member } from '../types/types.ts'
@@ -11,7 +10,7 @@ import LatestPosts from '../components/home/LatestPosts.tsx'
 
 export default function HomePage() {
   const [members, setMembers] = useState<Member[]>([])
-  const [showSource, setShowSource] = useState(false)
+
   useEffect(() => {
     let active = true
 
@@ -34,12 +33,6 @@ export default function HomePage() {
 
           <h1 id="home-title">{team.headline}</h1>
           <p>{team.description}</p>
-          <Button
-            className="home-hero__source-toggle"
-            onClick={() => setShowSource((current) => !current)}
-          >
-            {showSource ? 'پنهان کردن کد' : 'نمایش کد اعضا'}
-          </Button>
         </div>
 
         <ul className="home-hero__portraits" aria-label="اعضای تیم">
