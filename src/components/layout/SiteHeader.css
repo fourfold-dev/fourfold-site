@@ -37,7 +37,7 @@
   flex-wrap: wrap;
   grid-column: 2;
   justify-content: center;
-  gap: var(--space-6);
+  gap: clamp(2rem, 3vw, 2.75rem);
 }
 
 .site-header__nav a {
@@ -46,6 +46,7 @@
   min-height: 44px;
   color: var(--color-text);
   text-decoration: none;
+  font-size: 1.125rem;
 }
 
 .site-header__nav a:hover,

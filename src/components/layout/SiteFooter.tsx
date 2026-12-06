@@ -5,15 +5,11 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <Link to="/" className="site-footer__brand">
-          <img
-            src={`${import.meta.env.BASE_URL}favicon.svg`}
-            alt=""
-            width={32}
-            height={32}
-          />
-          <span lang="en">fourfold</span>
-        </Link>
+        <div className="site-footer__social">
+          <p className="site-footer__label">شبکه‌های اجتماعی</p>
+          <a href="https://github.com/fourfold-dev">گیت‌هاب</a>
+          <Link to="/team">لینکدین در پروفایل اعضا</Link>
+        </div>
 
         <nav className="site-footer__nav" aria-labelledby="footer-navigation">
           <p className="site-footer__label" id="footer-navigation">
@@ -26,11 +22,18 @@ export default function SiteFooter() {
           ))}
         </nav>
 
-        <div className="site-footer__social">
-          <p className="site-footer__label">شبکه‌های اجتماعی</p>
-          <a href="https://github.com/fourfold-dev">گیت‌هاب</a>
-          <Link to="/team">لینکدین در پروفایل اعضا</Link>
-        </div>
+        <Link
+          to="/"
+          className="site-footer__brand"
+          aria-label="فورفولد، صفحهٔ خانه"
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}favicon.svg`}
+            alt=""
+            width={72}
+            height={72}
+          />
+        </Link>
       </div>
       <p className="site-footer__wordmark" dir="ltr" aria-hidden="true">
         <span className="site-footer__wordmark-text">
