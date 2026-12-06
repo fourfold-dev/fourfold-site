@@ -1,11 +1,35 @@
 import { Outlet } from '@tanstack/react-router'
+import type { FocusEvent } from 'react'
 import SiteFooter from './SiteFooter.tsx'
 import SiteHeader from './SiteHeader.tsx'
 import './SiteLayout.css'
 
 export default function SiteLayout() {
+  function revealKeyboardFocus({
+    currentTarget,
+    target,
+  }: FocusEvent<HTMLDivElement>) {
+    const header = currentTarget.querySelector('.site-header')
+    if (!header || header.contains(target) || !target.matches(':focus-visible'))
+      return
+
+    // Measure after the browser has finished scrolling for the new focus target.
+    requestAnimationFrame(() => {
+      if (document.activeElement !== target) return
+
+      const focusRingClearance = 8
+      const visibleTop =
+        header.getBoundingClientRect().bottom + focusRingClearance
+      const targetTop = target.getBoundingClientRect().top
+
+      if (targetTop < visibleTop) {
+        window.scrollBy({ top: targetTop - visibleTop, behavior: 'instant' })
+      }
+    })
+  }
+
   return (
-    <div className="site-layout">
+    <div className="site-layout" onFocus={revealKeyboardFocus}>
       <SiteHeader />
       <div className="site-layout__content">
         <Outlet />
