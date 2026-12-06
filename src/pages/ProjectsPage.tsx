@@ -77,15 +77,17 @@ export default function ProjectsPage() {
   }
 
   return (
-    <>
+    <main className="projects-page">
       <h1>{labels.title}</h1>
-      <ProjectsSearch
-        value={search.q ?? ''}
-        onChange={handleSearchChange}
-        label={labels.searchLabel}
-        placeholder={labels.searchPlaceholder}
-      />
+      <div className="projects-filters">
+        <ProjectsSearch
+          value={search.q ?? ''}
+          onChange={handleSearchChange}
+          label={labels.searchLabel}
+          placeholder={labels.searchPlaceholder}
+        />
+      </div>
       {renderContent()}
-    </>
+    </main>
   )
 }

@@ -12,3 +12,9 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Filters area: separated from the results by a line, as in the design */
+.projects-filters {
+  padding-block-end: var(--space-8);
+  border-block-end: 1px solid var(--color-border);
+}

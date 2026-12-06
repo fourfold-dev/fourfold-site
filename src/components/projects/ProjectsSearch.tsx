@@ -17,7 +17,7 @@ export default function ProjectsSearch({
   const inputId = useId()
 
   return (
-    <div className="projects-search">
+    <div className="projects-search" role="search">
       <label className="projects-search-label" htmlFor={inputId}>
         {label}
       </label>
