@@ -1,6 +1,7 @@
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { getMembers } from '../api/members'
+import MemberPosts from '../components/team/MemberPosts'
 import MemberProjects from '../components/team/MemberProjects'
 import { getMemberBySlug } from '../lib/members'
 import type { Member } from '../types/types'
@@ -162,6 +163,7 @@ export default function MemberPage() {
         </section>
       )}
       <MemberProjects slug={member.slug} />
+      <MemberPosts slug={member.slug} />
     </main>
   )
 }
