@@ -1,8 +1,5 @@
 .home-posts {
-  box-sizing: border-box;
-  max-inline-size: 75rem;
-  margin-inline: auto;
-  padding: 0 var(--space-4) var(--space-8);
+  padding-block-end: var(--space-8);
   overflow-wrap: anywhere;
 }
 

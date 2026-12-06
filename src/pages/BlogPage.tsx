@@ -37,7 +37,7 @@ export default function BlogPage() {
 
   return (
     <section
-      className="blog-index"
+      className="site-container blog-index"
       lang="fa"
       dir="rtl"
       aria-labelledby="blog-title"

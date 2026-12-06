@@ -16,7 +16,10 @@ export default function LatestPosts({ members }: { members: Member[] }) {
 
   if (latestPosts.length === 0) return null
   return (
-    <section className="home-posts" aria-labelledby="home-posts-title">
+    <section
+      className="site-container home-posts"
+      aria-labelledby="home-posts-title"
+    >
       <header className="home-posts__heading">
         <h2 id="home-posts-title">آخرین نوشته‌ها</h2>
         <Link to="/blog" className="home-posts__all">

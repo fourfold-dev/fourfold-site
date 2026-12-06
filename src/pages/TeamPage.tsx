@@ -34,7 +34,7 @@ export default function TeamPage() {
   }
 
   return (
-    <main className="team-page" lang="fa" dir="rtl">
+    <main className="site-container team-page" lang="fa" dir="rtl">
       <header className="team-page__intro">
         <div>
           <p className="team-page__label">اعضای تیم</p>

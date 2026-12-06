@@ -36,7 +36,10 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
   }, [])
 
   return (
-    <section className="home-projects" aria-labelledby="home-projects-title">
+    <section
+      className="site-container home-projects"
+      aria-labelledby="home-projects-title"
+    >
       <h2 id="home-projects-title">پروژه‌های منتخب</h2>
 
       {projects === 'loading' ? (
