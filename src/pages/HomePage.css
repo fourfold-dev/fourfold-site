@@ -6,15 +6,95 @@
   overflow-wrap: anywhere;
 }
 
-.home-posts h2 {
-  margin: 0 0 var(--space-4);
-  font-size: clamp(1.375rem, 3.5vw, 2rem);
+.home-posts__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-block-end: var(--space-4);
 }
 
-.home-posts ul {
+.home-posts__heading h2 {
   margin: 0;
-  padding-inline-start: var(--space-6);
-  line-height: 1.75;
+  font-size: clamp(1.625rem, 4vw, 3.25rem);
+}
+
+.home-posts__all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+}
+
+.home-posts__list {
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--color-border-strong);
+  list-style: none;
+}
+
+.home-posts__row {
+  --post-author-color: var(--color-accent-ink);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 8rem);
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-6) var(--space-2);
+  border-block-end: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.home-posts__row[data-author='hamed'] {
+  --post-author-color: var(--color-accent-coral-ink);
+}
+
+.home-posts__row[data-author='rozhin'] {
+  --post-author-color: var(--color-accent-violet-ink);
+}
+
+.home-posts__row[data-author='shayan'] {
+  --post-author-color: var(--color-accent-cyan-ink);
+}
+
+.home-posts__row:is(:hover, :focus-visible) {
+  background-color: var(--color-surface);
+  color: var(--color-accent-ink);
+}
+
+.home-posts__title {
+  font-size: clamp(1.125rem, 2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.home-posts__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.home-posts__meta bdi {
+  color: var(--post-author-color);
+}
+
+.home-posts__row .ui-chip {
+  justify-self: end;
+}
+
+@media (max-width: 700px) {
+  .home-posts__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-2);
+    padding-block: var(--space-4);
+  }
+
+  .home-posts__title {
+    grid-column: 1 / -1;
+  }
 }
 
 .home-hero {

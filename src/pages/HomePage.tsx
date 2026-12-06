@@ -69,7 +69,7 @@ export default function HomePage() {
       </section>
       <FeaturedProjects members={members} />
 
-      <LatestPosts />
+      <LatestPosts members={members} />
     </main>
   )
 }
