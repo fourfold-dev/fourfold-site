@@ -163,6 +163,7 @@ export default function ProjectsPage() {
               options={getUsedMemberSlugs(state.projects).map((slug) => ({
                 value: slug,
                 label: getMemberBySlug(members, slug)?.name ?? slug,
+                member: slug,
               }))}
               selected={search.member}
               onSelect={handleMemberSelect}

@@ -4,6 +4,7 @@ import './FilterChips.css'
 type FilterOption<T extends string> = {
   value: T
   label: string
+  member?: string
 }
 
 type FilterChipsProps<T extends string> = {
@@ -50,6 +51,13 @@ export default function FilterChips<T extends string>({
           dir="auto"
           onClick={() => select(option.value)}
         >
+          {option.member !== undefined && (
+            <span
+              className="filter-chips-dot"
+              data-member={option.member}
+              aria-hidden="true"
+            />
+          )}
           {option.label}
         </button>
       ))}

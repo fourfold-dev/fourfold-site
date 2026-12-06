@@ -7,20 +7,25 @@
 }
 
 .filter-chips-label {
+  min-inline-size: 4.5rem; /* TODO: theme variable */
   color: var(--color-text-muted);
+  font-size: 0.875rem; /* TODO: theme variable */
 }
 
 .filter-chips-chip {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: 44px; /* TODO: theme variable */
   padding-block: 0;
-  padding-inline: var(--space-4);
+  padding-inline: 0.875rem; /* TODO: theme variable */
   border: 1px solid var(--color-border);
   border-radius: 999px; /* TODO: theme variable */
   background-color: transparent;
   color: var(--color-text-muted);
   font: inherit;
+  font-size: 0.875rem; /* TODO: theme variable */
+  font-weight: 500;
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -38,6 +43,31 @@
   border-color: var(--color-text);
   background-color: var(--color-text);
   color: var(--color-background);
+}
+
+/* Member dot: a small circle in the member's color */
+.filter-chips-dot {
+  --chip-dot: var(--color-accent);
+
+  flex: none;
+  inline-size: 0.5rem; /* TODO: theme variable */
+  block-size: 0.5rem; /* TODO: theme variable */
+  border-radius: 50%;
+  background-color: var(--chip-dot);
+}
+
+/* TODO: move this member color mapping to the theme,
+   so it lives in one place instead of seven */
+.filter-chips-dot[data-member='rozhin'] {
+  --chip-dot: var(--color-accent-violet);
+}
+
+.filter-chips-dot[data-member='hamed'] {
+  --chip-dot: var(--color-accent-coral);
+}
+
+.filter-chips-dot[data-member='shayan'] {
+  --chip-dot: var(--color-accent-cyan);
 }
 
 .filter-chips-chip:focus-visible {
