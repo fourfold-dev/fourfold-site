@@ -1,5 +1,6 @@
 import { getRouteApi } from '@tanstack/react-router'
 import ProjectCard from '../components/projects/ProjectCard'
+import ProjectsSearch from '../components/projects/ProjectsSearch'
 import { getMemberBySlug } from '../lib/members'
 import { filterProjects } from '../lib/projects'
 import { useMembers } from '../lib/useMembers'
@@ -12,6 +13,8 @@ const labels = {
   error: 'دریافت اطلاعات پروژه‌ها ممکن نشد.',
   empty: 'هنوز پروژه‌ای ثبت نشده.',
   noMatch: 'هیچ پروژه‌ای با این فیلترها پیدا نشد.',
+  searchLabel: 'جست‌وجوی پروژه‌ها',
+  searchPlaceholder: 'جست‌وجو در عنوان، توضیحات یا ابزار',
 }
 
 const projectsRoute = getRouteApi('/projects')
@@ -20,6 +23,17 @@ export default function ProjectsPage() {
   const state = useProjects()
   const members = useMembers()
   const search = projectsRoute.useSearch()
+  const navigate = projectsRoute.useNavigate()
+
+  function handleSearchChange(value: string) {
+    navigate({
+      search: (previous) => ({
+        ...previous,
+        q: value === '' ? undefined : value,
+      }),
+      replace: true,
+    })
+  }
 
   function renderContent() {
     if (state.status === 'loading') {
@@ -65,6 +79,12 @@ export default function ProjectsPage() {
   return (
     <>
       <h1>{labels.title}</h1>
+      <ProjectsSearch
+        value={search.q ?? ''}
+        onChange={handleSearchChange}
+        label={labels.searchLabel}
+        placeholder={labels.searchPlaceholder}
+      />
       {renderContent()}
     </>
   )
