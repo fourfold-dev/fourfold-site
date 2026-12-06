@@ -9,6 +9,9 @@
 .projects-page > h1 {
   margin: 0;
   margin-block-end: calc(var(--space-6) + var(--space-8));
+  font-size: clamp(1.75rem, 4vw, 3.5rem); /* TODO: theme variable */
+  font-weight: 800;
+  line-height: 1.25;
 }
 
 .projects-filters {
@@ -31,6 +34,7 @@
 
 .projects-count {
   margin: 0;
+  font-size: 1.625rem; /* TODO: theme variable */
   font-weight: 600;
 }
 

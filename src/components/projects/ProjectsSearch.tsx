@@ -40,7 +40,6 @@ export default function ProjectsSearch({
           className="projects-search-input"
           id={inputId}
           type="search"
-          dir="auto"
           value={value}
           placeholder={placeholder}
           onChange={(event) => onChange(event.target.value)}

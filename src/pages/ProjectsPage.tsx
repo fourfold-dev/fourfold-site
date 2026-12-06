@@ -20,7 +20,7 @@ const labels = {
   error: 'دریافت اطلاعات پروژه‌ها ممکن نشد.',
   empty: 'هنوز پروژه‌ای ثبت نشده.',
   noMatch: 'هیچ پروژه‌ای با این فیلترها پیدا نشد.',
-  searchLabel: 'جست‌وجوی پروژه‌ها',
+  searchLabel: 'جست‌وجو',
   searchPlaceholder: 'جست‌وجو در عنوان، توضیحات یا ابزار',
   membersLabel: 'اعضا',
   tagsLabel: 'ابزارها',
