@@ -33,7 +33,13 @@ export default function SiteFooter() {
         </div>
       </div>
       <p className="site-footer__wordmark" dir="ltr" aria-hidden="true">
-        fourfold<span>/</span>
+        <span className="site-footer__wordmark-text">
+          <span>fo</span>
+          <span>ur</span>
+          <span>fo</span>
+          <span>ld</span>
+          <span className="site-footer__slash">/</span>
+        </span>
       </p>
     </footer>
   )
