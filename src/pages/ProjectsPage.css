@@ -19,6 +19,59 @@
   border-block-end: 1px solid var(--color-border);
 }
 
+/* Results bar: count on one side, clear button on the other */
+.projects-results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.projects-count {
+  margin: 0;
+  font-weight: 600;
+}
+
+.projects-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px; /* TODO: theme variable */
+  padding-block: 0;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 999px; /* TODO: theme variable */
+  background-color: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.projects-clear:hover {
+  border-color: var(--color-text);
+  transform: translateY(calc(var(--space-2) / -4));
+}
+
+.projects-clear:focus-visible {
+  outline: 2px solid var(--color-accent-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-clear {
+    transition: none;
+  }
+
+  .projects-clear:hover {
+    transform: none;
+  }
+}
+
 .projects-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -1,4 +1,5 @@
 import { getRouteApi } from '@tanstack/react-router'
+import { useRef } from 'react'
 import FilterChips from '../components/projects/FilterChips'
 import ProjectCard from '../components/projects/ProjectCard'
 import ProjectsSearch from '../components/projects/ProjectsSearch'
@@ -24,7 +25,11 @@ const labels = {
   membersLabel: 'اعضا',
   tagsLabel: 'ابزارها',
   all: 'همه',
+  count: (count: string) => `${count} پروژه پیدا شد`,
+  clearFilters: 'پاک کردن فیلترها',
 }
+
+const numberFormat = new Intl.NumberFormat('fa-IR')
 
 const projectsRoute = getRouteApi('/projects')
 
@@ -33,6 +38,12 @@ export default function ProjectsPage() {
   const members = useMembers()
   const search = projectsRoute.useSearch()
   const navigate = projectsRoute.useNavigate()
+  const statusRef = useRef<HTMLParagraphElement>(null)
+
+  const hasFilters =
+    search.q !== undefined ||
+    search.member !== undefined ||
+    search.tag !== undefined
 
   function handleSearchChange(value: string) {
     navigate({
@@ -56,6 +67,21 @@ export default function ProjectsPage() {
     })
   }
 
+  function handleClearFilters() {
+    navigate({
+      search: (previous) => ({
+        ...previous,
+        q: undefined,
+        member: undefined,
+        tag: undefined,
+      }),
+    })
+    // The clear button disappears after this click, so keyboard focus would
+    // fall back to the start of the page. Move it to the status message instead:
+    // the user keeps their place and hears the new count.
+    statusRef.current?.focus()
+  }
+
   function renderContent() {
     if (state.status === 'loading') {
       return <p role="status">{labels.loading}</p>
@@ -75,25 +101,47 @@ export default function ProjectsPage() {
       tag: search.tag,
     })
 
-    if (visibleProjects.length === 0) {
-      return <p role="status">{labels.noMatch}</p>
-    }
-
     return (
-      <ul className="projects-list">
-        {visibleProjects.map((project, index) => (
-          <li key={project.id}>
-            <ProjectCard
-              project={project}
-              memberNames={project.collaborators.map(
-                (slug) => getMemberBySlug(members, slug)?.name ?? slug,
-              )}
-              position={index + 1}
-              total={visibleProjects.length}
-            />
-          </li>
-        ))}
-      </ul>
+      <>
+        <div className="projects-results-bar">
+          <p
+            className="projects-count"
+            role="status"
+            ref={statusRef}
+            tabIndex={-1}
+          >
+            {visibleProjects.length > 0
+              ? labels.count(numberFormat.format(visibleProjects.length))
+              : labels.noMatch}
+          </p>
+          {hasFilters && (
+            <button
+              className="projects-clear"
+              type="button"
+              onClick={handleClearFilters}
+            >
+              {labels.clearFilters}
+              <span aria-hidden="true">×</span>
+            </button>
+          )}
+        </div>
+        {visibleProjects.length > 0 && (
+          <ul className="projects-list">
+            {visibleProjects.map((project, index) => (
+              <li key={project.id}>
+                <ProjectCard
+                  project={project}
+                  memberNames={project.collaborators.map(
+                    (slug) => getMemberBySlug(members, slug)?.name ?? slug,
+                  )}
+                  position={index + 1}
+                  total={visibleProjects.length}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </>
     )
   }
 
