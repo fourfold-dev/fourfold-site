@@ -145,6 +145,46 @@
   overflow-wrap: anywhere;
 }
 
+.member-resume__work-list,
+.member-resume__project-tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-resume__work-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+}
+
+.member-resume__work-list .ui-card {
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.member-resume__work-list h3 {
+  margin: 0 0 var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.member-resume__work-list p {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-soft);
+  line-height: 1.65;
+}
+
+.member-resume__work-list time {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.member-resume__project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 .member-resume__timeline {
   margin: 0;
   padding: 0;
