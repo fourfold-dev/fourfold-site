@@ -17,13 +17,13 @@ export function validateProjectsSearch(
 ): ProjectsSearch {
   const rawQ =
     typeof search.q === 'string' || typeof search.q === 'number'
-      ? String(search.q).trim()
+      ? String(search.q)
       : ''
   const rawTag =
     typeof search.tag === 'string' ? search.tag.trim().toLowerCase() : ''
 
   return {
-    q: rawQ === '' ? undefined : rawQ,
+    q: rawQ.trim() === '' ? undefined : rawQ,
     member: typeof search.member === 'string' ? search.member : undefined,
     tag: TAGS.find((tag) => tag.toLowerCase() === rawTag),
   }
@@ -70,6 +70,11 @@ export function getProjectsByMember(
 ): Project[] {
   const results = filterProjects(projects, { member: memberSlug })
   return results
+}
+
+export function getUsedMemberSlugs(projects: Project[]): string[] {
+  const allSlugs = projects.flatMap((project) => project.collaborators)
+  return [...new Set(allSlugs)]
 }
 
 export function getUsedTags(projects: Project[]): Tag[] {

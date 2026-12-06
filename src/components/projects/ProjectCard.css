@@ -1,8 +1,24 @@
 .project-card {
+  --project-ink: var(--color-accent-ink);
+
   position: relative;
   display: grid;
   height: 100%;
   transition: transform 0.35s ease;
+}
+
+/* TODO: move this member color mapping to the theme,
+   so it lives in one place instead of seven */
+.project-card[data-member='rozhin'] {
+  --project-ink: var(--color-accent-violet-ink);
+}
+
+.project-card[data-member='hamed'] {
+  --project-ink: var(--color-accent-coral-ink);
+}
+
+.project-card[data-member='shayan'] {
+  --project-ink: var(--color-accent-cyan-ink);
 }
 
 .project-card:hover {
@@ -34,6 +50,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   color: var(--color-text-muted);
+  font-size: 0.875rem; /* TODO: theme variable */
 }
 
 .project-card-preview {
@@ -43,8 +60,10 @@
   block-size: 9.375rem;
   padding-inline: var(--space-4);
   border: 1px solid var(--color-border);
+  border-radius: 0.875rem; /* TODO: theme variable */
   background-color: var(--color-background);
-  color: var(--color-accent-ink);
+  color: var(--project-ink);
+  font-size: 2.5rem; /* TODO: theme variable */
   font-weight: 800;
   text-align: center;
 }
@@ -60,12 +79,20 @@
   inset: 0;
 }
 
+.project-card-title {
+  font-size: 1.625rem; /* TODO: theme variable */
+  line-height: 1.4;
+}
+
 .project-card-description {
   color: var(--color-text-muted);
+  font-size: 0.9375rem; /* TODO: theme variable */
+  line-height: 1.6;
 }
 
 .project-card-members {
   color: var(--color-text-muted);
+  font-size: 0.875rem; /* TODO: theme variable */
 }
 
 .project-card-member-names {

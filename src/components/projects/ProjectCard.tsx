@@ -42,7 +42,12 @@ export default function ProjectCard({
   total,
 }: ProjectCardProps) {
   return (
-    <article className="project-card">
+    <article
+      className="project-card"
+      data-member={
+        project.kind === 'Gang of Forty' ? project.collaborators[0] : undefined
+      }
+    >
       <Card>
         <div className="project-card-body">
           <p className="project-card-meta">
@@ -64,10 +69,11 @@ export default function ProjectCard({
               className="project-card-link"
               to="/projects/$id"
               params={{ id: project.id }}
+              dir="auto"
             >
-              <span dir="auto">{project.title}</span>
+              {project.title}
               {' — '}
-              <span dir="auto">{project.subtitle}</span>
+              {project.subtitle}
             </Link>
           </h2>
 
