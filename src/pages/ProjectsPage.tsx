@@ -1,3 +1,71 @@
+import { getRouteApi } from '@tanstack/react-router'
+import ProjectCard from '../components/projects/ProjectCard'
+import { getMemberBySlug } from '../lib/members'
+import { filterProjects } from '../lib/projects'
+import { useMembers } from '../lib/useMembers'
+import { useProjects } from '../lib/useProjects'
+import './ProjectsPage.css'
+
+const labels = {
+  title: 'پروژه‌ها',
+  loading: 'در حال بارگذاری پروژه‌ها…',
+  error: 'دریافت اطلاعات پروژه‌ها ممکن نشد.',
+  empty: 'هنوز پروژه‌ای ثبت نشده.',
+  noMatch: 'هیچ پروژه‌ای با این فیلترها پیدا نشد.',
+}
+
+const projectsRoute = getRouteApi('/projects')
+
 export default function ProjectsPage() {
-  return <h1>Projects</h1>
+  const state = useProjects()
+  const members = useMembers()
+  const search = projectsRoute.useSearch()
+
+  function renderContent() {
+    if (state.status === 'loading') {
+      return <p role="status">{labels.loading}</p>
+    }
+
+    if (state.status === 'error') {
+      return <p role="alert">{labels.error}</p>
+    }
+
+    if (state.projects.length === 0) {
+      return <p role="status">{labels.empty}</p>
+    }
+
+    const visibleProjects = filterProjects(state.projects, {
+      searchTerm: search.q,
+      member: search.member,
+      tag: search.tag,
+    })
+
+    if (visibleProjects.length === 0) {
+      return <p role="status">{labels.noMatch}</p>
+    }
+
+    return (
+      <ul className="projects-list">
+        {visibleProjects.map((project, index) => (
+          <li key={project.id}>
+            <ProjectCard
+              project={project}
+              memberNames={project.collaborators.map(
+                (slug) => getMemberBySlug(members, slug)?.name ?? slug,
+              )}
+              position={index + 1}
+              total={visibleProjects.length}
+            />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  return (
+    <>
+      <h1>{labels.title}</h1>
+      {renderContent()}
+    </>
+  )
 }

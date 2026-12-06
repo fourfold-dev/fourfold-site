@@ -6,6 +6,29 @@ export type ProjectFilters = {
   tag?: string
 }
 
+export type ProjectsSearch = {
+  q?: string
+  member?: string
+  tag?: Tag
+}
+
+export function validateProjectsSearch(
+  search: Record<string, unknown>,
+): ProjectsSearch {
+  const rawQ =
+    typeof search.q === 'string' || typeof search.q === 'number'
+      ? String(search.q).trim()
+      : ''
+  const rawTag =
+    typeof search.tag === 'string' ? search.tag.trim().toLowerCase() : ''
+
+  return {
+    q: rawQ === '' ? undefined : rawQ,
+    member: typeof search.member === 'string' ? search.member : undefined,
+    tag: TAGS.find((tag) => tag.toLowerCase() === rawTag),
+  }
+}
+
 export function filterProjects(
   projects: Project[],
   filters: ProjectFilters,

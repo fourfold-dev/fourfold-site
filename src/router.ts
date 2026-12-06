@@ -12,6 +12,7 @@ import ProjectDetails from './pages/ProjectDetails.tsx'
 import ProjectsPage from './pages/ProjectsPage.tsx'
 import TeamPage from './pages/TeamPage.tsx'
 import SiteLayout from './components/layout/SiteLayout.tsx'
+import { validateProjectsSearch } from './lib/projects.ts'
 
 const rootRoute = createRootRoute({
   component: SiteLayout,
@@ -39,6 +40,7 @@ const memberRoute = createRoute({
 const projectsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/projects',
+  validateSearch: validateProjectsSearch,
   component: ProjectsPage,
 })
 
