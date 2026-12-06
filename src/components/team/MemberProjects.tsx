@@ -28,6 +28,10 @@ export default function MemberProjects({ slug }: { slug: string }) {
     }
   }, [])
 
+  const memberProjects = Array.isArray(projects)
+    ? getProjectsByMember(projects, slug)
+    : []
+
   return (
     <section
       className="member-resume__section"
@@ -38,9 +42,11 @@ export default function MemberProjects({ slug }: { slug: string }) {
         <p role="status">در حال بارگذاری پروژه‌ها…</p>
       ) : projects === 'error' ? (
         <p role="alert">دریافت پروژه‌ها ممکن نشد.</p>
+      ) : memberProjects.length === 0 ? (
+        <p>هنوز پروژه‌ای برای این عضو ثبت نشده است.</p>
       ) : (
         <ul className="member-resume__work-list">
-          {getProjectsByMember(projects, slug).map((project) => (
+          {memberProjects.map((project) => (
             <li key={project.id}>
               <Card>
                 <h3>
