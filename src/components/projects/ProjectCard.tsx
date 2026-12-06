@@ -64,10 +64,11 @@ export default function ProjectCard({
               className="project-card-link"
               to="/projects/$id"
               params={{ id: project.id }}
+              dir="auto"
             >
-              <span dir="auto">{project.title}</span>
+              {project.title}
               {' — '}
-              <span dir="auto">{project.subtitle}</span>
+              {project.subtitle}
             </Link>
           </h2>
 
