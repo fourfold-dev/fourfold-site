@@ -1,5 +1,7 @@
+import { getRouteApi } from '@tanstack/react-router'
 import ProjectCard from '../components/projects/ProjectCard'
 import { getMemberBySlug } from '../lib/members'
+import { filterProjects } from '../lib/projects'
 import { useMembers } from '../lib/useMembers'
 import { useProjects } from '../lib/useProjects'
 import './ProjectsPage.css'
@@ -10,9 +12,21 @@ const labels = {
   error: 'دریافت اطلاعات پروژه‌ها ممکن نشد.',
 }
 
+const projectsRoute = getRouteApi('/projects')
+
 export default function ProjectsPage() {
   const state = useProjects()
   const members = useMembers()
+  const search = projectsRoute.useSearch()
+
+  const visibleProjects =
+    state.status === 'success'
+      ? filterProjects(state.projects, {
+          searchTerm: search.q,
+          member: search.member,
+          tag: search.tag,
+        })
+      : []
 
   return (
     <>
@@ -23,7 +37,7 @@ export default function ProjectsPage() {
         <p role="alert">{labels.error}</p>
       ) : (
         <ul className="projects-list">
-          {state.projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <li key={project.id}>
               <ProjectCard
                 project={project}
@@ -31,7 +45,7 @@ export default function ProjectsPage() {
                   (slug) => getMemberBySlug(members, slug)?.name ?? slug,
                 )}
                 position={index + 1}
-                total={state.projects.length}
+                total={visibleProjects.length}
               />
             </li>
           ))}
