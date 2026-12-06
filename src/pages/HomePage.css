@@ -58,8 +58,21 @@
 }
 
 .home-posts__row:is(:hover, :focus-visible) {
-  background-color: var(--color-surface);
-  color: var(--color-accent-ink);
+  background-color: color-mix(
+    in srgb,
+    var(--color-surface) 92%,
+    var(--color-accent-violet-ink)
+  );
+}
+
+.home-posts__row:focus-visible {
+  outline-color: var(--color-accent-violet-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-posts__row {
+    transition: background-color 180ms ease-out;
+  }
 }
 
 .home-posts__title {
