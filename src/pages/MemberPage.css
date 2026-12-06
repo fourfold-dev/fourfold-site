@@ -285,3 +285,129 @@
     max-width: 23rem;
   }
 }
+
+@media print {
+  .site-layout:has(.member-resume[data-member]) {
+    display: block;
+    min-height: 0;
+    background: #fff;
+  }
+
+  .site-layout:has(.member-resume[data-member])
+    > :is(.site-header, .site-footer),
+  .member-resume[data-member]
+    :is(.member-resume__breadcrumb, .member-resume__download) {
+    display: none;
+  }
+
+  .member-resume[data-member] {
+    --color-text: #111;
+    --color-text-soft: #222;
+    --color-text-muted: #444;
+    --color-accent-ink: #111;
+    --color-accent-coral-ink: #111;
+    --color-accent-cyan-ink: #111;
+    --color-accent-violet-ink: #111;
+    --color-background: #fff;
+    --color-surface: #fff;
+    --color-border: #aaa;
+    --color-border-strong: #aaa;
+
+    max-width: none;
+    padding: 8mm;
+    color: var(--color-text);
+    font-size: 10pt;
+  }
+
+  .member-resume__profile {
+    grid-template-columns: minmax(0, 1fr) 25mm;
+    gap: 5mm;
+    padding-block: 0 4mm;
+    break-inside: avoid;
+  }
+
+  .member-resume__identity h1 {
+    font-size: 22pt;
+  }
+
+  .member-resume__position {
+    margin-block: 2mm 1mm;
+    font-size: 12pt;
+  }
+
+  .member-resume__contacts {
+    display: grid;
+    justify-items: start;
+    gap: 1mm;
+    margin-block-start: 2mm;
+  }
+
+  .member-resume__contacts a {
+    display: block;
+    inline-size: auto;
+    block-size: auto;
+    border: 0;
+    direction: ltr;
+    overflow-wrap: anywhere;
+  }
+
+  .member-resume__contacts svg,
+  .member-resume__frame::before {
+    display: none;
+  }
+
+  .member-resume__contacts a::after {
+    content: attr(href);
+  }
+
+  .member-resume__frame {
+    width: 100%;
+  }
+
+  .member-resume__section {
+    display: block;
+    padding-block: 3mm;
+    text-align: start;
+  }
+
+  .member-resume__section > h2 {
+    margin-block-end: 2mm;
+    font-size: 13pt;
+    break-after: avoid;
+  }
+
+  .member-resume__section > p {
+    font-size: inherit;
+  }
+
+  .member-resume__skills {
+    justify-content: start;
+  }
+
+  .member-resume__skills li {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    padding: 1mm 3mm;
+    border-block-end-width: 1px;
+  }
+
+  .member-resume__timeline li {
+    padding-block-end: 2mm;
+    break-inside: avoid;
+  }
+
+  .member-resume__work-list {
+    display: block;
+  }
+
+  .member-resume__work-list > li {
+    margin-block-end: 2mm;
+    break-inside: avoid;
+  }
+
+  .member-resume__work-list .ui-card {
+    height: auto;
+    padding: 2mm 3mm;
+    box-shadow: none;
+  }
+}
