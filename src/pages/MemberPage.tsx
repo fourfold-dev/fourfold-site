@@ -82,6 +82,13 @@ export default function MemberPage() {
           <h1>{member.name}</h1>
           <p className="member-resume__position">{member.position}</p>
           <p className="member-resume__duty">{member.duty}</p>
+          <a
+            className="member-resume__download"
+            href={member.resumeUrl}
+            download
+          >
+            دانلود رزومه (PDF)
+          </a>
           <nav className="member-resume__contacts" aria-label="راه‌های ارتباطی">
             {member.links.email && (
               <a href={`mailto:${member.links.email}`} aria-label="ایمیل">

@@ -54,11 +54,30 @@
   font-weight: 600;
 }
 
+.member-resume__download {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-block-start: var(--space-6);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--resume-accent);
+  border-radius: 999px;
+  color: var(--resume-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.member-resume__download:hover {
+  background-color: var(--color-surface);
+  color: var(--resume-accent);
+}
+
 .member-resume__contacts {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-block-start: var(--space-6);
+  margin-block-start: var(--space-4);
 }
 
 .member-resume__contacts a {
