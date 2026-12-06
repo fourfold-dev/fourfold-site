@@ -1,9 +1,31 @@
+import { isTag } from '../api/projects'
 import { TAGS, type Project, type Tag } from '../types/types'
 
 export type ProjectFilters = {
   searchTerm?: string
   member?: string
   tag?: string
+}
+
+export type ProjectsSearch = {
+  q?: string
+  member?: string
+  tag?: Tag
+}
+
+export function validateProjectsSearch(
+  search: Record<string, unknown>,
+): ProjectsSearch {
+  const rawQ =
+    typeof search.q === 'string' || typeof search.q === 'number'
+      ? String(search.q).trim()
+      : ''
+
+  return {
+    q: rawQ === '' ? undefined : rawQ,
+    member: typeof search.member === 'string' ? search.member : undefined,
+    tag: isTag(search.tag) ? search.tag : undefined,
+  }
 }
 
 export function filterProjects(

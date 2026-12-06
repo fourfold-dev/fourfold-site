@@ -10,7 +10,7 @@ import { isRecord, keepValidData } from './validation'
 
 const PROJECTS_FILE = 'projects.json'
 
-function isTag(value: unknown): value is Tag {
+export function isTag(value: unknown): value is Tag {
   return TAGS.some((tag) => tag === value)
 }
 
