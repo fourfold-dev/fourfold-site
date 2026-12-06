@@ -1,14 +1,21 @@
 import { Link, useLocation } from '@tanstack/react-router'
+import { useEffect, useRef } from 'react'
 import './NotFoundPage.css'
 
 export default function NotFoundPage() {
   const pathname = useLocation({ select: (location) => location.pathname })
 
+  const headingRef = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    headingRef.current?.focus()
+  }, [pathname])
+
   return (
     <main className="not-found-page" lang="fa" dir="rtl">
       <section className="not-found-page__intro">
         <p className="not-found-page__status">خطای ۴۰۴</p>
-        <h1>
+        <h1 ref={headingRef} tabIndex={-1}>
           این صفحه <em>پیدا نشد.</em>
         </h1>
         <p className="not-found-page__description">
