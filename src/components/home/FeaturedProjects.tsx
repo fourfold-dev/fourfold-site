@@ -22,7 +22,7 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
     getProjects().then(
       (data) => {
         if (active) {
-          setProjects(data)
+          setProjects(data.filter((project) => project.featured))
         }
       },
       () => {
