@@ -113,7 +113,7 @@
 .home-hero {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(var(--space-8), 7vw, 6rem);
+  padding-block-start: clamp(var(--space-8), 7vw, 6rem);
   padding-inline: var(--space-4);
 }
 
@@ -251,11 +251,19 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-hero__portrait img {
+    transform-origin: center bottom;
+  }
+
   .home-hero__portrait :is(img, .home-hero__badge) {
     transition: transform 180ms ease-out;
   }
 
-  .home-hero__portrait:is(:hover, :focus-visible) :is(img, .home-hero__badge) {
+  .home-hero__portrait:is(:hover, :focus-visible) img {
+    transform: scale(1.015);
+  }
+
+  .home-hero__portrait:is(:hover, :focus-visible) .home-hero__badge {
     transform: translateY(-5px);
   }
 }
