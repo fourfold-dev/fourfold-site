@@ -1,3 +1,22 @@
+.home-posts {
+  box-sizing: border-box;
+  max-inline-size: 75rem;
+  margin-inline: auto;
+  padding: 0 var(--space-4) var(--space-8);
+  overflow-wrap: anywhere;
+}
+
+.home-posts h2 {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(1.375rem, 3.5vw, 2rem);
+}
+
+.home-posts ul {
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  line-height: 1.75;
+}
+
 .home-hero {
   position: relative;
   isolation: isolate;

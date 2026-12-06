@@ -6,6 +6,7 @@ import { homePortraits, team } from '../data/team.ts'
 import { getMemberBySlug } from '../lib/members.ts'
 import type { Member } from '../types/types.ts'
 import './HomePage.css'
+import LatestPosts from '../components/home/LatestPosts.tsx'
 
 export default function HomePage() {
   const [members, setMembers] = useState<Member[]>([])
@@ -67,6 +68,8 @@ export default function HomePage() {
         </ul>
       </section>
       <FeaturedProjects members={members} />
+
+      <LatestPosts />
     </main>
   )
 }
