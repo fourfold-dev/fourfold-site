@@ -1,0 +1,130 @@
+.not-found-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 6vw, 4rem);
+  box-sizing: border-box;
+  max-inline-size: 81.5rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 2rem)
+    clamp(4rem, 9vw, 7.5rem);
+}
+
+.not-found-page__intro {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.not-found-page__intro :is(h1, p),
+.not-found-page__terminal :is(p, ul) {
+  margin: 0;
+}
+
+.not-found-page__status,
+.not-found-page__prompt {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.not-found-page h1 {
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.not-found-page h1 em {
+  display: block;
+  color: var(--color-accent-ink);
+  font-style: normal;
+}
+
+.not-found-page__description {
+  max-inline-size: 29rem;
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+
+.not-found-page__actions,
+.not-found-page__terminal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.not-found-page__actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.not-found-page__actions a:hover,
+.not-found-page__terminal a:hover {
+  text-decoration: underline;
+}
+
+.not-found-page__primary {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.not-found-page__actions .not-found-page__secondary {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.not-found-page__terminal {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  font-family: ui-monospace, monospace;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.not-found-page__terminal code {
+  font: inherit;
+}
+
+.not-found-page__terminal p span {
+  color: var(--color-accent-ink);
+}
+
+.not-found-page__error {
+  color: var(--color-accent-coral-ink);
+}
+
+.not-found-page__terminal ul {
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+}
+
+.not-found-page__terminal a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.not-found-page__number {
+  justify-self: end;
+  font-size: clamp(4rem, 14vw, 8.75rem);
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--color-border-strong);
+}
+
+@media (max-width: 760px) {
+  .not-found-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
