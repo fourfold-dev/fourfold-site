@@ -26,9 +26,15 @@ export default function NotFoundPage() {
           <Link className="not-found-page__primary" to="/">
             بازگشت به خانه <span aria-hidden="true">←</span>
           </Link>
-          <Link className="not-found-page__secondary" to="/team">
-            آشنایی با تیم
-          </Link>
+          {pathname.startsWith('/blog/') ? (
+            <Link className="not-found-page__secondary" to="/blog">
+              بازگشت به وبلاگ
+            </Link>
+          ) : (
+            <Link className="not-found-page__secondary" to="/team">
+              آشنایی با تیم
+            </Link>
+          )}
         </nav>
       </section>
 
