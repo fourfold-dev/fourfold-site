@@ -1,4 +1,3 @@
-import { isTag } from '../api/projects'
 import { TAGS, type Project, type Tag } from '../types/types'
 
 export type ProjectFilters = {
@@ -20,11 +19,13 @@ export function validateProjectsSearch(
     typeof search.q === 'string' || typeof search.q === 'number'
       ? String(search.q).trim()
       : ''
+  const rawTag =
+    typeof search.tag === 'string' ? search.tag.trim().toLowerCase() : ''
 
   return {
     q: rawQ === '' ? undefined : rawQ,
     member: typeof search.member === 'string' ? search.member : undefined,
-    tag: isTag(search.tag) ? search.tag : undefined,
+    tag: TAGS.find((tag) => tag.toLowerCase() === rawTag),
   }
 }
 
