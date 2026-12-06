@@ -90,3 +90,20 @@
     transition: none;
   }
 }
+
+/* Phones: one scrolling row instead of many wrapped lines */
+@media (max-width: 40rem) {
+  .filter-chips-options {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    /* Room for the focus outline (2px + 3px offset), which overflow would cut off.
+       The negative margin cancels the padding, so the chips stay in line
+       with the search box. */
+    padding: var(--space-2);
+    margin: calc(var(--space-2) * -1);
+  }
+
+  .filter-chips-chip {
+    flex: none;
+  }
+}
