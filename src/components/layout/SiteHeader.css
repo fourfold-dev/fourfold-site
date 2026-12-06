@@ -41,7 +41,6 @@
 .site-header__nav a:hover,
 .site-header__nav a[aria-current='page'] {
   color: var(--color-accent-ink);
-  text-decoration: underline;
 }
 .site-header__toggle {
   display: none;

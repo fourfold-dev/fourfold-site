@@ -78,7 +78,6 @@
 
 .home-projects__body a:hover {
   color: var(--project-ink);
-  text-decoration: underline;
 }
 
 .home-projects__body p {
