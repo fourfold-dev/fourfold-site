@@ -89,7 +89,7 @@ export default function PostPage() {
   const otherPosts = getOtherPosts(post.slug)
 
   return (
-    <main className="blog-post" lang="fa" dir="rtl">
+    <main className="site-container blog-post" lang="fa" dir="rtl">
       <nav className="blog-post__breadcrumb" aria-label="مسیر صفحه">
         <ol>
           <li>

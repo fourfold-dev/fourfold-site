@@ -44,14 +44,11 @@
 .site-footer__inner {
   position: relative;
   z-index: 1;
-  box-sizing: border-box;
-  max-width: 77.5rem;
-  margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
   align-items: start;
   gap: var(--space-6) clamp(var(--space-6), 5vw, 4rem);
-  padding: var(--space-8) clamp(var(--space-4), 3vw, 2rem);
+  padding-block: var(--space-8);
 }
 
 .site-footer__brand {

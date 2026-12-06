@@ -1,7 +1,5 @@
 .home-projects {
-  max-inline-size: 75rem;
-  margin-inline: auto;
-  padding: clamp(3rem, 8vw, 8rem) var(--space-4);
+  padding-block: clamp(3rem, 8vw, 8rem);
 }
 
 .home-projects h2 {

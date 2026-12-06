@@ -4,7 +4,7 @@ import { navigation } from '../../data/navigation.ts'
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="site-footer__inner">
+      <div className="site-container site-footer__inner">
         <div className="site-footer__social">
           <p className="site-footer__label">شبکه‌های اجتماعی</p>
           <a href="https://github.com/fourfold-dev">گیت‌هاب</a>
