@@ -109,7 +109,7 @@ export default function MemberPage() {
       </section>
       {member.skills.length > 0 && (
         <section
-          className="member-resume__section"
+          className="member-resume__section member-resume__section--skills"
           aria-labelledby="resume-skills"
         >
           <h2 id="resume-skills">مهارت‌ها</h2>
