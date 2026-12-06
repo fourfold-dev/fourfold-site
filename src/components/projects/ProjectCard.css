@@ -1,8 +1,24 @@
 .project-card {
+  --project-ink: var(--color-accent-ink);
+
   position: relative;
   display: grid;
   height: 100%;
   transition: transform 0.35s ease;
+}
+
+/* TODO: move this member color mapping to the theme,
+   so it lives in one place instead of seven */
+.project-card[data-member='rozhin'] {
+  --project-ink: var(--color-accent-violet-ink);
+}
+
+.project-card[data-member='hamed'] {
+  --project-ink: var(--color-accent-coral-ink);
+}
+
+.project-card[data-member='shayan'] {
+  --project-ink: var(--color-accent-cyan-ink);
 }
 
 .project-card:hover {
@@ -44,7 +60,7 @@
   padding-inline: var(--space-4);
   border: 1px solid var(--color-border);
   background-color: var(--color-background);
-  color: var(--color-accent-ink);
+  color: var(--project-ink);
   font-weight: 800;
   text-align: center;
 }
