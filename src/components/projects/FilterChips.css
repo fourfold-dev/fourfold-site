@@ -1,0 +1,52 @@
+/* One row: group label, then the chips; wraps on small screens */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.filter-chips-label {
+  color: var(--color-text-muted);
+}
+
+.filter-chips-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* TODO: theme variable */
+  padding-block: 0;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 999px; /* TODO: theme variable */
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.filter-chips-chip:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+/* Selected chip: filled with the text color */
+.filter-chips-chip[aria-pressed='true'] {
+  border-color: var(--color-text);
+  background-color: var(--color-text);
+  color: var(--color-background);
+}
+
+.filter-chips-chip:focus-visible {
+  outline: 2px solid var(--color-accent-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-chips-chip {
+    transition: none;
+  }
+}

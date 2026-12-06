@@ -1,10 +1,16 @@
 import { getRouteApi } from '@tanstack/react-router'
+import FilterChips from '../components/projects/FilterChips'
 import ProjectCard from '../components/projects/ProjectCard'
 import ProjectsSearch from '../components/projects/ProjectsSearch'
 import { getMemberBySlug } from '../lib/members'
-import { filterProjects } from '../lib/projects'
+import {
+  filterProjects,
+  getUsedMemberSlugs,
+  getUsedTags,
+} from '../lib/projects'
 import { useMembers } from '../lib/useMembers'
 import { useProjects } from '../lib/useProjects'
+import type { Tag } from '../types/types'
 import './ProjectsPage.css'
 
 const labels = {
@@ -15,6 +21,9 @@ const labels = {
   noMatch: 'هیچ پروژه‌ای با این فیلترها پیدا نشد.',
   searchLabel: 'جست‌وجوی پروژه‌ها',
   searchPlaceholder: 'جست‌وجو در عنوان، توضیحات یا ابزار',
+  membersLabel: 'اعضا',
+  tagsLabel: 'ابزارها',
+  all: 'همه',
 }
 
 const projectsRoute = getRouteApi('/projects')
@@ -32,6 +41,18 @@ export default function ProjectsPage() {
         q: value === '' ? undefined : value,
       }),
       replace: true,
+    })
+  }
+
+  function handleMemberSelect(value: string | undefined) {
+    navigate({
+      search: (previous) => ({ ...previous, member: value }),
+    })
+  }
+
+  function handleTagSelect(value: Tag | undefined) {
+    navigate({
+      search: (previous) => ({ ...previous, tag: value }),
     })
   }
 
@@ -79,13 +100,37 @@ export default function ProjectsPage() {
   return (
     <main className="projects-page">
       <h1>{labels.title}</h1>
-      <div className="projects-filters">
+      <div className="projects-filters" role="search">
         <ProjectsSearch
           value={search.q ?? ''}
           onChange={handleSearchChange}
           label={labels.searchLabel}
           placeholder={labels.searchPlaceholder}
         />
+        {state.status === 'success' && (
+          <>
+            <FilterChips
+              label={labels.membersLabel}
+              allLabel={labels.all}
+              options={getUsedMemberSlugs(state.projects).map((slug) => ({
+                value: slug,
+                label: getMemberBySlug(members, slug)?.name ?? slug,
+              }))}
+              selected={search.member}
+              onSelect={handleMemberSelect}
+            />
+            <FilterChips
+              label={labels.tagsLabel}
+              allLabel={labels.all}
+              options={getUsedTags(state.projects).map((tag) => ({
+                value: tag,
+                label: tag,
+              }))}
+              selected={search.tag}
+              onSelect={handleTagSelect}
+            />
+          </>
+        )}
       </div>
       {renderContent()}
     </main>
