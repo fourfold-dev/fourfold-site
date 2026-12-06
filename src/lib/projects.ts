@@ -72,6 +72,11 @@ export function getProjectsByMember(
   return results
 }
 
+export function getUsedMemberSlugs(projects: Project[]): string[] {
+  const allSlugs = projects.flatMap((project) => project.collaborators)
+  return [...new Set(allSlugs)]
+}
+
 export function getUsedTags(projects: Project[]): Tag[] {
   const allTags = projects.flatMap((project) => project.tags)
   const usedTags = new Set(allTags)
