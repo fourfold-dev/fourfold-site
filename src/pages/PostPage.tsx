@@ -1,10 +1,14 @@
 import { getRouteApi, Link } from '@tanstack/react-router'
+import { getMemberBySlug } from '../lib/members'
 import { getPostBySlug, getReadingMinutes, getOtherPosts } from '../lib/posts'
+import { useMembers } from '../lib/useMembers'
 import NotFoundPage from './NotFoundPage'
+import './Blog.css'
 
 const postRoute = getRouteApi('/blog/$slug')
 
 export default function PostPage() {
+  const members = useMembers()
   const { slug } = postRoute.useParams()
   const post = getPostBySlug(slug)
 
@@ -13,36 +17,45 @@ export default function PostPage() {
   const otherPosts = getOtherPosts(post.slug)
 
   return (
-    <>
+    <div className="blog-page blog-post" lang="fa" dir="rtl">
+      <Link to="/blog">بازگشت به وبلاگ</Link>
       <article>
-        <h1>{post.title}</h1>
-        <p>
+        <h1 dir="auto">{post.title}</h1>
+        <p className="blog-meta">
           <Link to="/team/$slug" params={{ slug: post.author }}>
-            {post.author}
+            <bdi>
+              {getMemberBySlug(members, post.author)?.name || post.author}
+            </bdi>
           </Link>
           {' · '}
-          <time dateTime={post.date}>{post.date}</time>
+          <time dir="ltr" dateTime={post.date}>
+            {post.date}
+          </time>
           {' · '}
           {readingMinutes} دقیقه مطالعه
         </p>
-        {post.body.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
+        <div className="blog-body">
+          {post.body.map((paragraph, index) => (
+            <p key={index} dir="auto">
+              {paragraph}
+            </p>
+          ))}
+        </div>
       </article>
       {otherPosts.length > 0 && (
-        <nav aria-labelledby="other-posts-heading">
+        <nav className="blog-related" aria-labelledby="other-posts-heading">
           <h2 id="other-posts-heading">نوشته‌های دیگر</h2>
           <ul>
             {otherPosts.map((item) => (
               <li key={item.slug}>
                 <Link to="/blog/$slug" params={{ slug: item.slug }}>
-                  {item.title}
+                  <bdi>{item.title}</bdi>
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
       )}
-    </>
+    </div>
   )
 }
