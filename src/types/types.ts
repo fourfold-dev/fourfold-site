@@ -55,5 +55,6 @@ export type Post = {
   description: string
   body: string[]
   author: string
+  category?: string
   date: string
 }
