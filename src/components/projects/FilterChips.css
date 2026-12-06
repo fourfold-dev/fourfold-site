@@ -1,15 +1,25 @@
-/* One row: group label, then the chips; wraps on small screens */
+/* One row: the label keeps its column, only the chips wrap */
 .filter-chips {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-2);
 }
 
 .filter-chips-label {
+  flex: none;
   min-inline-size: 4.5rem; /* TODO: theme variable */
   color: var(--color-text-muted);
   font-size: 0.875rem; /* TODO: theme variable */
+}
+
+/* The chips: they take the rest of the row and wrap under each other */
+.filter-chips-options {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
 }
 
 .filter-chips-chip {
