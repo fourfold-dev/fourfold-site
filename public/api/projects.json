@@ -12,7 +12,7 @@
       "نگه داشتن وضعیت فیلترها در آدرس صفحه",
       "طراحی دسترس‌پذیر و راست‌به‌چپ"
     ],
-    "tags": ["React", "TypeScript", "Vite", "Router", "CSS"],
+    "tags": ["React", "TypeScript", "Router", "CSS"],
     "collaborators": ["fatemeh", "hamed", "rozhin", "shayan"],
     "repoUrl": "https://github.com/fourfold-dev/fourfold-site",
     "kind": "Team project",
@@ -32,7 +32,7 @@
       "خودکارسازی کامل انتشار با GitHub Actions",
       "رسیدن به امتیاز ۱۰۰ دسترس‌پذیری در Lighthouse"
     ],
-    "tags": ["React", "TypeScript", "Vite", "CSS", "Docker"],
+    "tags": ["React", "TypeScript", "CSS", "Docker"],
     "collaborators": ["fatemeh"],
     "liveUrl": "https://big-o-shop.vercel.app/",
     "repoUrl": "https://github.com/FatemehTayebiSalar/big-o-shop",
@@ -53,7 +53,7 @@
       "مسیریابی با TanStack Router",
       "پیاده‌سازی تم روشن و تاریک"
     ],
-    "tags": ["React", "TypeScript", "Vite", "Router", "Docker"],
+    "tags": ["React", "TypeScript", "Router", "Docker"],
     "collaborators": ["rozhin"],
     "liveUrl": "https://deadlock-shop-u6g1.vercel.app/",
     "repoUrl": "https://github.com/rojinh84-lgtm/deadlock-shop",
@@ -73,7 +73,7 @@
       "بسته‌بندی سایت با Docker و Nginx",
       "راه‌اندازی خط CI/CD با GitHub Actions"
     ],
-    "tags": ["React", "TypeScript", "Vite", "Docker"],
+    "tags": ["React", "TypeScript", "Docker"],
     "collaborators": ["hamed"],
     "repoUrl": "https://github.com/hamed-abbassi/composition-shop",
     "kind": "Gang of Forty",
@@ -92,7 +92,7 @@
       "مسیریابی با TanStack Router",
       "خودکارسازی ساخت و دیپلوی با GitHub Actions"
     ],
-    "tags": ["React", "TypeScript", "Vite", "Router", "Docker"],
+    "tags": ["React", "TypeScript", "Router", "Docker"],
     "collaborators": ["shayan"],
     "liveUrl": "https://liskov-shop.vercel.app/",
     "repoUrl": "https://github.com/ShayanKhoshniyat/liskov-shop",
@@ -112,7 +112,7 @@
       "مدیریت داده‌ی سرور با React Query",
       "مدیریت وضعیت سراسری با Zustand"
     ],
-    "tags": ["React", "TypeScript", "Vite", "Tailwind"],
+    "tags": ["React", "TypeScript", "Tailwind"],
     "collaborators": ["hamed"],
     "repoUrl": "https://github.com/bitaarabi29-design/Socially",
     "kind": "Team project",
@@ -130,7 +130,7 @@
       "ذخیره‌ی داده در local storage",
       "پیاده‌سازی تغییر تم"
     ],
-    "tags": ["HTML", "JavaScript", "Tailwind"],
+    "tags": ["JavaScript", "Tailwind"],
     "collaborators": ["hamed"],
     "repoUrl": "https://github.com/hamed-abbassi/task-manager",
     "kind": "Team project",
@@ -148,7 +148,7 @@
       "مدیریت حالت‌های بارگذاری و خطا",
       "جدا کردن لایه‌ی داده از رابط کاربری"
     ],
-    "tags": ["React", "Vite", "Tailwind"],
+    "tags": ["React", "Tailwind"],
     "collaborators": ["hamed"],
     "repoUrl": "https://github.com/hamed-abbassi/think-board",
     "kind": "Personal project",
@@ -179,7 +179,7 @@
     "problem": "به یک صفحه‌ی ساده برای معرفی مهارت‌ها و کارها نیاز بود.",
     "solution": "وب‌سایت شخصی با HTML و CSS، بدون فریم‌ورک، ساخته شد.",
     "learned": ["ساختاردهی صفحه با HTML", "طراحی صفحه با CSS"],
-    "tags": ["HTML", "CSS"],
+    "tags": ["CSS"],
     "collaborators": ["shayan"],
     "repoUrl": "https://github.com/ShayanKhoshniyat/personal-portfolio-website",
     "kind": "Personal project",
@@ -196,7 +196,7 @@
       "کار با DOM و رویدادها در JavaScript",
       "ساخت رابط کاربری فارسی"
     ],
-    "tags": ["HTML", "CSS", "JavaScript"],
+    "tags": ["CSS", "JavaScript"],
     "collaborators": ["shayan"],
     "repoUrl": "https://github.com/ShayanKhoshniyat/persian-task-board",
     "kind": "Personal project",
@@ -228,7 +228,7 @@
     "problem": "به یک وب‌سایت شخصی نیاز بود که هم صفحه‌ها و هم منطق سمت سرور را داشته باشد.",
     "solution": "بک‌اند با Flask نوشته شد و رابط کاربری با HTML، CSS و JavaScript ساخته شد.",
     "learned": ["ساخت بک‌اند ساده با Flask", "اتصال رابط کاربری به سرور"],
-    "tags": ["Python", "HTML", "CSS", "JavaScript"],
+    "tags": ["Python", "CSS", "JavaScript"],
     "collaborators": ["fatemeh"],
     "repoUrl": "https://github.com/FatemehTayebiSalar/portfolio-website",
     "kind": "Personal project",
@@ -259,7 +259,7 @@
     "problem": "یک فروشگاه حداقل به صفحه‌ی محصول، سبد خرید و صفحه‌ی معرفی نیاز دارد.",
     "solution": "صفحه‌های فروشگاه با HTML و CSS طراحی و پیاده‌سازی شدند.",
     "learned": ["طراحی صفحه‌های فروشگاهی با HTML و CSS"],
-    "tags": ["HTML", "CSS"],
+    "tags": ["CSS"],
     "collaborators": ["rozhin"],
     "kind": "Personal project",
     "date": ""

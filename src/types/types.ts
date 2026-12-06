@@ -22,12 +22,10 @@ export type Member = {
 export const TAGS = [
   'React',
   'TypeScript',
-  'Vite',
   'Router',
   'Docker',
   'CSS',
   'JavaScript',
-  'HTML',
   'Tailwind',
   'Node.js',
   'Python',
