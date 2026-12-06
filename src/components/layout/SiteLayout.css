@@ -73,6 +73,7 @@
   letter-spacing: -0.07em;
   text-align: center;
   white-space: nowrap;
+  pointer-events: none;
 }
 
 .site-footer__wordmark span {
@@ -98,7 +99,7 @@
     transition: transform 220ms ease-out;
   }
 
-  .site-footer__wordmark:hover span {
+  .site-footer:hover .site-footer__wordmark span {
     transform: translateY(-0.035em) rotate(5deg);
   }
 }
