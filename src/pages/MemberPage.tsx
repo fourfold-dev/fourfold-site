@@ -211,6 +211,31 @@ export default function MemberPage() {
       )}
       <MemberProjects slug={member.slug} />
       <MemberPosts slug={member.slug} />
+      <nav className="member-resume__team-nav" aria-label="رزومهٔ اعضای تیم">
+        <ul>
+          {members.map((teammate) => (
+            <li
+              className="member-resume__team-item"
+              key={teammate.slug}
+              data-member={teammate.slug}
+            >
+              {teammate.slug === member.slug ? (
+                <span className="member-resume__team-link" aria-current="page">
+                  {teammate.name}
+                </span>
+              ) : (
+                <Link
+                  className="member-resume__team-link"
+                  to="/team/$slug"
+                  params={{ slug: teammate.slug }}
+                >
+                  {teammate.name}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
     </main>
   )
 }

@@ -14,17 +14,22 @@ export default function MemberPosts({ slug }: { slug: string }) {
         <ul className="member-resume__work-list">
           {posts.map((post) => (
             <li key={post.slug}>
-              <Card>
-                <h3>
-                  <Link to="/blog/$slug" params={{ slug: post.slug }}>
+              <Link
+                className="member-resume__work-link"
+                to="/blog/$slug"
+                params={{ slug: post.slug }}
+                aria-labelledby={`resume-post-${post.slug}`}
+              >
+                <Card>
+                  <h3 id={`resume-post-${post.slug}`}>
                     <bdi>{post.title}</bdi>
-                  </Link>
-                </h3>
-                <p dir="auto">{post.description}</p>
-                <time dateTime={post.date} dir="ltr">
-                  {post.date}
-                </time>
-              </Card>
+                  </h3>
+                  <p dir="auto">{post.description}</p>
+                  <time dateTime={post.date} dir="ltr">
+                    {post.date}
+                  </time>
+                </Card>
+              </Link>
             </li>
           ))}
         </ul>

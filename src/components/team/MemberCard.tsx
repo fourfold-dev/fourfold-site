@@ -7,7 +7,9 @@ export default function MemberCard({ member }: { member: Member }) {
   return (
     <article className="member-card" data-member={member.slug}>
       <div className="member-card__frame">
-        <img className="member-card__photo" src={member.photo} alt="" />
+        <div className="member-card__portrait">
+          <img className="member-card__photo" src={member.photo} alt="" />
+        </div>
       </div>
       <div className="member-card__identity">
         <p className="member-card__duty">{member.duty}</p>
