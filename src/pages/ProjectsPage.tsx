@@ -146,7 +146,7 @@ export default function ProjectsPage() {
   }
 
   return (
-    <main className="projects-page">
+    <main className="site-container projects-page">
       <h1>{labels.title}</h1>
       <div className="projects-filters" role="search">
         <ProjectsSearch
