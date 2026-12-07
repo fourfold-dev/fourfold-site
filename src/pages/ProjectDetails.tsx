@@ -96,7 +96,7 @@ export default function ProjectDetails() {
           )}
         </p>
         <h1 className="project-details-title" dir="auto">
-          {project.title} 
+          {project.title}
         </h1>
         <p className="project-details-subtitle ">{project.subtitle}</p>
         <p className="project-details-description" dir="auto">
