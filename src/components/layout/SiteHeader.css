@@ -122,3 +122,26 @@
     font-size: clamp(1.5rem, 5vw, 2.25rem);
   }
 }
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .site-header__nav[data-open='true'] {
+    animation: mobile-menu-enter 180ms ease-out;
+  }
+
+  .site-header__toggle::before,
+  .site-header__toggle::after {
+    transition: transform 160ms ease-out;
+  }
+
+  @keyframes mobile-menu-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
