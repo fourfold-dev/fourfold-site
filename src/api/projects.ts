@@ -37,7 +37,8 @@ export function isProject(x: unknown): x is Project {
     (x.repoUrl === undefined || typeof x.repoUrl === 'string') &&
     isProjectKind(x.kind) &&
     typeof x.date === 'string' &&
-    (x.duration === undefined || typeof x.duration === 'string')
+    (x.duration === undefined || typeof x.duration === 'string') &&
+    (x.featured === undefined || typeof x.featured === 'boolean')
   )
 }
 

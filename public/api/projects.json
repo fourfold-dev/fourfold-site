@@ -2,44 +2,283 @@
   {
     "id": "team-site",
     "title": "Fourfold",
-    "subtitle": "our team website",
-    "description": "one shared codebase for four members' resumes, projects and blog posts.",
-    "problem": "Four people needed four resumes, and the easy way — four separate pages — would drift apart in look and content within a week.",
-    "solution": "We built one site from one shared data source. Members, projects and posts live in JSON files, and only one folder in the code is allowed to fetch them; every page, including each member's resume, is built from that data by slug. A shared set of design tokens and components keeps every page consistent. We split the work by parts of the site — home and shared layout, members and resumes, projects and deployment, blog and search — and every change goes through a reviewed pull request with automatic checks.",
+    "subtitle": "وب‌سایت تیمی ما",
+    "description": "سایت مشترک چهار عضو تیم با رزومه، پروژه‌ها و وبلاگ، ساخته‌شده از یک منبع داده و یک سیستم طراحی.",
+    "problem": "چهار نفر باید در زمانی کوتاه و روی یک کدبیس مشترک، سایتی یکدست بسازند، بدون اینکه تغییرات یکدیگر را خراب کنند.",
+    "solution": "کار بر اساس بخش‌های سایت تقسیم شد و همه‌ی داده‌ها از یک لایه‌ی مشترک خوانده می‌شوند. هر تغییر پیش از ادغام از بازبینی کد و یک خط CI/CD عبور می‌کند که برای هر پول‌ریکوئست یک نسخه‌ی پیش‌نمایش می‌سازد.",
     "learned": [
-      "Agreeing on the data types on day one let everyone work in parallel without waiting for each other.",
-      "JSON files are not checked by TypeScript, so we added a test that validates our data in CI.",
-      "Putting filter state in the URL made Back, refresh and sharing work for free.",
-      "A red CI that blocks merges is annoying for a day and a relief for a week."
+      "تقسیم کار و مالکیت فایل‌ها در یک تیم چهارنفره",
+      "بازبینی کد و نوشتن پول‌ریکوئست‌های کوچک",
+      "نگه داشتن وضعیت فیلترها در آدرس صفحه",
+      "طراحی دسترس‌پذیر و راست‌به‌چپ"
     ],
-    "tags": ["React", "TypeScript", "Vite", "Router", "Docker", "CSS"],
+    "tags": ["React", "TypeScript", "Router", "Docker", "CSS"],
     "collaborators": ["fatemeh", "hamed", "rozhin", "shayan"],
     "liveUrl": "https://fourfold-site.vercel.app/",
     "repoUrl": "https://github.com/fourfold-dev/fourfold-site",
     "kind": "Team project",
-    "date": "2026-11",
-    "duration": "2 weeks"
+    "date": "2026-12",
+    "featured": true
   },
   {
     "id": "grocery-shop",
     "title": "Big-O",
-    "subtitle": "a Persian grocery shop",
-    "description": "A Persian right-to-left grocery shop built during the Hamrah-e Avval frontend bootcamp.",
-    "problem": "Frontend concepts like components, state, routing, data loading and deployment are easy to forget when they are learned one by one from examples. The Hamrah-e Avval frontend bootcamp asked us to learn them together by building one real project, a grocery shop, week after week.",
-    "solution": "I built the shop as a Persian right-to-left React and TypeScript app and added one new concept each week: components and shared state for the cart and theme, routes with filters kept in the URL, a data layer that is the only code allowed to fetch, a responsive and accessible layout, and finally shipping it with Docker, a GitHub Actions pipeline and a live Vercel site.",
+    "subtitle": "فروشگاه راست‌به‌چپ با انتشار خودکار",
+    "description": "فروشگاهی فارسی و واکنش‌گرا که در بوت‌کمپ همراه اول ساخته شد، با وضعیت مبتنی بر آدرس صفحه و دریافت داده از API.",
+    "problem": "فروشگاه باید روی همه‌ی دستگاه‌ها درست کار کند، لینک صفحه‌هایش قابل اشتراک باشد، و هر نسخه‌ی جدید بدون کار دستی منتشر شود.",
+    "solution": "وضعیت صفحه در آدرس نگه داشته شد و سایت با بیلد دومرحله‌ای Docker و Nginx بسته‌بندی شد. با هر push به شاخه‌ی اصلی، بررسی‌ها، ساخت image، دیپلوی روی Vercel و انتشار image در GHCR به‌صورت خودکار انجام می‌شود.",
     "learned": [
-      "State that belongs in the URL, like the price sort, should live there: then refresh, Back and sharing a link all work without extra code.",
-      "Keeping every fetch in one folder is not enough if several components ask for the same data: checking the network tab showed each JSON file loaded twice.",
-      "Vite reads environment variables at build time, so a Docker build that ignores .env files needs the API address set inside the Dockerfile.",
-      "Content that appears after data loads pushes the page around: Lighthouse measured this as a layout shift and held Performance at 77 until space is reserved for it.",
-      "An AI assistant can sound sure and still be wrong: its changelog lines only became trustworthy after I made it check each one against the code."
+      "ساخت image چندمعماری برای amd64 و arm64",
+      "بیلد دومرحله‌ای Docker با Nginx",
+      "خودکارسازی کامل انتشار با GitHub Actions",
+      "رسیدن به امتیاز ۱۰۰ دسترس‌پذیری در Lighthouse"
     ],
-    "tags": ["React", "TypeScript", "Vite", "Router", "Docker", "CSS"],
+    "tags": ["React", "TypeScript", "CSS", "Docker"],
     "collaborators": ["fatemeh"],
     "liveUrl": "https://big-o-shop.vercel.app/",
     "repoUrl": "https://github.com/FatemehTayebiSalar/big-o-shop",
     "kind": "Gang of Forty",
     "date": "2026-11",
-    "duration": "7 weeks"
+    "featured": true
+  },
+  {
+    "id": "herman-shop",
+    "title": "Herman Shop",
+    "subtitle": "فروشگاه راست‌به‌چپ با تم روشن و تاریک",
+    "description": "ویترین فروشگاهی فارسی با دسته‌بندی محصولات، مرتب‌سازی بر اساس قیمت، سبد خرید ماندگار و تم روشن و تاریک.",
+    "problem": "کاربر باید بین محصولات راحت جست‌وجو و مقایسه کند و سبد خریدش با رفرش صفحه از بین نرود.",
+    "solution": "محصولات دسته‌بندی شدند و مرتب‌سازی بر اساس قیمت اضافه شد. سبد خرید با Zustand ماندگار شد، مسیرها با TanStack Router ساخته شدند، و تم روشن و تاریک پیاده‌سازی شد.",
+    "learned": [
+      "طراحی دسته‌بندی و مرتب‌سازی محصولات",
+      "مدیریت وضعیت سراسری با Zustand",
+      "مسیریابی با TanStack Router",
+      "پیاده‌سازی تم روشن و تاریک"
+    ],
+    "tags": ["React", "TypeScript", "Router", "Docker"],
+    "collaborators": ["rozhin"],
+    "liveUrl": "https://deadlock-shop-u6g1.vercel.app/",
+    "repoUrl": "https://github.com/rojinh84-lgtm/deadlock-shop",
+    "kind": "Gang of Forty",
+    "date": "2026-11",
+    "featured": true
+  },
+  {
+    "id": "batshop",
+    "title": "Batshop",
+    "subtitle": "فروشگاه راست‌به‌چپ متصل به API",
+    "description": "ویترین فروشگاهی فارسی که داده‌هایش را از API فروشگاه می‌گیرد و با Docker و Nginx بسته‌بندی شده است.",
+    "problem": "فروشگاه باید داده‌ی واقعی را از API بخواند و در هر محیطی به یک شکل اجرا شود.",
+    "solution": "API فروشگاه به سایت متصل شد و سایت با Docker و Nginx بسته‌بندی شد. ساخت و دیپلوی نیز با GitHub Actions خودکار شد.",
+    "learned": [
+      "اتصال به REST API و مدیریت داده",
+      "بسته‌بندی سایت با Docker و Nginx",
+      "راه‌اندازی خط CI/CD با GitHub Actions"
+    ],
+    "tags": ["React", "TypeScript", "Docker"],
+    "collaborators": ["hamed"],
+    "repoUrl": "https://github.com/hamed-abbassi/composition-shop",
+    "kind": "Gang of Forty",
+    "date": "2026-11",
+    "featured": true
+  },
+  {
+    "id": "shayan-shop",
+    "title": "Shayan Shop",
+    "subtitle": "فروشگاه راست‌به‌چپ با سبد خرید ماندگار",
+    "description": "ویترین فروشگاهی فارسی با سبد خرید ماندگار و مراحل تکمیل خرید، که در بوت‌کمپ همراه اول ساخته شد.",
+    "problem": "سبد خرید کاربر نباید با رفرش یا بستن صفحه از بین برود، و هر نسخه‌ی جدید باید بدون کار دستی منتشر شود.",
+    "solution": "وضعیت سبد خرید با Zustand مدیریت و ماندگار شد و مسیرها با TanStack Router ساخته شدند. ساخت و دیپلوی روی Vercel نیز با GitHub Actions خودکار شد.",
+    "learned": [
+      "مدیریت وضعیت سراسری با Zustand",
+      "مسیریابی با TanStack Router",
+      "خودکارسازی ساخت و دیپلوی با GitHub Actions"
+    ],
+    "tags": ["React", "TypeScript", "Router", "Docker"],
+    "collaborators": ["shayan"],
+    "liveUrl": "https://liskov-shop.vercel.app/",
+    "repoUrl": "https://github.com/ShayanKhoshniyat/liskov-shop",
+    "kind": "Gang of Forty",
+    "date": "2026-11",
+    "featured": true
+  },
+  {
+    "id": "socially",
+    "title": "Socially",
+    "subtitle": "شبکه‌ی اجتماعی تحت وب",
+    "description": "یک وب‌اپ شبکه‌ی اجتماعی تیمی با پست، کامنت، جست‌وجو و اعلان‌ها.",
+    "problem": "یک شبکه‌ی اجتماعی چندین قابلیت به‌هم‌پیوسته دارد که باید هم‌زمان توسط یک تیم ساخته شوند.",
+    "solution": "قابلیت‌های پست، کامنت، جست‌وجو و اعلان‌ها با React و TypeScript ساخته شدند؛ داده‌ی سرور با React Query و وضعیت سراسری با Zustand مدیریت شد.",
+    "learned": [
+      "کار تیمی با Git و ثبت بیش از ۳۰ پول‌ریکوئست",
+      "مدیریت داده‌ی سرور با React Query",
+      "مدیریت وضعیت سراسری با Zustand"
+    ],
+    "tags": ["React", "TypeScript", "Tailwind"],
+    "collaborators": ["hamed"],
+    "repoUrl": "https://github.com/bitaarabi29-design/Socially",
+    "kind": "Team project",
+    "date": ""
+  },
+  {
+    "id": "task-manager",
+    "title": "Task Manager",
+    "subtitle": "مدیریت کارها، پروژه‌ی تیمی کوئرا",
+    "description": "یک مدیر کارهای فارسی، راست‌به‌چپ و واکنش‌گرا با ویرایش کارها، اولویت‌بندی و تغییر تم.",
+    "problem": "کاربر باید کارهایش را اولویت‌بندی و ویرایش کند و با بستن صفحه چیزی از دست ندهد.",
+    "solution": "رابط کاربری راست‌به‌چپ با JavaScript و Tailwind ساخته شد، کارها در local storage ذخیره شدند و امکان اولویت‌بندی و تغییر تم اضافه شد.",
+    "learned": [
+      "ساخت رابط کاربری راست‌به‌چپ و واکنش‌گرا",
+      "ذخیره‌ی داده در local storage",
+      "پیاده‌سازی تغییر تم"
+    ],
+    "tags": ["JavaScript", "Tailwind"],
+    "collaborators": ["hamed"],
+    "repoUrl": "https://github.com/hamed-abbassi/task-manager",
+    "kind": "Team project",
+    "date": ""
+  },
+  {
+    "id": "think-board",
+    "title": "Think Board",
+    "subtitle": "اپلیکیشن یادداشت",
+    "description": "یک اپلیکیشن یادداشت واکنش‌گرا با عملیات ایجاد، خواندن، ویرایش و حذف از طریق API.",
+    "problem": "یادداشت‌ها روی سرور ذخیره می‌شوند، پس رابط کاربری باید حالت‌های بارگذاری و خطا را هم درست نشان دهد.",
+    "solution": "عملیات CRUD با Axios به API متصل شد، حالت‌های بارگذاری و خطا مدیریت شدند، و لایه‌ی داده از کامپوننت‌ها جدا شد.",
+    "learned": [
+      "کار با API و عملیات CRUD",
+      "مدیریت حالت‌های بارگذاری و خطا",
+      "جدا کردن لایه‌ی داده از رابط کاربری"
+    ],
+    "tags": ["React", "Tailwind"],
+    "collaborators": ["hamed"],
+    "repoUrl": "https://github.com/hamed-abbassi/think-board",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "karagarage",
+    "title": "Karagarage",
+    "subtitle": "وب‌سایت شرکتی",
+    "description": "طراحی و توسعه‌ی وب‌سایت کسب‌وکار Karagarage با WordPress.",
+    "problem": "کسب‌وکار به یک وب‌سایت معرفی نیاز داشت که مدیریت محتوای آن ساده باشد.",
+    "solution": "وب‌سایت با WordPress طراحی و پیاده‌سازی شد تا محتوای آن بدون نیاز به برنامه‌نویسی قابل به‌روزرسانی باشد.",
+    "learned": [
+      "طراحی و راه‌اندازی وب‌سایت با WordPress",
+      "کار روی پروژه‌ی واقعی برای یک کسب‌وکار"
+    ],
+    "tags": ["WordPress"],
+    "collaborators": ["shayan"],
+    "liveUrl": "https://www.karagarage.ir/",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "shayan-portfolio",
+    "title": "Portfolio",
+    "subtitle": "وب‌سایت شخصی شایان",
+    "description": "یک وب‌سایت شخصی برای معرفی کارها، ساخته‌شده با HTML و CSS.",
+    "problem": "به یک صفحه‌ی ساده برای معرفی مهارت‌ها و کارها نیاز بود.",
+    "solution": "وب‌سایت شخصی با HTML و CSS، بدون فریم‌ورک، ساخته شد.",
+    "learned": ["ساختاردهی صفحه با HTML", "طراحی صفحه با CSS"],
+    "tags": ["CSS"],
+    "collaborators": ["shayan"],
+    "repoUrl": "https://github.com/ShayanKhoshniyat/personal-portfolio-website",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "persian-task-board",
+    "title": "Persian Task Board",
+    "subtitle": "تخته‌ی کارها به سبک Trello",
+    "description": "یک وب‌اپ فارسی برای سازمان‌دهی کارها روی تخته‌ای شبیه Trello.",
+    "problem": "کاربر فارسی‌زبان به ابزاری ساده برای دیدن و جابه‌جا کردن کارهایش در ستون‌های مختلف نیاز داشت.",
+    "solution": "یک تخته‌ی کار فارسی با HTML، CSS و JavaScript ساخته شد که کارها را در ستون‌های جدا سازمان‌دهی می‌کند.",
+    "learned": [
+      "کار با DOM و رویدادها در JavaScript",
+      "ساخت رابط کاربری فارسی"
+    ],
+    "tags": ["CSS", "JavaScript"],
+    "collaborators": ["shayan"],
+    "repoUrl": "https://github.com/ShayanKhoshniyat/persian-task-board",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "psychology-platform",
+    "title": "Psychology Services Platform",
+    "subtitle": "پلتفرم خدمات روان‌شناسی",
+    "description": "پلتفرمی برای ارتباط روان‌شناس و مراجع، با احراز هویت، رزرو جلسه و دسترسی بر اساس نقش.",
+    "problem": "روان‌شناس و مراجع باید جلسه رزرو کنند و هر کاربر فقط به بخش‌هایی دسترسی داشته باشد که نقشش اجازه می‌دهد.",
+    "solution": "بک‌اند با Node.js، Express و MongoDB ساخته شد و APIها با Swagger مستند شدند. رابط کاربری با React و کامپوننت‌های قابل استفاده‌ی مجدد به این APIها متصل شد.",
+    "learned": [
+      "طراحی و مستندسازی REST API با Swagger",
+      "احراز هویت و دسترسی بر اساس نقش",
+      "اتصال رابط React به API"
+    ],
+    "tags": ["React", "Node.js"],
+    "collaborators": ["fatemeh"],
+    "repoUrl": "https://github.com/FatemehTayebiSalar/psychology-platform-frontend",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "fatemeh-portfolio",
+    "title": "Portfolio",
+    "subtitle": "وب‌سایت شخصی فاطمه",
+    "description": "یک وب‌سایت شخصی با بک‌اند Flask و رابط کاربری HTML، CSS و JavaScript.",
+    "problem": "به یک وب‌سایت شخصی نیاز بود که هم صفحه‌ها و هم منطق سمت سرور را داشته باشد.",
+    "solution": "بک‌اند با Flask نوشته شد و رابط کاربری با HTML، CSS و JavaScript ساخته شد.",
+    "learned": ["ساخت بک‌اند ساده با Flask", "اتصال رابط کاربری به سرور"],
+    "tags": ["Python", "CSS", "JavaScript"],
+    "collaborators": ["fatemeh"],
+    "repoUrl": "https://github.com/FatemehTayebiSalar/portfolio-website",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "smartchef",
+    "title": "SmartChef",
+    "subtitle": "اپلیکیشن برنامه‌ریزی وعده‌های غذایی",
+    "description": "یک اپلیکیشن دسکتاپ برای برنامه‌ریزی غذا، مدیریت کاربران، دستور پخت، مواد اولیه و فهرست خرید.",
+    "problem": "اطلاعات زیادی مثل دستور پخت، مواد اولیه و فهرست خرید باید در یک برنامه مدیریت و در پایگاه داده ذخیره شوند.",
+    "solution": "اپلیکیشن با Java و Swing ساخته شد و دسترسی به پایگاه داده با الگوی DAO از بقیه‌ی برنامه جدا شد.",
+    "learned": [
+      "برنامه‌نویسی شیءگرا با Java",
+      "ساخت رابط دسکتاپ با Swing",
+      "جدا کردن دسترسی به داده با الگوی DAO"
+    ],
+    "tags": ["Java"],
+    "collaborators": ["rozhin"],
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "minishop",
+    "title": "MiniShop",
+    "subtitle": "نمونه‌ی فروشگاه آنلاین",
+    "description": "یک فروشگاه آنلاین نمونه با صفحه‌ی محصول، سبد خرید و صفحه‌ی درباره‌ی ما.",
+    "problem": "یک فروشگاه حداقل به صفحه‌ی محصول، سبد خرید و صفحه‌ی معرفی نیاز دارد.",
+    "solution": "صفحه‌های فروشگاه با HTML و CSS طراحی و پیاده‌سازی شدند.",
+    "learned": ["طراحی صفحه‌های فروشگاهی با HTML و CSS"],
+    "tags": ["CSS"],
+    "collaborators": ["rozhin"],
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "hotel-reservation",
+    "title": "Hotel Reservation System",
+    "subtitle": "سامانه‌ی رزرو هتل",
+    "description": "یک سامانه‌ی رزرو هتل خط فرمان با ثبت‌نام و ورود کاربر، مدیریت اتاق و رزرو، و امتیازدهی کاربران.",
+    "problem": "اطلاعات کاربران، اتاق‌ها و رزروها باید بدون پایگاه داده ذخیره و مدیریت شوند.",
+    "solution": "سامانه با Python نوشته شد و داده‌ها در فایل‌های متنی ذخیره شدند.",
+    "learned": [
+      "ساختاردهی برنامه‌ی خط فرمان با Python",
+      "ذخیره‌سازی داده در فایل متنی"
+    ],
+    "tags": ["Python"],
+    "collaborators": ["rozhin"],
+    "kind": "Personal project",
+    "date": ""
   }
 ]

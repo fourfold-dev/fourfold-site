@@ -21,7 +21,7 @@ const labels = {
   empty: 'هنوز پروژه‌ای ثبت نشده.',
   noMatch: 'هیچ پروژه‌ای با این فیلترها پیدا نشد.',
   searchLabel: 'جست‌وجو',
-  searchPlaceholder: 'جست‌وجو در عنوان، توضیحات یا ابزار',
+  searchPlaceholder: 'عنوان، توضیحات یا ابزار',
   membersLabel: 'اعضا',
   tagsLabel: 'ابزارها',
   all: 'همه',

@@ -22,14 +22,23 @@ export type Member = {
 export const TAGS = [
   'React',
   'TypeScript',
-  'Vite',
   'Router',
   'Docker',
   'CSS',
+  'JavaScript',
+  'Tailwind',
+  'Node.js',
+  'Python',
+  'Java',
+  'WordPress',
 ] as const
 export type Tag = (typeof TAGS)[number]
 
-export const PROJECT_KINDS = ['Team project', 'Gang of Forty'] as const
+export const PROJECT_KINDS = [
+  'Team project',
+  'Gang of Forty',
+  'Personal project',
+] as const
 export type ProjectKind = (typeof PROJECT_KINDS)[number]
 
 export type Project = {
@@ -47,6 +56,7 @@ export type Project = {
   kind: ProjectKind
   date: string
   duration?: string
+  featured?: boolean
 }
 
 export type Post = {

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { navigation } from '../../data/navigation.ts'
 import SearchTrigger from '../search/SearchTrigger'
 import Button from '../ui/Button.tsx'
+import ThemeToggle from './ThemeToggle.tsx'
 import './SiteHeader.css'
 
 export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
@@ -89,7 +90,10 @@ export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
             </Link>
           ))}
         </nav>
-        <SearchTrigger onClick={onSearch} />
+        <div className="site-header__actions">
+          <ThemeToggle />
+          <SearchTrigger onClick={onSearch} />
+        </div>
       </div>
     </header>
   )
