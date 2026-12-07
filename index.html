@@ -3,6 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Apply the theme before the page is painted, even if React is still loading.
+      ;(() => {
+        let theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light'
+
+        try {
+          const savedTheme = window.localStorage.getItem('fourfold-theme')
+          if (savedTheme === 'light' || savedTheme === 'dark')
+            theme = savedTheme
+        } catch {
+          // Use the device preference if storage is unavailable.
+        }
+
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
+    <link rel="stylesheet" href="/src/styles/theme.css" />
     <meta
       name="description"
       content="فورفولد، وب‌سایت تیمی چهار توسعه‌دهندهٔ فرانت‌اند برای معرفی اعضا، رزومه‌ها، پروژه‌ها و نوشته‌های تیم."
