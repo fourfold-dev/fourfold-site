@@ -282,6 +282,7 @@
 .member-resume__team-nav ul {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-2);
   margin: 0;
   padding: 0;
