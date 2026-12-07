@@ -1,23 +1,13 @@
 import { Link } from '@tanstack/react-router'
-import type { Project, ProjectKind } from '../../types/types'
+import type { Project } from '../../types/types'
 import Card from '../ui/Card'
 import Chip from '../ui/Chip'
+import { kindLabels } from './labels'
 import './ProjectCard.css'
 
-type Labels = {
-  of: string
-  by: string
-  kinds: Record<ProjectKind, string>
-}
-
-const labels: Labels = {
+const labels = {
   of: 'از',
   by: 'توسط',
-  kinds: {
-    'Team project': 'پروژهٔ تیمی',
-    'Gang of Forty': 'Gang of Forty',
-    'Personal project': 'پروژهٔ شخصی',
-  },
 }
 
 const numberFormat = new Intl.NumberFormat('fa-IR', {
@@ -59,7 +49,7 @@ export default function ProjectCard({
               {numberFormat.format(total)}
             </span>
             <span className="project-card-kind" dir="auto">
-              {labels.kinds[project.kind]}
+              {kindLabels[project.kind]}
             </span>
           </p>
 
