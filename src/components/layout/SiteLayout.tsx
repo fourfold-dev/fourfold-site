@@ -54,7 +54,7 @@ export default function SiteLayout() {
   return (
     <>
       <div className="site-layout" onFocus={revealKeyboardFocus}>
-        <SiteHeader />
+        <SiteHeader onSearch={() => setSearchOpen(true)} />
         <div className="site-layout__content">
           <Outlet />
         </div>
