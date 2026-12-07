@@ -40,7 +40,14 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
       className="site-container home-projects"
       aria-labelledby="home-projects-title"
     >
-      <h2 id="home-projects-title">پروژه‌های منتخب</h2>
+      <header className="home-projects__heading">
+        <h2 id="home-projects-title">پروژه‌های منتخب</h2>
+        {Array.isArray(projects) && projects.some(({ liveUrl }) => liveUrl) && (
+          <p className="home-projects__hint">
+            برای ورود به سایت هر فروشگاه، روی کارت اون بزنید.
+          </p>
+        )}
+      </header>
 
       {projects === 'loading' ? (
         <p role="status">در حال بارگذاری پروژه‌ها…</p>
@@ -51,7 +58,10 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
       ) : (
         <ul className="home-projects__list">
           {projects.map(
-            ({ id, title, description, tags, kind, collaborators }, index) => {
+            (
+              { id, title, description, tags, kind, collaborators, liveUrl },
+              index,
+            ) => {
               const owners = members.filter(({ slug }) =>
                 collaborators.includes(slug),
               )
@@ -68,9 +78,19 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
                   <Card>
                     <div className="home-projects__body">
                       <h3>
-                        <Link to="/projects/$id" params={{ id }}>
-                          <bdi>{title}</bdi>
-                        </Link>
+                        {liveUrl ? (
+                          <a className="home-projects__link" href={liveUrl}>
+                            <bdi>{title}</bdi>
+                          </a>
+                        ) : (
+                          <Link
+                            className="home-projects__link"
+                            to="/projects/$id"
+                            params={{ id }}
+                          >
+                            <bdi>{title}</bdi>
+                          </Link>
+                        )}
                       </h3>
                       <p>{summaries[id] ?? description}</p>
                       {owners.length > 0 && (

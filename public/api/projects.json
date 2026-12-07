@@ -18,7 +18,7 @@
     "repoUrl": "https://github.com/fourfold-dev/fourfold-site",
     "kind": "Team project",
     "date": "2026-12",
-    "featured": true
+    "featured": false
   },
   {
     "id": "grocery-shop",
@@ -76,6 +76,7 @@
     ],
     "tags": ["React", "TypeScript", "Docker"],
     "collaborators": ["hamed"],
+    "liveUrl": "https://composition-shop.vercel.app/",
     "repoUrl": "https://github.com/hamed-abbassi/composition-shop",
     "kind": "Gang of Forty",
     "date": "2026-11",
