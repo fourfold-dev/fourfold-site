@@ -1,0 +1,107 @@
+.search-dialog {
+  box-sizing: border-box;
+  inset-block-start: min(12dvh, 5rem);
+  inline-size: min(calc(100% - 2rem), 38rem);
+  max-block-size: calc(100dvh - min(12dvh, 5rem) - 1rem);
+  margin: 0 auto auto;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1rem 3rem #0005;
+  overscroll-behavior: contain;
+}
+
+.search-dialog::backdrop {
+  background: #08090bd0;
+}
+
+.search-dialog__panel {
+  padding: var(--space-4);
+}
+
+.search-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+}
+
+.search-dialog__header h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.search-dialog__close {
+  min-block-size: 44px;
+  padding-inline: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-soft);
+  cursor: pointer;
+}
+
+.search-dialog__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-control-border);
+  border-radius: 0.625rem;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.search-dialog__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-dialog__status {
+  margin: var(--space-4) var(--space-2) var(--space-2);
+  color: var(--color-text-soft);
+  font-size: 0.875rem;
+}
+
+.search-dialog__results {
+  max-block-size: min(40dvh, 17rem);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.search-dialog__result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-block-size: 44px;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.search-dialog__result[aria-selected='true'] {
+  border-color: var(--color-accent-violet-ink);
+}
+
+.search-dialog__result:hover,
+.search-dialog__result[aria-selected='true'] {
+  background: color-mix(
+    in srgb,
+    var(--color-accent-violet-ink) 12%,
+    var(--color-surface)
+  );
+}
+
+.search-dialog__category {
+  flex: none;
+  color: var(--color-text-soft);
+  font-size: 0.875rem;
+}

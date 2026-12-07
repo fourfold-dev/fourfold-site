@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import './SearchDialog.css'
 
 export default function SearchDialog({
   children,
