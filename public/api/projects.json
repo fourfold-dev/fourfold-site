@@ -76,6 +76,7 @@
     ],
     "tags": ["React", "TypeScript", "Docker"],
     "collaborators": ["hamed"],
+    "liveUrl": "https://composition-shop.vercel.app/",
     "repoUrl": "https://github.com/hamed-abbassi/composition-shop",
     "kind": "Gang of Forty",
     "date": "2026-11",

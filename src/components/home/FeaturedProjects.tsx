@@ -51,7 +51,10 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
       ) : (
         <ul className="home-projects__list">
           {projects.map(
-            ({ id, title, description, tags, kind, collaborators }, index) => {
+            (
+              { id, title, description, tags, kind, collaborators, liveUrl },
+              index,
+            ) => {
               const owners = members.filter(({ slug }) =>
                 collaborators.includes(slug),
               )
@@ -68,9 +71,19 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
                   <Card>
                     <div className="home-projects__body">
                       <h3>
-                        <Link to="/projects/$id" params={{ id }}>
-                          <bdi>{title}</bdi>
-                        </Link>
+                        {liveUrl ? (
+                          <a className="home-projects__link" href={liveUrl}>
+                            <bdi>{title}</bdi>
+                          </a>
+                        ) : (
+                          <Link
+                            className="home-projects__link"
+                            to="/projects/$id"
+                            params={{ id }}
+                          >
+                            <bdi>{title}</bdi>
+                          </Link>
+                        )}
                       </h3>
                       <p>{summaries[id] ?? description}</p>
                       {owners.length > 0 && (
