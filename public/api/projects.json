@@ -18,7 +18,7 @@
     "repoUrl": "https://github.com/fourfold-dev/fourfold-site",
     "kind": "Team project",
     "date": "2026-12",
-    "featured": true
+    "featured": false
   },
   {
     "id": "grocery-shop",
