@@ -12,8 +12,9 @@
       "نگه داشتن وضعیت فیلترها در آدرس صفحه",
       "طراحی دسترس‌پذیر و راست‌به‌چپ"
     ],
-    "tags": ["React", "TypeScript", "Router", "CSS"],
+    "tags": ["React", "TypeScript", "Router", "Docker", "CSS"],
     "collaborators": ["fatemeh", "hamed", "rozhin", "shayan"],
+    "liveUrl": "https://fourfold-site.vercel.app/",
     "repoUrl": "https://github.com/fourfold-dev/fourfold-site",
     "kind": "Team project",
     "date": "2026-12",
