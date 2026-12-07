@@ -157,6 +157,26 @@
   text-align: center;
 }
 
+.member-resume__section--projects {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.member-resume__projects-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.member-resume__projects-header h2 {
+  margin: 0;
+}
+
+.member-resume__projects-filter {
+  color: var(--resume-accent);
+}
+
 .member-resume__skills {
   display: flex;
   flex-wrap: wrap;
@@ -198,6 +218,10 @@
   gap: var(--space-4);
 }
 
+.member-resume__project-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .member-resume__work-list .ui-card {
   box-sizing: border-box;
   height: 100%;
@@ -219,7 +243,13 @@
   font-size: 0.875rem;
 }
 
-.member-resume__post-link {
+.member-resume__project-list .member-resume__project-meta {
+  margin-block-end: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.member-resume__work-link {
   display: block;
   height: 100%;
   border-radius: 20px;
@@ -227,28 +257,28 @@
   text-decoration: none;
 }
 
-.member-resume__post-link h3 {
+.member-resume__work-link h3 {
   color: var(--resume-accent);
 }
 
-.member-resume__post-link:focus-visible .ui-card {
+.member-resume__work-link:focus-visible .ui-card {
   border-color: var(--resume-accent);
 }
 
 @media screen and (hover: hover) {
-  .member-resume__post-link:hover .ui-card {
+  .member-resume__work-link:hover .ui-card {
     border-color: var(--resume-accent);
   }
 }
 
 @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .member-resume__post-link .ui-card {
+  .member-resume__work-link .ui-card {
     transition:
       transform 350ms ease,
       border-color 350ms ease;
   }
 
-  .member-resume__post-link:hover .ui-card {
+  .member-resume__work-link:hover .ui-card {
     transform: translateY(-4px);
   }
 }
@@ -374,7 +404,8 @@ a.member-resume__team-link:is(:hover, :focus-visible) {
 
 @media (max-width: 48rem) {
   .member-resume__profile,
-  .member-resume__section {
+  .member-resume__section,
+  .member-resume__project-list {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -400,6 +431,7 @@ a.member-resume__team-link:is(:hover, :focus-visible) {
     :is(
       .member-resume__breadcrumb,
       .member-resume__download,
+      .member-resume__projects-filter,
       .member-resume__team-nav
     ) {
     display: none;
@@ -479,6 +511,16 @@ a.member-resume__team-link:is(:hover, :focus-visible) {
     margin-block-end: 2mm;
     font-size: 13pt;
     break-after: avoid;
+  }
+
+  .member-resume__projects-header {
+    margin-block-end: 2mm;
+    font-size: 13pt;
+    break-after: avoid;
+  }
+
+  .member-resume__projects-header h2 {
+    font-size: inherit;
   }
 
   .member-resume__section > p {

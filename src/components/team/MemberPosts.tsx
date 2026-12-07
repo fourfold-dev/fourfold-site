@@ -15,7 +15,7 @@ export default function MemberPosts({ slug }: { slug: string }) {
           {posts.map((post) => (
             <li key={post.slug}>
               <Link
-                className="member-resume__post-link"
+                className="member-resume__work-link"
                 to="/blog/$slug"
                 params={{ slug: post.slug }}
                 aria-labelledby={`resume-post-${post.slug}`}
