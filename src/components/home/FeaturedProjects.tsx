@@ -40,7 +40,14 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
       className="site-container home-projects"
       aria-labelledby="home-projects-title"
     >
-      <h2 id="home-projects-title">پروژه‌های منتخب</h2>
+      <header className="home-projects__heading">
+        <h2 id="home-projects-title">پروژه‌های منتخب</h2>
+        {Array.isArray(projects) && projects.some(({ liveUrl }) => liveUrl) && (
+          <p className="home-projects__hint">
+            برای ورود به سایت هر فروشگاه، روی کارت اون بزنید.
+          </p>
+        )}
+      </header>
 
       {projects === 'loading' ? (
         <p role="status">در حال بارگذاری پروژه‌ها…</p>

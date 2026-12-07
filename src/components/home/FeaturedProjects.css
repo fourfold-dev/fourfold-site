@@ -2,10 +2,21 @@
   padding-block: clamp(3rem, 8vw, 8rem);
 }
 
-.home-projects h2 {
-  margin: 0 0 var(--space-8);
-  font-size: clamp(1.75rem, 4vw, 3.5rem);
+.home-projects__heading {
+  margin-block-end: var(--space-8);
   text-align: center;
+}
+
+.home-projects__heading h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.home-projects__hint {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .home-projects__list,
