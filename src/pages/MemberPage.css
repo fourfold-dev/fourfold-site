@@ -219,6 +219,40 @@
   font-size: 0.875rem;
 }
 
+.member-resume__post-link {
+  display: block;
+  height: 100%;
+  border-radius: 20px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.member-resume__post-link h3 {
+  color: var(--resume-accent);
+}
+
+.member-resume__post-link:focus-visible .ui-card {
+  border-color: var(--resume-accent);
+}
+
+@media screen and (hover: hover) {
+  .member-resume__post-link:hover .ui-card {
+    border-color: var(--resume-accent);
+  }
+}
+
+@media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .member-resume__post-link .ui-card {
+    transition:
+      transform 350ms ease,
+      border-color 350ms ease;
+  }
+
+  .member-resume__post-link:hover .ui-card {
+    transform: translateY(-4px);
+  }
+}
+
 .member-resume__project-tags {
   display: flex;
   flex-wrap: wrap;
