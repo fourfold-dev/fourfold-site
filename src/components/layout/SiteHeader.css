@@ -60,14 +60,17 @@
   display: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .site-header__inner {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
+    gap: var(--space-2);
     padding-block: var(--space-2);
   }
 
   .site-header__toggle {
     position: relative;
+    grid-column: 3;
+    grid-row: 1;
     display: block;
     inline-size: 44px;
     padding: 0;

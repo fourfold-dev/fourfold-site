@@ -1,10 +1,11 @@
 import { Link, useRouter } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { navigation } from '../../data/navigation.ts'
+import SearchTrigger from '../search/SearchTrigger'
 import Button from '../ui/Button.tsx'
 import './SiteHeader.css'
 
-export default function SiteHeader() {
+export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const router = useRouter()
@@ -88,6 +89,7 @@ export default function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <SearchTrigger onClick={onSearch} />
       </div>
     </header>
   )
