@@ -14,7 +14,9 @@ const projectKindLabels: Record<ProjectKind, string> = {
 export default function MemberProjects({ slug }: { slug: string }) {
   const state = useProjects()
   const projects =
-    state.status === 'success' ? getProjectsByMember(state.projects, slug) : []
+    state.status === 'success'
+      ? getProjectsByMember(state.projects, slug).slice(0, 2)
+      : []
 
   return (
     <section
