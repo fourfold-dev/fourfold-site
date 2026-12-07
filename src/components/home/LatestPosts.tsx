@@ -4,6 +4,11 @@ import { getSortedPosts } from '../../lib/posts.ts'
 import type { Member } from '../../types/types.ts'
 import Chip from '../ui/Chip.tsx'
 
+const postDateFormat = new Intl.DateTimeFormat('fa-IR', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+})
+
 export default function LatestPosts({ members }: { members: Member[] }) {
   const seenAuthors = new Set<string>()
 
@@ -39,11 +44,15 @@ export default function LatestPosts({ members }: { members: Member[] }) {
               <bdi className="home-posts__title">{title}</bdi>
               <span className="home-posts__meta">
                 <bdi>{getMemberBySlug(members, author)?.name ?? author}</bdi>
-                <time dateTime={date} dir="ltr">
-                  {date}
+                <time dateTime={date}>
+                  {postDateFormat.format(new Date(date))}
                 </time>
               </span>
-              {category && <Chip>{category}</Chip>}
+              {category && (
+                <span className="home-posts__category">
+                  <Chip>{category}</Chip>
+                </span>
+              )}
             </Link>
           </li>
         ))}
