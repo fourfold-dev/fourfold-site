@@ -1,15 +1,25 @@
-/* One row: group label, then the chips; wraps on small screens */
+/* One row: the label keeps its column, only the chips wrap */
 .filter-chips {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-2);
 }
 
 .filter-chips-label {
+  flex: none;
   min-inline-size: 4.5rem; /* TODO: theme variable */
   color: var(--color-text-muted);
   font-size: 0.875rem; /* TODO: theme variable */
+}
+
+/* The chips: they take the rest of the row and wrap under each other */
+.filter-chips-options {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
 }
 
 .filter-chips-chip {
@@ -78,5 +88,22 @@
 @media (prefers-reduced-motion: reduce) {
   .filter-chips-chip {
     transition: none;
+  }
+}
+
+/* Phones: one scrolling row instead of many wrapped lines */
+@media (max-width: 40rem) {
+  .filter-chips-options {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    /* Room for the focus outline (2px + 3px offset), which overflow would cut off.
+       The negative margin cancels the padding, so the chips stay in line
+       with the search box. */
+    padding: var(--space-2);
+    margin: calc(var(--space-2) * -1);
+  }
+
+  .filter-chips-chip {
+    flex: none;
   }
 }

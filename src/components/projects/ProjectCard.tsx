@@ -16,6 +16,7 @@ const labels: Labels = {
   kinds: {
     'Team project': 'پروژهٔ تیمی',
     'Gang of Forty': 'Gang of Forty',
+    'Personal project': 'پروژهٔ شخصی',
   },
 }
 
@@ -45,7 +46,9 @@ export default function ProjectCard({
     <article
       className="project-card"
       data-member={
-        project.kind === 'Gang of Forty' ? project.collaborators[0] : undefined
+        project.collaborators.length === 1
+          ? project.collaborators[0]
+          : undefined
       }
     >
       <Card>

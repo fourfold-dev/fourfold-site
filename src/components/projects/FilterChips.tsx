@@ -33,34 +33,36 @@ export default function FilterChips<T extends string>({
       <span className="filter-chips-label" id={labelId} dir="auto">
         {label}
       </span>
-      <button
-        className="filter-chips-chip"
-        type="button"
-        aria-pressed={selected === undefined}
-        dir="auto"
-        onClick={() => select(undefined)}
-      >
-        {allLabel}
-      </button>
-      {options.map((option) => (
+      <div className="filter-chips-options">
         <button
-          key={option.value}
           className="filter-chips-chip"
           type="button"
-          aria-pressed={selected === option.value}
+          aria-pressed={selected === undefined}
           dir="auto"
-          onClick={() => select(option.value)}
+          onClick={() => select(undefined)}
         >
-          {option.member !== undefined && (
-            <span
-              className="filter-chips-dot"
-              data-member={option.member}
-              aria-hidden="true"
-            />
-          )}
-          {option.label}
+          {allLabel}
         </button>
-      ))}
+        {options.map((option) => (
+          <button
+            key={option.value}
+            className="filter-chips-chip"
+            type="button"
+            aria-pressed={selected === option.value}
+            dir="auto"
+            onClick={() => select(option.value)}
+          >
+            {option.member !== undefined && (
+              <span
+                className="filter-chips-dot"
+                data-member={option.member}
+                aria-hidden="true"
+              />
+            )}
+            {option.label}
+          </button>
+        ))}
+      </div>
     </div>
   )
 }
