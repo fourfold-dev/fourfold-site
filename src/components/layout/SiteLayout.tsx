@@ -1,4 +1,4 @@
-import { Outlet } from '@tanstack/react-router'
+import { Outlet, useRouter } from '@tanstack/react-router'
 import { useEffect, useState, type FocusEvent } from 'react'
 import SiteSearch from '../search/SiteSearch'
 import SiteFooter from './SiteFooter.tsx'
@@ -7,6 +7,15 @@ import './SiteLayout.css'
 
 export default function SiteLayout() {
   const [searchOpen, setSearchOpen] = useState(false)
+  const router = useRouter()
+
+  useEffect(() => {
+    if (!searchOpen) return
+
+    return router.subscribe('onResolved', ({ hrefChanged }) => {
+      if (hrefChanged) setSearchOpen(false)
+    })
+  }, [router, searchOpen])
 
   useEffect(() => {
     function openSearch(event: KeyboardEvent) {

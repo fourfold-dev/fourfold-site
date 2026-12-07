@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import './SearchDialog.css'
 
 export default function SearchDialog({
@@ -10,7 +10,7 @@ export default function SearchDialog({
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
 
