@@ -19,13 +19,16 @@ export default function SiteLayout() {
 
   useEffect(() => {
     function openSearch(event: KeyboardEvent) {
+      const isSearchKey =
+        event.key.toLowerCase() === 'k' || event.code === 'KeyK'
+
       if (
         event.defaultPrevented ||
         event.isComposing ||
         event.altKey ||
         event.shiftKey ||
         !(event.ctrlKey || event.metaKey) ||
-        event.key.toLowerCase() !== 'k'
+        !isSearchKey
       )
         return
 
