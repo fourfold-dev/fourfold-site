@@ -93,7 +93,7 @@
   color: var(--post-author-color);
 }
 
-.home-posts__row .ui-chip {
+.home-posts__category {
   justify-self: end;
 }
 
