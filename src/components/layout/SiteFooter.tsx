@@ -22,28 +22,30 @@ export default function SiteFooter() {
           ))}
         </nav>
 
-        <Link
-          to="/"
-          className="site-footer__brand"
-          aria-label="فورفولد، صفحهٔ خانه"
-        >
-          <img
-            src={`${import.meta.env.BASE_URL}favicon.svg`}
-            alt=""
-            width={72}
-            height={72}
-          />
-        </Link>
+        <div className="site-footer__branding">
+          <Link
+            to="/"
+            className="site-footer__brand"
+            aria-label="فورفولد، صفحهٔ خانه"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              alt=""
+              width={72}
+              height={72}
+            />
+          </Link>
+          <p className="site-footer__wordmark" dir="ltr" aria-hidden="true">
+            <span className="site-footer__wordmark-text">
+              <span>fo</span>
+              <span>ur</span>
+              <span>fo</span>
+              <span>ld</span>
+              <span className="site-footer__slash">/</span>
+            </span>
+          </p>
+        </div>
       </div>
-      <p className="site-footer__wordmark" dir="ltr" aria-hidden="true">
-        <span className="site-footer__wordmark-text">
-          <span>fo</span>
-          <span>ur</span>
-          <span>fo</span>
-          <span>ld</span>
-          <span className="site-footer__slash">/</span>
-        </span>
-      </p>
     </footer>
   )
 }
