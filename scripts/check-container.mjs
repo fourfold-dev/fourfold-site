@@ -64,6 +64,7 @@ assert.equal(pdf.subarray(0, 5).toString('ascii'), '%PDF-')
 for (const path of [
   '/api/missing.json',
   '/assets/missing.js',
+  '/missing-favicon.svg',
   '/images/missing.webp',
 ]) {
   const response = await request(path)
