@@ -77,13 +77,14 @@
 }
 
 .member-resume__contacts {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-block-start: var(--space-4);
 }
 
-.member-resume__contacts a {
+.member-resume__contacts :is(a, .member-resume__copy-email) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -96,9 +97,48 @@
   text-decoration: none;
 }
 
-.member-resume__contacts a:hover {
+.member-resume__contacts :is(a, .member-resume__copy-email):hover {
   border-color: var(--resume-accent);
   color: var(--resume-accent);
+}
+
+.member-resume__copy-email {
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.member-resume__print-email {
+  display: none;
+}
+
+.member-resume__copy-notice {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-2));
+  inset-inline-start: 0;
+  z-index: 1;
+  max-inline-size: 100%;
+  margin: 0;
+}
+
+.member-resume__copy-notice span {
+  display: block;
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-inline-start: 3px solid var(--resume-accent);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 0.5rem 1.5rem #0003;
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.member-resume__copy-notice bdi {
+  display: block;
+  margin-block-start: 0.25rem;
 }
 
 .member-resume__frame {
@@ -489,12 +529,19 @@ a.member-resume__team-link:is(:hover, :focus-visible) {
   }
 
   .member-resume__contacts svg,
+  .member-resume__contacts .member-resume__copy-email,
+  .member-resume__copy-notice,
   .member-resume__frame::before {
     display: none;
   }
 
   .member-resume__contacts a::after {
     content: attr(href);
+  }
+
+  .member-resume__print-email {
+    display: block;
+    overflow-wrap: anywhere;
   }
 
   .member-resume__frame {

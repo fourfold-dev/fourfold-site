@@ -9,6 +9,68 @@ import './MemberPage.css'
 
 const memberRoute = getRouteApi('/team/$slug')
 
+function CopyMemberEmail({ email, name }: { email: string; name: string }) {
+  const [copyState, setCopyState] = useState<
+    'idle' | 'copying' | 'copied' | 'error'
+  >('idle')
+
+  useEffect(() => {
+    if (copyState !== 'copied') return
+
+    const timeout = window.setTimeout(() => setCopyState('idle'), 4500)
+    return () => window.clearTimeout(timeout)
+  }, [copyState])
+
+  async function copyEmail() {
+    if (copyState === 'copying') return
+
+    setCopyState('copying')
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopyState('copied')
+    } catch {
+      setCopyState('error')
+    }
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        className="member-resume__copy-email"
+        aria-label="کپی ایمیل"
+        aria-disabled={copyState === 'copying'}
+        onClick={copyEmail}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect x="2" y="4" width="14" height="10" rx="2" />
+          <path d="M2.5 5l6.5 5 6.5-5" />
+        </svg>
+      </button>
+      <span className="member-resume__print-email" dir="ltr">
+        {email}
+      </span>
+      <p className="member-resume__copy-notice" role="status">
+        {copyState === 'copied' && <span>ایمیل {name} کپی شد.</span>}
+        {copyState === 'error' && (
+          <span>
+            کپی ایمیل انجام نشد. آدرس را دستی کپی کنید. <bdi>{email}</bdi>
+          </span>
+        )}
+      </p>
+    </>
+  )
+}
+
 export default function MemberPage() {
   const { slug } = memberRoute.useParams()
   const [members, setMembers] = useState<Member[] | 'loading' | 'error'>(
@@ -91,21 +153,11 @@ export default function MemberPage() {
           </a>
           <nav className="member-resume__contacts" aria-label="راه‌های ارتباطی">
             {member.links.email && (
-              <a href={`mailto:${member.links.email}`} aria-label="ایمیل">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 18 18"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <rect x="2" y="4" width="14" height="10" rx="2" />
-                  <path d="M2.5 5l6.5 5 6.5-5" />
-                </svg>
-              </a>
+              <CopyMemberEmail
+                key={member.slug}
+                email={member.links.email}
+                name={member.name}
+              />
             )}
             <a href={member.links.github} lang="en" aria-label="GitHub">
               <svg
