@@ -9,15 +9,18 @@
   padding-inline: clamp(1rem, 4vw, 2rem);
 }
 
-.member-resume[data-member='rozhin'] {
+.member-resume[data-member='rozhin'],
+.member-resume__team-item[data-member='rozhin'] {
   --resume-accent: var(--color-accent-violet-ink);
 }
 
-.member-resume[data-member='hamed'] {
+.member-resume[data-member='hamed'],
+.member-resume__team-item[data-member='hamed'] {
   --resume-accent: var(--color-accent-coral-ink);
 }
 
-.member-resume[data-member='shayan'] {
+.member-resume[data-member='shayan'],
+.member-resume__team-item[data-member='shayan'] {
   --resume-accent: var(--color-accent-cyan-ink);
 }
 
@@ -271,6 +274,69 @@
   font-size: 0.875rem;
 }
 
+.member-resume__team-nav {
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.member-resume__team-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-resume__team-item {
+  --resume-accent: var(--color-accent-ink);
+
+  min-inline-size: 0;
+}
+
+.member-resume__team-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.member-resume__team-link::before {
+  flex: 0 0 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 50%;
+  background-color: var(--resume-accent);
+  content: '';
+}
+
+a.member-resume__team-link:is(:hover, :focus-visible) {
+  border-color: var(--resume-accent);
+  color: var(--resume-accent);
+}
+
+.member-resume__team-link[aria-current='page'] {
+  border-color: var(--color-text);
+  background-color: var(--color-text);
+  color: var(--color-background);
+}
+
+.member-resume__team-link[aria-current='page']::before {
+  background-color: color-mix(
+    in srgb,
+    var(--resume-accent),
+    var(--color-background) 35%
+  );
+}
+
 @media (max-width: 48rem) {
   .member-resume__profile,
   .member-resume__section {
@@ -296,7 +362,11 @@
   .site-layout:has(.member-resume[data-member])
     > :is(.site-header, .site-footer),
   .member-resume[data-member]
-    :is(.member-resume__breadcrumb, .member-resume__download) {
+    :is(
+      .member-resume__breadcrumb,
+      .member-resume__download,
+      .member-resume__team-nav
+    ) {
     display: none;
   }
 
