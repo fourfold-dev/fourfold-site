@@ -54,3 +54,21 @@ for (const path of ['/api/members.json', '/api/projects.json']) {
 }
 
 console.log('Member and project JSON passed.')
+
+const resume = await request('/resumes/Hamed-Abbasi-Resume.pdf')
+assert.equal(resume.status, 200, 'The resume PDF should return HTTP 200')
+assert.match(resume.headers.get('content-type') ?? '', /application\/pdf/)
+const pdf = Buffer.from(await resume.arrayBuffer())
+assert.equal(pdf.subarray(0, 5).toString('ascii'), '%PDF-')
+
+for (const path of [
+  '/api/missing.json',
+  '/assets/missing.js',
+  '/images/missing.webp',
+]) {
+  const response = await request(path)
+  assert.equal(response.status, 404, path)
+  await response.body?.cancel()
+}
+
+console.log('Resume PDF and missing static resources passed.')
