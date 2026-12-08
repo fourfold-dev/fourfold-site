@@ -7,17 +7,14 @@ import { arrows, locales, useLanguage, type Language } from '../i18n/language'
 import { getMemberBySlug } from '../lib/members'
 import { parseProjectDate } from '../lib/projects'
 import type { Member } from '../types/types'
+import NotFoundPage from './NotFoundPage'
 import './MemberPage.css'
 
 const fa = {
   pageTitle: 'رزومهٔ عضو',
   loading: 'در حال بارگذاری رزومه…',
   error: 'دریافت اطلاعات رزومه ممکن نشد.',
-  notFoundTitle: (code: string) => `${code} · عضو پیدا نشد`,
-  notFoundText: 'رزومه‌ای برای این آدرس پیدا نشد.',
-  notFoundNav: 'بازگشت از صفحهٔ رزومه',
   teamMembers: 'اعضای تیم',
-  homePage: 'صفحهٔ اصلی',
   breadcrumb: 'مسیر صفحه',
   downloadResume: 'دانلود رزومه (PDF)',
   contacts: 'راه‌های ارتباطی',
@@ -36,11 +33,7 @@ const en: typeof fa = {
   pageTitle: 'Member résumé',
   loading: 'Loading résumé…',
   error: 'Could not load the résumé.',
-  notFoundTitle: (code: string) => `${code} · Member not found`,
-  notFoundText: 'No résumé was found at this address.',
-  notFoundNav: 'Leave the résumé page',
   teamMembers: 'Team members',
-  homePage: 'Home page',
   breadcrumb: 'Breadcrumb',
   downloadResume: 'Download résumé (PDF)',
   contacts: 'Contact',
@@ -127,7 +120,6 @@ export default function MemberPage() {
   const { language } = useLanguage()
   const labels = translations[language]
   const arrow = arrows[language]
-  const numberFormat = new Intl.NumberFormat(locales[language])
   const monthFormat = new Intl.DateTimeFormat(locales[language], {
     calendar: 'gregory',
     year: 'numeric',
@@ -183,24 +175,7 @@ export default function MemberPage() {
   }
 
   const member = getMemberBySlug(members, slug)
-  if (!member) {
-    return (
-      <main className="member-resume">
-        <h1>{labels.notFoundTitle(numberFormat.format(404))}</h1>
-        <p>{labels.notFoundText}</p>
-        <nav aria-label={labels.notFoundNav}>
-          <ul>
-            <li>
-              <Link to="/team">{labels.teamMembers}</Link>
-            </li>
-            <li>
-              <Link to="/">{labels.homePage}</Link>
-            </li>
-          </ul>
-        </nav>
-      </main>
-    )
-  }
+  if (!member) return <NotFoundPage />
 
   return (
     <main className="member-resume" data-member={member.slug}>
