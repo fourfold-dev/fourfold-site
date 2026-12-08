@@ -13,6 +13,7 @@ const member: Member = {
   links: { email: '', github: '' },
   photo: '',
   resumeUrl: '',
+  available: false,
 }
 
 const project: Project = {

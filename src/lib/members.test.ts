@@ -15,12 +15,14 @@ function makeMember(fields: Partial<Member>): Member {
     links: { email: '', github: '' },
     photo: '',
     resumeUrl: '',
+    available: false,
+
     ...fields,
   }
 }
 
-const rozhin = makeMember({ slug: 'rozhin', name: 'Rozhin' })
-const hamed = makeMember({ slug: 'hamed', name: 'Hamed' })
+const rozhin = makeMember({ slug: 'rozhin', name: 'Rozhin', available: true })
+const hamed = makeMember({ slug: 'hamed', name: 'Hamed', available: true })
 
 const members = [rozhin, hamed]
 
