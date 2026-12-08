@@ -1,16 +1,48 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useEffect, useState, type KeyboardEvent } from 'react'
+import { locales, useLanguage, type Language } from '../../i18n/language'
 import { findSiteSearchItems } from '../../lib/siteSearch'
 import type { SiteSearchItem } from '../../lib/siteSearchIndex'
+import { categoryLabels } from './labels'
 import SearchDialog from './SearchDialog'
 import { useSiteSearchItems } from './useSiteSearchItems'
 
+const fa = {
+  placeholder: 'صفحه، عضو، پروژه یا نوشته…',
+  query: 'عبارت جست‌وجو',
+  loading: 'در حال بارگیری اعضا و پروژه‌ها…',
+  noResults: 'نتیجه‌ای پیدا نشد.',
+  countOne: (count: string) => `${count} نتیجه`,
+  countOther: (count: string) => `${count} نتیجه`,
+  sitePages: 'صفحه‌های سایت',
+  failed: ' بخشی از نتایج در دسترس نیست.',
+  results: 'نتایج جست‌وجو',
+}
+
+const en: typeof fa = {
+  placeholder: 'A page, member, project or post…',
+  query: 'Search terms',
+  loading: 'Loading members and projects…',
+  noResults: 'No results found.',
+  countOne: (count: string) => `${count} result`,
+  countOther: (count: string) => `${count} results`,
+  sitePages: 'Site pages',
+  failed: ' Some results are not available.',
+  results: 'Search results',
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
+
 export default function SiteSearch({ onDismiss }: { onDismiss: () => void }) {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const numberFormat = new Intl.NumberFormat(locales[language])
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<SiteSearchItem>()
   const { items, loading, failed } = useSiteSearchItems()
   const navigate = useNavigate()
-  const results = findSiteSearchItems(items, query)
+  const results = findSiteSearchItems(items, query, categoryLabels[language])
+  const resultCount = numberFormat.format(results.length)
 
   const active = selected && results.includes(selected) ? selected : results[0]
   const activeIndex = active ? results.indexOf(active) : -1
@@ -56,8 +88,8 @@ export default function SiteSearch({ onDismiss }: { onDismiss: () => void }) {
         aria-controls="site-search-results"
         aria-expanded={results.length > 0}
         aria-activedescendant={activeId}
-        placeholder="صفحه، عضو، پروژه یا نوشته…"
-        aria-label="عبارت جست‌وجو"
+        placeholder={labels.placeholder}
+        aria-label={labels.query}
         value={query}
         onChange={(event) => {
           setQuery(event.target.value)
@@ -67,19 +99,21 @@ export default function SiteSearch({ onDismiss }: { onDismiss: () => void }) {
       />
       <p className="search-dialog__status" role="status">
         {loading && query.trim()
-          ? 'در حال بارگیری اعضا و پروژه‌ها…'
+          ? labels.loading
           : results.length === 0
-            ? 'نتیجه‌ای پیدا نشد.'
+            ? labels.noResults
             : query.trim()
-              ? results.length.toLocaleString('fa-IR') + ' نتیجه'
-              : 'صفحه‌های سایت'}
-        {failed && ' بخشی از نتایج در دسترس نیست.'}
+              ? results.length === 1
+                ? labels.countOne(resultCount)
+                : labels.countOther(resultCount)
+              : labels.sitePages}
+        {failed && labels.failed}
       </p>
       <ul
         id="site-search-results"
         className="search-dialog__results"
         role="listbox"
-        aria-label="نتایج جست‌وجو"
+        aria-label={labels.results}
         hidden={results.length === 0}
       >
         {results.map((item, index) => (
@@ -93,7 +127,9 @@ export default function SiteSearch({ onDismiss }: { onDismiss: () => void }) {
             onClick={() => openResult(item)}
           >
             <span>{item.title}</span>
-            <span className="search-dialog__category">{item.category}</span>
+            <span className="search-dialog__category">
+              {categoryLabels[language][item.category]}
+            </span>
           </li>
         ))}
       </ul>

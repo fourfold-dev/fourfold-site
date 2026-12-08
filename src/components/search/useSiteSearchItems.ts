@@ -2,15 +2,17 @@ import { useEffect, useState } from 'react'
 import { getMembers } from '../../api/members'
 import { fetchPosts } from '../../api/posts'
 import { getProjects } from '../../api/projects'
+import { useLanguage } from '../../i18n/language'
 import {
+  getSearchPages,
   indexMembers,
   indexProjects,
-  searchPages,
   indexPosts,
   type SiteSearchItem,
 } from '../../lib/siteSearchIndex'
 
 export function useSiteSearchItems() {
+  const { language } = useLanguage()
   const [members, setMembers] = useState<SiteSearchItem[]>([])
   const [projects, setProjects] = useState<SiteSearchItem[]>([])
   const [posts, setPosts] = useState<SiteSearchItem[]>([])
@@ -28,7 +30,7 @@ export function useSiteSearchItems() {
       if (active) setPending((count) => count - 1)
     }
 
-    void getMembers('fa')
+    void getMembers(language)
       .then(indexMembers)
       .then((items) => {
         if (active) setMembers(items)
@@ -36,7 +38,7 @@ export function useSiteSearchItems() {
       .catch(handleError)
       .finally(handleSettled)
 
-    void getProjects('fa')
+    void getProjects(language)
       .then(indexProjects)
       .then((items) => {
         if (active) setProjects(items)
@@ -44,7 +46,7 @@ export function useSiteSearchItems() {
       .catch(handleError)
       .finally(handleSettled)
 
-    void fetchPosts('fa')
+    void fetchPosts(language)
       .then(indexPosts)
       .then((items) => {
         if (active) setPosts(items)
@@ -55,10 +57,10 @@ export function useSiteSearchItems() {
     return () => {
       active = false
     }
-  }, [])
+  }, [language])
 
   return {
-    items: [...searchPages, ...members, ...projects, ...posts],
+    items: [...getSearchPages(language), ...members, ...projects, ...posts],
     loading: pending > 0,
     failed,
   }

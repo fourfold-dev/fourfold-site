@@ -1,5 +1,6 @@
 import type { Member, Post, Project } from '../types/types'
 import { navigation, navigationLabels } from '../data/navigation'
+import type { Language } from '../i18n/language'
 import { getSortedPosts } from './posts'
 
 type SearchDestination =
@@ -8,23 +9,27 @@ type SearchDestination =
   | { to: '/team/$slug'; params: { slug: string } }
   | { to: '/projects/$id'; params: { id: string } }
 
+export type SearchCategory = 'page' | 'post' | 'member' | 'project'
+
 export type SiteSearchItem = {
   title: string
-  category: 'صفحه' | 'نوشته' | 'عضو' | 'پروژه'
+  category: SearchCategory
   keywords?: string
   destination: SearchDestination
 }
 
-export const searchPages: SiteSearchItem[] = navigation.map(({ key, to }) => ({
-  title: navigationLabels.fa[key],
-  category: 'صفحه',
-  destination: { to },
-}))
+export function getSearchPages(language: Language): SiteSearchItem[] {
+  return navigation.map(({ key, to }) => ({
+    title: navigationLabels[language][key],
+    category: 'page',
+    destination: { to },
+  }))
+}
 
 export function indexPosts(posts: Post[]): SiteSearchItem[] {
   return getSortedPosts(posts).map((post) => ({
     title: post.title,
-    category: 'نوشته',
+    category: 'post',
     keywords: [post.description, post.category, post.slug].join(' '),
     destination: { to: '/blog/$slug', params: { slug: post.slug } },
   }))
@@ -33,7 +38,7 @@ export function indexPosts(posts: Post[]): SiteSearchItem[] {
 export function indexMembers(members: Member[]): SiteSearchItem[] {
   return members.map((member) => ({
     title: member.name,
-    category: 'عضو',
+    category: 'member',
     keywords: [
       member.slug,
       member.position,
@@ -47,7 +52,7 @@ export function indexMembers(members: Member[]): SiteSearchItem[] {
 export function indexProjects(projects: Project[]): SiteSearchItem[] {
   return projects.map((project) => ({
     title: project.title,
-    category: 'پروژه',
+    category: 'project',
     keywords: [
       project.id,
       project.subtitle,

@@ -1,5 +1,18 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useLanguage, type Language } from '../../i18n/language'
 import './SearchDialog.css'
+
+const fa = {
+  title: 'جست‌وجوی سایت',
+  close: 'بستن',
+}
+
+const en: typeof fa = {
+  title: 'Search the site',
+  close: 'Close',
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
 
 export default function SearchDialog({
   children,
@@ -8,6 +21,8 @@ export default function SearchDialog({
   children: ReactNode
   onDismiss: () => void
 }) {
+  const { language } = useLanguage()
+  const labels = translations[language]
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useLayoutEffect(() => {
@@ -37,13 +52,13 @@ export default function SearchDialog({
     >
       <div className="search-dialog__panel">
         <div className="search-dialog__header">
-          <h2 id="site-search-title">جست‌وجوی سایت</h2>
+          <h2 id="site-search-title">{labels.title}</h2>
           <button
             type="button"
             className="search-dialog__close"
             onClick={onDismiss}
           >
-            بستن
+            {labels.close}
           </button>
         </div>
         {children}
