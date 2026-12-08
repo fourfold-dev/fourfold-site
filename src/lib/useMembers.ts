@@ -5,7 +5,7 @@ import type { Member } from '../types/types'
 
 export type MembersState =
   | { status: 'loading' }
-  | { status: 'error' }
+  | { status: 'error'; retry: () => void }
   | { status: 'success'; members: Member[] }
 
 const loadingState: MembersState = { status: 'loading' }
@@ -16,9 +16,15 @@ export function useMembers(): MembersState {
     language: Language
     state: MembersState
   }>()
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let active = true
+
+    function retry() {
+      setResult(undefined)
+      setAttempt((previous) => previous + 1)
+    }
 
     getMembers(language)
       .then((members) => {
@@ -27,13 +33,13 @@ export function useMembers(): MembersState {
       })
       .catch((error: unknown) => {
         console.error('Could not load members:', error)
-        if (active) setResult({ language, state: { status: 'error' } })
+        if (active) setResult({ language, state: { status: 'error', retry } })
       })
 
     return () => {
       active = false
     }
-  }, [language])
+  }, [language, attempt])
 
   return result?.language === language ? result.state : loadingState
 }
