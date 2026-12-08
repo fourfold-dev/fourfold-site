@@ -1,9 +1,7 @@
-import { useEffect, useState } from 'react'
-import { getMembers } from '../api/members'
 import MemberCard from '../components/team/MemberCard'
 import Button from '../components/ui/Button'
 import { useLanguage, type Language } from '../i18n/language'
-import type { Member } from '../types/types'
+import { useMembers } from '../lib/useMembers'
 import './TeamPage.css'
 
 const fa = {
@@ -35,32 +33,7 @@ const translations: Record<Language, typeof fa> = { fa, en }
 export default function TeamPage() {
   const { language } = useLanguage()
   const labels = translations[language]
-  const [members, setMembers] = useState<Member[] | 'loading' | 'error'>(
-    'loading',
-  )
-  const [attempt, setAttempt] = useState(0)
-
-  useEffect(() => {
-    let active = true
-
-    getMembers('fa').then(
-      (data) => {
-        if (active) setMembers(data)
-      },
-      () => {
-        if (active) setMembers('error')
-      },
-    )
-
-    return () => {
-      active = false
-    }
-  }, [attempt])
-
-  function retry() {
-    setMembers('loading')
-    setAttempt((previous) => previous + 1)
-  }
+  const state = useMembers()
 
   return (
     <main className="site-container team-page">
@@ -76,18 +49,18 @@ export default function TeamPage() {
         </div>
         <p className="team-page__description">{labels.description}</p>
       </header>
-      {members === 'loading' ? (
+      {state.status === 'loading' ? (
         <p role="status">{labels.loading}</p>
-      ) : members === 'error' ? (
+      ) : state.status === 'error' ? (
         <div className="team-page__error">
           <p role="alert">{labels.error}</p>
-          <Button onClick={retry}>{labels.retry}</Button>
+          <Button onClick={state.retry}>{labels.retry}</Button>
         </div>
-      ) : members.length === 0 ? (
+      ) : state.members.length === 0 ? (
         <p>{labels.empty}</p>
       ) : (
         <ul className="team-page__members">
-          {members.map((member) => (
+          {state.members.map((member) => (
             <li key={member.slug}>
               <MemberCard member={member} />
             </li>

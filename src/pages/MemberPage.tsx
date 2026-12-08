@@ -1,12 +1,11 @@
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { getMembers } from '../api/members'
 import MemberPosts from '../components/team/MemberPosts'
 import MemberProjects from '../components/team/MemberProjects'
 import { arrows, locales, useLanguage, type Language } from '../i18n/language'
 import { getMemberBySlug } from '../lib/members'
 import { parseProjectDate } from '../lib/projects'
-import type { Member } from '../types/types'
+import { useMembers } from '../lib/useMembers'
 import NotFoundPage from './NotFoundPage'
 import './MemberPage.css'
 
@@ -132,26 +131,7 @@ export default function MemberPage() {
     timeZone: 'UTC',
   })
   const { slug } = memberRoute.useParams()
-  const [members, setMembers] = useState<Member[] | 'loading' | 'error'>(
-    'loading',
-  )
-
-  useEffect(() => {
-    let active = true
-
-    getMembers('fa').then(
-      (data) => {
-        if (active) setMembers(data)
-      },
-      () => {
-        if (active) setMembers('error')
-      },
-    )
-
-    return () => {
-      active = false
-    }
-  }, [])
+  const membersState = useMembers()
 
   function formatExperienceDate(date: string) {
     const parsed = parseProjectDate(date)
@@ -161,11 +141,11 @@ export default function MemberPage() {
       : monthFormat.format(parsed)
   }
 
-  if (members === 'loading' || members === 'error') {
+  if (membersState.status !== 'success') {
     return (
       <main className="member-resume">
         <h1>{labels.pageTitle}</h1>
-        {members === 'loading' ? (
+        {membersState.status === 'loading' ? (
           <p role="status">{labels.loading}</p>
         ) : (
           <p role="alert">{labels.error}</p>
@@ -174,6 +154,7 @@ export default function MemberPage() {
     )
   }
 
+  const members = membersState.members
   const member = getMemberBySlug(members, slug)
   if (!member) return <NotFoundPage />
 
