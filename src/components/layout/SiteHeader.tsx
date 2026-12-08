@@ -4,6 +4,7 @@ import { navigation, navigationLabels } from '../../data/navigation.ts'
 import { useLanguage, type Language } from '../../i18n/language.ts'
 import SearchTrigger from '../search/SearchTrigger'
 import Button from '../ui/Button.tsx'
+import LanguageToggle from './LanguageToggle.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 import './SiteHeader.css'
 
@@ -145,6 +146,7 @@ export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
           </div>
         </nav>
         <div className="site-header__actions">
+          <LanguageToggle />
           <ThemeToggle />
           <SearchTrigger onClick={onSearch} />
         </div>
