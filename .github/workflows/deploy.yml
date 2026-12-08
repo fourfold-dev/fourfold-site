@@ -74,3 +74,57 @@ jobs:
         run: |
           url=$(vercel deploy --prebuilt $PROD_FLAG --token=$VERCEL_TOKEN)
           echo "### $TARGET: $url" >> "$GITHUB_STEP_SUMMARY"
+
+  # Builds the image on every pull request and push, so a broken Dockerfile
+  # fails CI before anything is published.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Build the Docker image
+        run: docker build -t fourfold-site .
+
+  publish:
+    needs: [check, docker]
+    # Only a push to main publishes an image. Pull requests stop at the
+    # docker job above, so nothing unreviewed ends up in the registry.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Read version from package.json
+        id: version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # QEMU lets this x86 runner build the arm64 image too (for example for
+      # Apple Silicon Macs), without a separate arm64 machine.
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and push the image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/fourfold-dev/fourfold-site:${{ steps.version.outputs.version }}
+            ghcr.io/fourfold-dev/fourfold-site:${{ github.sha }}
+            ghcr.io/fourfold-dev/fourfold-site:latest
