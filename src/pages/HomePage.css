@@ -167,6 +167,63 @@
   line-height: 1.25;
 }
 
+.home-contact {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+}
+
+.home-contact h2,
+.home-contact p {
+  margin: 0;
+}
+
+.home-contact p {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.home-contact__links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--space-2);
+  max-inline-size: 38rem;
+  margin: var(--space-4) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-contact__links a {
+  --contact-accent: var(--color-accent-ink);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-control-border);
+  border-radius: 0.75rem;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.home-contact__links a[data-member='rozhin'] {
+  --contact-accent: var(--color-accent-violet-ink);
+}
+
+.home-contact__links a[data-member='hamed'] {
+  --contact-accent: var(--color-accent-coral-ink);
+}
+
+.home-contact__links a[data-member='shayan'] {
+  --contact-accent: var(--color-accent-cyan-ink);
+}
+
+.home-contact__links a:is(:hover, :focus-visible) {
+  border-color: var(--contact-accent);
+  color: var(--contact-accent);
+  outline-color: var(--contact-accent);
+}
+
 .home-hero__portraits {
   --portrait-overlap: clamp(2.5rem, 9vw, 6.5rem);
 

@@ -1,15 +1,33 @@
 import { Link, useRouter } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
+import { type FocusEvent, useEffect, useRef, useState } from 'react'
 import { navigation } from '../../data/navigation.ts'
 import SearchTrigger from '../search/SearchTrigger'
 import Button from '../ui/Button.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 import './SiteHeader.css'
 
+const mobileMenuQuery = '(max-width: 760px)'
+type MenuState = 'closed' | 'open' | 'focus-exit'
+
 export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuState, setMenuState] = useState<MenuState>('closed')
+  const menuOpen = menuState === 'open'
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia(mobileMenuQuery).matches,
+  )
   const toggleRef = useRef<HTMLButtonElement>(null)
   const router = useRouter()
+
+  useEffect(() => {
+    const breakpoint = window.matchMedia(mobileMenuQuery)
+    const updateViewport = () => {
+      setIsMobile(breakpoint.matches)
+      setMenuState('closed')
+    }
+
+    breakpoint.addEventListener('change', updateViewport)
+    return () => breakpoint.removeEventListener('change', updateViewport)
+  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -17,12 +35,12 @@ export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
     function handleEscape(event: KeyboardEvent) {
       if (event.key !== 'Escape') return
 
-      setMenuOpen(false)
+      setMenuState('closed')
       toggleRef.current?.focus()
     }
 
     const unsubscribe = router.subscribe('onResolved', ({ pathChanged }) => {
-      if (pathChanged) setMenuOpen(false)
+      if (pathChanged) setMenuState('closed')
     })
 
     document.addEventListener('keydown', handleEscape)
@@ -33,11 +51,24 @@ export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
   }, [menuOpen, router])
 
   function closeMenu() {
-    setMenuOpen(false)
+    setMenuState('closed')
+  }
+
+  function closeOnFocusExit({
+    currentTarget,
+    relatedTarget,
+  }: FocusEvent<HTMLElement>) {
+    if (
+      menuOpen &&
+      relatedTarget instanceof Node &&
+      !currentTarget.contains(relatedTarget)
+    ) {
+      setMenuState('focus-exit')
+    }
   }
 
   return (
-    <header className="site-header">
+    <header className="site-header" onBlur={closeOnFocusExit}>
       <div className="site-container site-header__inner">
         <Link to="/" className="site-header__brand" onClick={closeMenu}>
           <svg
@@ -76,19 +107,25 @@ export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
           aria-label={menuOpen ? 'بستن منو' : 'باز کردن منو'}
           aria-expanded={menuOpen}
           aria-controls="site-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() =>
+            setMenuState((state) => (state === 'open' ? 'closed' : 'open'))
+          }
         />
         <nav
           id="site-navigation"
           aria-label="منوی اصلی"
           className="site-header__nav"
           data-open={menuOpen}
+          data-focus-exit={menuState === 'focus-exit' ? '' : undefined}
+          inert={isMobile && !menuOpen}
         >
-          {navigation.map(({ to, label }) => (
-            <Link key={to} to={to} onClick={closeMenu}>
-              {label}
-            </Link>
-          ))}
+          <div className="site-header__nav-links">
+            {navigation.map(({ to, label }) => (
+              <Link key={to} to={to} onClick={closeMenu}>
+                {label}
+              </Link>
+            ))}
+          </div>
         </nav>
         <div className="site-header__actions">
           <ThemeToggle />
