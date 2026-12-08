@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getMembers } from '../api/members'
-import { useLanguage } from '../i18n/language'
+import { useLanguage, type Language } from '../i18n/language'
 import type { Member } from '../types/types'
 
 export type MembersState =
@@ -8,20 +8,26 @@ export type MembersState =
   | { status: 'error' }
   | { status: 'success'; members: Member[] }
 
-export function useMembers() {
+const loadingState: MembersState = { status: 'loading' }
+
+export function useMembers(): MembersState {
   const { language } = useLanguage()
-  const [state, setState] = useState<MembersState>({ status: 'loading' })
+  const [result, setResult] = useState<{
+    language: Language
+    state: MembersState
+  }>()
 
   useEffect(() => {
     let active = true
 
     getMembers(language)
       .then((members) => {
-        if (active) setState({ status: 'success', members })
+        if (active)
+          setResult({ language, state: { status: 'success', members } })
       })
       .catch((error: unknown) => {
         console.error('Could not load members:', error)
-        if (active) setState({ status: 'error' })
+        if (active) setResult({ language, state: { status: 'error' } })
       })
 
     return () => {
@@ -29,5 +35,5 @@ export function useMembers() {
     }
   }, [language])
 
-  return state
+  return result?.language === language ? result.state : loadingState
 }
