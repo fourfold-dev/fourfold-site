@@ -17,6 +17,7 @@ const fa = {
   retry: 'تلاش دوباره',
   empty: 'هنوز اطلاعاتی برای نمایش وجود ندارد.',
   availableOnly: 'فقط اعضای آمادهٔ همکاری',
+  noAvailable: 'هیچ عضوی در حال حاضر آمادهٔ همکاری نیست.',
 }
 
 const en: typeof fa = {
@@ -30,6 +31,7 @@ const en: typeof fa = {
   retry: 'Try again',
   empty: 'Nothing to show yet.',
   availableOnly: 'Show only available members',
+  noAvailable: 'No team members are currently available for collaboration.',
 }
 
 const translations: Record<Language, typeof fa> = { fa, en }
@@ -84,8 +86,10 @@ export default function TeamPage() {
           <p role="alert">{labels.error}</p>
           <Button onClick={state.retry}>{labels.retry}</Button>
         </div>
-      ) : visibleMembers.length === 0 ? (
+      ) : state.members.length === 0 ? (
         <p>{labels.empty}</p>
+      ) : visibleMembers.length === 0 ? (
+        <p role="status">{labels.noAvailable}</p>
       ) : (
         <ul className="team-page__members">
           {visibleMembers.map((member) => (
