@@ -2,5 +2,10 @@
   "git": {
     "deploymentEnabled": false
   },
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|images/|resumes/).*)",
+      "destination": "/index.html"
+    }
+  ]
 }
