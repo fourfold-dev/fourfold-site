@@ -2,6 +2,7 @@ import { getRouteApi, Link } from '@tanstack/react-router'
 import { getMemberBySlug } from '../lib/members'
 import { getOtherPosts, getPostBySlug, getReadingMinutes } from '../lib/posts'
 import { useMembers } from '../lib/useMembers'
+import { usePosts } from '../lib/usePosts'
 import type { Member, Post } from '../types/types'
 import NotFoundPage from './NotFoundPage'
 import './Blog.css'
@@ -81,12 +82,26 @@ function RelatedPosts({
 export default function PostPage() {
   const members = useMembers()
   const { slug } = postRoute.useParams()
-  const post = getPostBySlug(slug)
+  const state = usePosts()
+
+  if (state.status !== 'success') {
+    return (
+      <main className="site-container blog-post" lang="fa" dir="rtl">
+        {state.status === 'loading' ? (
+          <p role="status">در حال بارگذاری نوشته‌ها…</p>
+        ) : (
+          <p role="alert">بارگذاری نوشته‌ها با خطا روبه‌رو شد.</p>
+        )}
+      </main>
+    )
+  }
+
+  const post = getPostBySlug(state.posts, slug)
 
   if (!post) return <NotFoundPage />
 
   const author = getMemberBySlug(members, post.author)
-  const otherPosts = getOtherPosts(post.slug)
+  const otherPosts = getOtherPosts(state.posts, post.slug)
 
   return (
     <main className="site-container blog-post" lang="fa" dir="rtl">
