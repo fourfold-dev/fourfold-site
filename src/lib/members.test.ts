@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Member } from '../types/types'
-import { getMemberBySlug } from './members'
+import { getMemberBySlug, validateTeamSearch } from './members'
 
 // Fills every required field, so each fake member only shows what matters
 function makeMember(fields: Partial<Member>): Member {
@@ -34,4 +34,17 @@ describe('getMemberBySlug', () => {
   it('returns undefined for an unknown slug', () => {
     expect(getMemberBySlug(members, 'missing')).toBeUndefined()
   })
+})
+
+describe('validateTeamSearch', () => {
+  it('keeps the enabled availability filter', () => {
+    expect(validateTeamSearch({ available: true })).toEqual({ available: true })
+  })
+
+  it.each([undefined, false, 'false', 'yes', 1, ['true']])(
+    'leaves the filter off for %j',
+    (available) => {
+      expect(validateTeamSearch({ available }).available).toBeUndefined()
+    },
+  )
 })
