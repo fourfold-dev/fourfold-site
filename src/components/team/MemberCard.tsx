@@ -1,9 +1,28 @@
 import { Link } from '@tanstack/react-router'
+import { arrows, useLanguage, type Language } from '../../i18n/language'
 import type { Member } from '../../types/types'
 import Chip from '../ui/Chip'
 import './MemberCard.css'
 
+const fa = {
+  skills: 'مهارت‌ها',
+  viewResume: 'مشاهدهٔ رزومه',
+  viewResumeOf: (name: string) => `مشاهدهٔ رزومهٔ ${name}`,
+}
+
+const en: typeof fa = {
+  skills: 'Skills',
+  viewResume: 'View résumé',
+  viewResumeOf: (name: string) => `View ${name}'s résumé`,
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
+
 export default function MemberCard({ member }: { member: Member }) {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const arrow = arrows[language]
+
   return (
     <article className="member-card" data-member={member.slug}>
       <div className="member-card__frame">
@@ -16,7 +35,7 @@ export default function MemberCard({ member }: { member: Member }) {
         <h2>{member.name}</h2>
         <p className="member-card__position">{member.position}</p>
       </div>
-      <ul className="member-card__skills" aria-label="مهارت‌ها">
+      <ul className="member-card__skills" aria-label={labels.skills}>
         {member.skills.slice(0, 4).map((skill) => (
           <li key={skill}>
             <Chip>
@@ -29,9 +48,9 @@ export default function MemberCard({ member }: { member: Member }) {
         className="member-card__resume"
         to="/team/$slug"
         params={{ slug: member.slug }}
-        aria-label={`مشاهدهٔ رزومهٔ ${member.name}`}
+        aria-label={labels.viewResumeOf(member.name)}
       >
-        مشاهدهٔ رزومه <span aria-hidden="true">←</span>
+        {labels.viewResume} <span aria-hidden="true">{arrow.forward}</span>
       </Link>
     </article>
   )
