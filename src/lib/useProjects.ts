@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getProjects } from '../api/projects'
-import { useLanguage } from '../i18n/language'
+import { useLanguage, type Language } from '../i18n/language'
 import type { Project } from '../types/types'
 
 export type ProjectsState =
@@ -8,20 +8,26 @@ export type ProjectsState =
   | { status: 'error' }
   | { status: 'success'; projects: Project[] }
 
-export function useProjects() {
+const loadingState: ProjectsState = { status: 'loading' }
+
+export function useProjects(): ProjectsState {
   const { language } = useLanguage()
-  const [state, setState] = useState<ProjectsState>({ status: 'loading' })
+  const [result, setResult] = useState<{
+    language: Language
+    state: ProjectsState
+  }>()
 
   useEffect(() => {
     let active = true
 
     getProjects(language)
       .then((projects) => {
-        if (active) setState({ status: 'success', projects })
+        if (active)
+          setResult({ language, state: { status: 'success', projects } })
       })
       .catch((error: unknown) => {
         console.error('Could not load projects:', error)
-        if (active) setState({ status: 'error' })
+        if (active) setResult({ language, state: { status: 'error' } })
       })
 
     return () => {
@@ -29,5 +35,5 @@ export function useProjects() {
     }
   }, [language])
 
-  return state
+  return result?.language === language ? result.state : loadingState
 }
