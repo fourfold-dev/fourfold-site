@@ -1,9 +1,15 @@
+import type { Language } from '../../i18n/language'
 import type { ProjectKind } from '../../types/types'
 
-// Shared by every component that shows a project's kind.
-// Record<ProjectKind, string> makes TypeScript fail if a kind has no label.
-export const kindLabels: Record<ProjectKind, string> = {
-  'Team project': 'پروژهٔ تیمی',
-  'Gang of Forty': 'Gang of Forty',
-  'Personal project': 'پروژهٔ شخصی',
+export const kindLabels: Record<Language, Record<ProjectKind, string>> = {
+  fa: {
+    'Team project': 'پروژهٔ تیمی',
+    'Gang of Forty': 'Gang of Forty',
+    'Personal project': 'پروژهٔ شخصی',
+  },
+  en: {
+    'Team project': 'Team project',
+    'Gang of Forty': 'Gang of Forty',
+    'Personal project': 'Personal project',
+  },
 }

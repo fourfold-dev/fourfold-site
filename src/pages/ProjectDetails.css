@@ -290,6 +290,10 @@
   transform: translateX(calc(var(--space-2) / -2));
 }
 
+[dir='ltr'] .project-details-builder-link:hover .project-details-builder-arrow {
+  transform: translateX(calc(var(--space-2) / 2));
+}
+
 .project-details-builder-link:focus-visible {
   outline: 2px solid var(--color-accent-ink);
   outline-offset: 3px;
@@ -300,7 +304,10 @@
     transition: none;
   }
 
-  .project-details-builder-link:hover .project-details-builder-arrow {
+  .project-details-builder-link:hover .project-details-builder-arrow,
+  [dir='ltr']
+    .project-details-builder-link:hover
+    .project-details-builder-arrow {
     transform: none;
   }
 }
