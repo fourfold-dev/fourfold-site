@@ -1,23 +1,22 @@
 import { Link } from '@tanstack/react-router'
+import { locales, useLanguage, type Language } from '../../i18n/language'
 import type { Project } from '../../types/types'
 import Card from '../ui/Card'
 import Chip from '../ui/Chip'
 import { kindLabels } from './labels'
 import './ProjectCard.css'
 
-const labels = {
+const fa = {
   of: 'از',
   by: 'توسط',
 }
 
-const numberFormat = new Intl.NumberFormat('fa-IR', {
-  minimumIntegerDigits: 2,
-})
+const en: typeof fa = {
+  of: 'of',
+  by: 'by',
+}
 
-const listFormat = new Intl.ListFormat('fa', {
-  style: 'long',
-  type: 'conjunction',
-})
+const translations: Record<Language, typeof fa> = { fa, en }
 
 type ProjectCardProps = {
   project: Project
@@ -32,6 +31,16 @@ export default function ProjectCard({
   position,
   total,
 }: ProjectCardProps) {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const numberFormat = new Intl.NumberFormat(locales[language], {
+    minimumIntegerDigits: 2,
+  })
+  const listFormat = new Intl.ListFormat(locales[language], {
+    style: 'long',
+    type: 'conjunction',
+  })
+
   return (
     <article
       className="project-card"
@@ -49,7 +58,7 @@ export default function ProjectCard({
               {numberFormat.format(total)}
             </span>
             <span className="project-card-kind" dir="auto">
-              {kindLabels[project.kind]}
+              {kindLabels[language][project.kind]}
             </span>
           </p>
 
@@ -62,17 +71,14 @@ export default function ProjectCard({
               className="project-card-link"
               to="/projects/$id"
               params={{ id: project.id }}
-              dir="auto"
             >
-              {project.title}
+              <span dir="auto">{project.title}</span>
               {' — '}
               {project.subtitle}
             </Link>
           </h2>
 
-          <p className="project-card-description" dir="auto">
-            {project.description}
-          </p>
+          <p className="project-card-description">{project.description}</p>
 
           <p className="project-card-members">
             {labels.by}{' '}

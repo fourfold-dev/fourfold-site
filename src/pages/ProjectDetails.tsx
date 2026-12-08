@@ -1,6 +1,7 @@
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { kindLabels } from '../components/projects/labels'
 import Chip from '../components/ui/Chip'
+import { arrows, locales, useLanguage, type Language } from '../i18n/language'
 import { getMemberBySlug } from '../lib/members'
 import { getProjectById, parseProjectDate } from '../lib/projects'
 import { useMembers } from '../lib/useMembers'
@@ -8,7 +9,7 @@ import { useProjects } from '../lib/useProjects'
 import NotFoundPage from './NotFoundPage'
 import './ProjectDetails.css'
 
-const labels = {
+const fa = {
   pageTitle: 'پروژه',
   loading: 'در حال بارگذاری پروژه…',
   error: 'دریافت اطلاعات پروژه ممکن نشد.',
@@ -27,22 +28,46 @@ const labels = {
   allProjects: 'همهٔ پروژه‌ها',
 }
 
-const dateFormat = new Intl.DateTimeFormat('fa-IR-u-ca-gregory', {
-  year: 'numeric',
-  month: 'long',
-  timeZone: 'UTC',
-})
+const en: typeof fa = {
+  pageTitle: 'Project',
+  loading: 'Loading project…',
+  error: 'Could not load the project.',
+  breadcrumb: 'Breadcrumb',
+  projects: 'Projects',
+  liveSite: 'Visit site',
+  repository: 'Source code',
+  links: 'Project links',
+  problem: 'Problem',
+  solution: 'Solution',
+  learned: 'What we learned',
+  facts: 'Project facts',
+  builders: 'Built by',
+  tools: 'Tools',
+  moreProjects: 'More projects',
+  allProjects: 'All projects',
+}
 
-const sectionNumber = new Intl.NumberFormat('fa-IR', {
-  minimumIntegerDigits: 2,
-})
+const translations: Record<Language, typeof fa> = { fa, en }
 
 const projectRoute = getRouteApi('/projects/$id')
 
 export default function ProjectDetails() {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const arrow = arrows[language]
+  const dateFormat = new Intl.DateTimeFormat(locales[language], {
+    calendar: 'gregory',
+    year: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  })
+  const sectionNumber = new Intl.NumberFormat(locales[language], {
+    minimumIntegerDigits: 2,
+  })
   const { id } = projectRoute.useParams()
   const state = useProjects()
-  const members = useMembers()
+  const membersState = useMembers()
+  const members = membersState.status === 'success' ? membersState.members : []
 
   if (state.status === 'loading' || state.status === 'error') {
     return (
@@ -81,7 +106,7 @@ export default function ProjectDetails() {
           <li>
             <Link to="/projects">{labels.projects}</Link>
           </li>
-          <li aria-hidden="true">‹</li>
+          <li aria-hidden="true">{arrow.separator}</li>
           <li aria-current="page">
             <span dir="auto">{project.title}</span>
           </li>
@@ -90,7 +115,7 @@ export default function ProjectDetails() {
 
       <header className="project-details-header">
         <p className="project-details-meta">
-          {kindLabels[project.kind]}
+          {kindLabels[language][project.kind]}
           {projectDate && (
             <>
               <span aria-hidden="true"> · </span>
@@ -102,13 +127,9 @@ export default function ProjectDetails() {
         </p>
         <h1 className="project-details-title">
           <span dir="auto">{project.title}</span>{' '}
-          <span className="project-details-subtitle" dir="auto">
-            {project.subtitle}
-          </span>
+          <span className="project-details-subtitle">{project.subtitle}</span>
         </h1>
-        <p className="project-details-description" dir="auto">
-          {project.description}
-        </p>
+        <p className="project-details-description">{project.description}</p>
         {hasLinks && (
           <ul className="project-details-links" aria-label={labels.links}>
             {project.liveUrl !== undefined && (
@@ -151,9 +172,7 @@ export default function ProjectDetails() {
               </span>
               {labels.problem}
             </h2>
-            <p className="project-details-problem" dir="auto">
-              {project.problem}
-            </p>
+            <p className="project-details-problem">{project.problem}</p>
           </section>
           <section aria-labelledby="project-solution">
             <h2 id="project-solution">
@@ -168,9 +187,7 @@ export default function ProjectDetails() {
               </span>
               {labels.solution}
             </h2>
-            <p className="project-details-solution" dir="auto">
-              {project.solution}
-            </p>
+            <p className="project-details-solution">{project.solution}</p>
           </section>
           <section aria-labelledby="project-learned">
             <h2 id="project-learned">
@@ -187,12 +204,12 @@ export default function ProjectDetails() {
             </h2>
             <ul className="project-details-learned">
               {project.learned.map((item) => (
-                <li key={item} dir="auto">
+                <li key={item}>
                   <span
                     className="project-details-learned-arrow"
                     aria-hidden="true"
                   >
-                    ←
+                    {arrow.forward}
                   </span>
                   <span>{item}</span>
                 </li>
@@ -214,7 +231,6 @@ export default function ProjectDetails() {
                       className="project-details-builder-link"
                       to="/team/$slug"
                       params={{ slug }}
-                      dir="auto"
                     >
                       {member && (
                         <img
@@ -227,12 +243,18 @@ export default function ProjectDetails() {
                         />
                       )}
                       <span className="project-details-builder-identity">
-                        <span className="project-details-builder-name">
+                        <span
+                          className="project-details-builder-name"
+                          dir="auto"
+                        >
                           {member?.name ?? slug}
                         </span>
 
                         {member && (
-                          <span className="project-details-builder-position">
+                          <span
+                            className="project-details-builder-position"
+                            dir="auto"
+                          >
                             {member.position}
                           </span>
                         )}
@@ -242,7 +264,7 @@ export default function ProjectDetails() {
                         className="project-details-builder-arrow"
                         aria-hidden="true"
                       >
-                        ←
+                        {arrow.forward}
                       </span>
                     </Link>
                   </li>
@@ -265,7 +287,7 @@ export default function ProjectDetails() {
 
       <nav className="project-details-more" aria-label={labels.moreProjects}>
         <Link className="project-details-link" to="/projects">
-          <span aria-hidden="true">→</span> {labels.allProjects}
+          <span aria-hidden="true">{arrow.back}</span> {labels.allProjects}
         </Link>
       </nav>
     </main>

@@ -49,7 +49,6 @@ export default function FilterChips<T extends string>({
             className="filter-chips-chip"
             type="button"
             aria-pressed={selected === option.value}
-            dir="auto"
             onClick={() => select(option.value)}
           >
             {option.member !== undefined && (
@@ -59,7 +58,7 @@ export default function FilterChips<T extends string>({
                 aria-hidden="true"
               />
             )}
-            {option.label}
+            <span dir="auto">{option.label}</span>
           </button>
         ))}
       </div>

@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import FilterChips from '../components/projects/FilterChips'
 import ProjectCard from '../components/projects/ProjectCard'
 import ProjectsSearch from '../components/projects/ProjectsSearch'
+import { locales, useLanguage, type Language } from '../i18n/language'
 import { getMemberBySlug } from '../lib/members'
 import {
   filterProjects,
@@ -14,7 +15,7 @@ import { useProjects } from '../lib/useProjects'
 import type { Tag } from '../types/types'
 import './ProjectsPage.css'
 
-const labels = {
+const fa = {
   title: 'پروژه‌ها',
   loading: 'در حال بارگذاری پروژه‌ها…',
   error: 'دریافت اطلاعات پروژه‌ها ممکن نشد.',
@@ -25,17 +26,38 @@ const labels = {
   membersLabel: 'اعضا',
   tagsLabel: 'ابزارها',
   all: 'همه',
-  count: (count: string) => `${count} پروژه پیدا شد`,
+  countOne: (count: string) => `${count} پروژه پیدا شد`,
+  countOther: (count: string) => `${count} پروژه پیدا شد`,
   clearFilters: 'پاک کردن فیلترها',
 }
 
-const numberFormat = new Intl.NumberFormat('fa-IR')
+const en: typeof fa = {
+  title: 'Projects',
+  loading: 'Loading projects…',
+  error: 'Could not load the projects.',
+  empty: 'No projects yet.',
+  noMatch: 'No projects match these filters.',
+  searchLabel: 'Search',
+  searchPlaceholder: 'Title, description or tool',
+  membersLabel: 'Members',
+  tagsLabel: 'Tools',
+  all: 'All',
+  countOne: (count: string) => `${count} project found`,
+  countOther: (count: string) => `${count} projects found`,
+  clearFilters: 'Clear filters',
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
 
 const projectsRoute = getRouteApi('/projects')
 
 export default function ProjectsPage() {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const numberFormat = new Intl.NumberFormat(locales[language])
   const state = useProjects()
-  const members = useMembers()
+  const membersState = useMembers()
+  const members = membersState.status === 'success' ? membersState.members : []
   const search = projectsRoute.useSearch()
   const navigate = projectsRoute.useNavigate()
   const statusRef = useRef<HTMLParagraphElement>(null)
@@ -100,6 +122,7 @@ export default function ProjectsPage() {
       member: search.member,
       tag: search.tag,
     })
+    const visibleCount = numberFormat.format(visibleProjects.length)
 
     return (
       <>
@@ -110,9 +133,9 @@ export default function ProjectsPage() {
             ref={statusRef}
             tabIndex={-1}
           >
-            {visibleProjects.length > 0
-              ? labels.count(numberFormat.format(visibleProjects.length))
-              : labels.noMatch}
+            {visibleProjects.length === 0 && labels.noMatch}
+            {visibleProjects.length === 1 && labels.countOne(visibleCount)}
+            {visibleProjects.length > 1 && labels.countOther(visibleCount)}
           </p>
           {hasFilters && (
             <button

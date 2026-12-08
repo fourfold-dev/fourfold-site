@@ -32,7 +32,8 @@ function AuthorLink({ post, member }: { post: Post; member?: Member }) {
 }
 
 export default function BlogPage() {
-  const members = useMembers()
+  const membersState = useMembers()
+  const members = membersState.status === 'success' ? membersState.members : []
   const state = usePosts()
   const [latest, ...olderPosts] =
     state.status === 'success' ? getSortedPosts(state.posts) : []

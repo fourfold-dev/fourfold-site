@@ -80,7 +80,8 @@ function RelatedPosts({
 }
 
 export default function PostPage() {
-  const members = useMembers()
+  const membersState = useMembers()
+  const members = membersState.status === 'success' ? membersState.members : []
   const { slug } = postRoute.useParams()
   const state = usePosts()
 

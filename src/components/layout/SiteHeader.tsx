@@ -1,6 +1,7 @@
 import { Link, useRouter } from '@tanstack/react-router'
 import { type FocusEvent, useEffect, useRef, useState } from 'react'
-import { navigation } from '../../data/navigation.ts'
+import { navigation, navigationLabels } from '../../data/navigation.ts'
+import { useLanguage, type Language } from '../../i18n/language.ts'
 import SearchTrigger from '../search/SearchTrigger'
 import Button from '../ui/Button.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
@@ -9,7 +10,23 @@ import './SiteHeader.css'
 const mobileMenuQuery = '(max-width: 760px)'
 type MenuState = 'closed' | 'open' | 'focus-exit'
 
+const fa = {
+  openMenu: 'باز کردن منو',
+  closeMenu: 'بستن منو',
+  mainMenu: 'منوی اصلی',
+}
+
+const en: typeof fa = {
+  openMenu: 'Open menu',
+  closeMenu: 'Close menu',
+  mainMenu: 'Main menu',
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
+
 export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
+  const { language } = useLanguage()
+  const labels = translations[language]
   const [menuState, setMenuState] = useState<MenuState>('closed')
   const menuOpen = menuState === 'open'
   const [isMobile, setIsMobile] = useState(
@@ -104,7 +121,7 @@ export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
         <Button
           ref={toggleRef}
           className="site-header__toggle"
-          aria-label={menuOpen ? 'بستن منو' : 'باز کردن منو'}
+          aria-label={menuOpen ? labels.closeMenu : labels.openMenu}
           aria-expanded={menuOpen}
           aria-controls="site-navigation"
           onClick={() =>
@@ -113,16 +130,16 @@ export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
         />
         <nav
           id="site-navigation"
-          aria-label="منوی اصلی"
+          aria-label={labels.mainMenu}
           className="site-header__nav"
           data-open={menuOpen}
           data-focus-exit={menuState === 'focus-exit' ? '' : undefined}
           inert={isMobile && !menuOpen}
         >
           <div className="site-header__nav-links">
-            {navigation.map(({ to, label }) => (
+            {navigation.map(({ key, to }) => (
               <Link key={to} to={to} onClick={closeMenu}>
-                {label}
+                {navigationLabels[language][key]}
               </Link>
             ))}
           </div>

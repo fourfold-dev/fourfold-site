@@ -36,6 +36,10 @@
   content: '';
 }
 
+[dir='ltr'] .member-card__frame::before {
+  transform: translate(0.5rem, 0.5rem);
+}
+
 .member-card__portrait {
   position: relative;
   height: 100%;
@@ -76,6 +80,10 @@
 
   .member-card__frame:hover::before {
     transform: translate(0.5rem, 0.75rem) rotate(2deg);
+  }
+
+  [dir='ltr'] .member-card__frame:hover::before {
+    transform: translate(-0.5rem, 0.75rem) rotate(-2deg);
   }
 
   .member-card__frame:hover .member-card__photo {

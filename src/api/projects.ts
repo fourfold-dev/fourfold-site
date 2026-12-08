@@ -5,6 +5,7 @@ import {
   type ProjectKind,
   type Tag,
 } from '../types/types'
+import type { Language } from '../i18n/language'
 import { fetchJson } from './client'
 import { isRecord, keepValidData } from './validation'
 
@@ -42,8 +43,9 @@ export function isProject(x: unknown): x is Project {
   )
 }
 
-export async function getProjects(): Promise<Project[]> {
-  const rawProjects = await fetchJson(PROJECTS_FILE)
-  const projects = keepValidData(rawProjects, isProject, PROJECTS_FILE)
+export async function getProjects(language: Language): Promise<Project[]> {
+  const fileName = `${language}/${PROJECTS_FILE}`
+  const rawProjects = await fetchJson(fileName)
+  const projects = keepValidData(rawProjects, isProject, fileName)
   return projects
 }
