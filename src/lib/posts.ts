@@ -1,7 +1,6 @@
-import { posts as bundledPosts } from '../data/posts'
 import type { Post } from '../types/types'
 
-export function getSortedPosts(posts: Post[] = bundledPosts) {
+export function getSortedPosts(posts: Post[]) {
   return [...posts].sort((a, b) => b.date.localeCompare(a.date))
 }
 

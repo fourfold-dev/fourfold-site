@@ -17,7 +17,8 @@ export function usePosts() {
       (posts) => {
         if (active) setState({ status: 'success', posts })
       },
-      () => {
+      (error: unknown) => {
+        console.error('Could not load posts:', error)
         if (active) setState({ status: 'error' })
       },
     )
