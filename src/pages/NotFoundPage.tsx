@@ -1,8 +1,43 @@
 import { Link, useLocation } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
+import { navigationLabels } from '../data/navigation'
+import { arrows, locales, useLanguage, type Language } from '../i18n/language'
 import './NotFoundPage.css'
 
+const fa = {
+  status: (code: string) => `خطای ${code}`,
+  titleStart: 'این صفحه',
+  titleEmphasis: 'پیدا نشد.',
+  description:
+    'ممکنه آدرس اشتباه باشه یا نوشته، پروژه یا پروفایلی که دنبالش هستی دیگه در این آدرس در دسترس نباشه.',
+  actions: 'مسیرهای پیشنهادی',
+  backHome: 'بازگشت به خانه',
+  backToBlog: 'بازگشت به وبلاگ',
+  meetTeam: 'آشنایی با تیم',
+  siteSections: 'بخش‌های سایت',
+}
+
+const en: typeof fa = {
+  status: (code: string) => `Error ${code}`,
+  titleStart: 'This page',
+  titleEmphasis: 'was not found.',
+  description:
+    'The address may be wrong, or the post, project or profile you are looking for is no longer at this address.',
+  actions: 'Suggested pages',
+  backHome: 'Back to home',
+  backToBlog: 'Back to the blog',
+  meetTeam: 'Meet the team',
+  siteSections: 'Site sections',
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
+
 export default function NotFoundPage() {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const pages = navigationLabels[language]
+  const arrow = arrows[language]
+  const numberFormat = new Intl.NumberFormat(locales[language])
   const pathname = useLocation({ select: (location) => location.pathname })
 
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -12,27 +47,26 @@ export default function NotFoundPage() {
   }, [pathname])
 
   return (
-    <main className="not-found-page" lang="fa" dir="rtl">
+    <main className="not-found-page">
       <section className="not-found-page__intro">
-        <p className="not-found-page__status">خطای ۴۰۴</p>
-        <h1 ref={headingRef} tabIndex={-1}>
-          این صفحه <em>پیدا نشد.</em>
-        </h1>
-        <p className="not-found-page__description">
-          ممکنه آدرس اشتباه باشه یا نوشته، پروژه یا پروفایلی که دنبالش هستی دیگه
-          در این آدرس در دسترس نباشه.
+        <p className="not-found-page__status">
+          {labels.status(numberFormat.format(404))}
         </p>
-        <nav className="not-found-page__actions" aria-label="مسیرهای پیشنهادی">
+        <h1 ref={headingRef} tabIndex={-1}>
+          {labels.titleStart} <em>{labels.titleEmphasis}</em>
+        </h1>
+        <p className="not-found-page__description">{labels.description}</p>
+        <nav className="not-found-page__actions" aria-label={labels.actions}>
           <Link className="not-found-page__primary" to="/">
-            بازگشت به خانه <span aria-hidden="true">←</span>
+            {labels.backHome} <span aria-hidden="true">{arrow.forward}</span>
           </Link>
           {pathname.startsWith('/blog/') ? (
             <Link className="not-found-page__secondary" to="/blog">
-              بازگشت به وبلاگ
+              {labels.backToBlog}
             </Link>
           ) : (
             <Link className="not-found-page__secondary" to="/team">
-              آشنایی با تیم
+              {labels.meetTeam}
             </Link>
           )}
         </nav>
@@ -55,15 +89,15 @@ export default function NotFoundPage() {
           <span>$ </span>
           <code>ls /</code>
         </p>
-        <ul aria-label="بخش‌های سایت">
+        <ul aria-label={labels.siteSections}>
           <li>
-            <Link to="/team">اعضا</Link>
+            <Link to="/team">{pages.team}</Link>
           </li>
           <li>
-            <Link to="/projects">پروژه‌ها</Link>
+            <Link to="/projects">{pages.projects}</Link>
           </li>
           <li>
-            <Link to="/blog">وبلاگ</Link>
+            <Link to="/blog">{pages.blog}</Link>
           </li>
         </ul>
         <div className="not-found-page__number" aria-hidden="true">

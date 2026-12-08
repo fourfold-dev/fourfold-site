@@ -1,5 +1,5 @@
 import type { Member, Project } from '../types/types'
-import { navigation } from '../data/navigation'
+import { navigation, navigationLabels } from '../data/navigation'
 import { getSortedPosts } from './posts'
 
 type SearchDestination =
@@ -15,13 +15,11 @@ export type SiteSearchItem = {
   destination: SearchDestination
 }
 
-export const searchPages: SiteSearchItem[] = navigation.map(
-  ({ label, to }) => ({
-    title: label,
-    category: 'صفحه',
-    destination: { to },
-  }),
-)
+export const searchPages: SiteSearchItem[] = navigation.map(({ key, to }) => ({
+  title: navigationLabels.fa[key],
+  category: 'صفحه',
+  destination: { to },
+}))
 
 export const searchPosts: SiteSearchItem[] = getSortedPosts().map((post) => ({
   title: post.title,
