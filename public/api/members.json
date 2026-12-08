@@ -36,7 +36,8 @@
       "linkedin": "https://www.linkedin.com/in/fatemehtayebisalar/"
     },
     "photo": "/images/fatemeh.webp",
-    "resumeUrl": "/resumes/Fatemeh-TayebiSalar-Resume.pdf"
+    "resumeUrl": "/resumes/Fatemeh-TayebiSalar-Resume.pdf",
+    "available": false
   },
   {
     "slug": "rozhin",
@@ -75,7 +76,8 @@
       "linkedin": "https://www.linkedin.com/in/rozhinhesadi-dev1385/"
     },
     "photo": "/images/rozhin.webp",
-    "resumeUrl": "/resumes/Rozhin-Hesadi-Resume.pdf"
+    "resumeUrl": "/resumes/Rozhin-Hesadi-Resume.pdf",
+    "available": true
   },
   {
     "slug": "hamed",
@@ -129,7 +131,8 @@
       "linkedin": "https://www.linkedin.com/in/hamed-abbassi/"
     },
     "photo": "/images/hamed.webp",
-    "resumeUrl": "/resumes/Hamed-Abbasi-Resume.pdf"
+    "resumeUrl": "/resumes/Hamed-Abbasi-Resume.pdf",
+    "available": true
   },
   {
     "slug": "shayan",
@@ -184,6 +187,7 @@
       "linkedin": "https://www.linkedin.com/in/shayan-khoshniyat-0b3945353/"
     },
     "photo": "/images/shayan.webp",
-    "resumeUrl": "/resumes/Shayan-Khoshniyat-Resume.pdf"
+    "resumeUrl": "/resumes/Shayan-Khoshniyat-Resume.pdf",
+    "available": true
   }
 ]

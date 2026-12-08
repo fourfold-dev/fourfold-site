@@ -27,6 +27,7 @@ function isMemberLinks(value: unknown): value is Member['links'] {
 function isMember(value: unknown): value is Member {
   return (
     isRecord(value) &&
+    typeof value.available === 'boolean' &&
     typeof value.slug === 'string' &&
     value.slug.trim().length > 0 &&
     typeof value.name === 'string' &&
