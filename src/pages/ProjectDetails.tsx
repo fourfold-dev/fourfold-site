@@ -2,7 +2,7 @@ import { getRouteApi, Link } from '@tanstack/react-router'
 import { kindLabels } from '../components/projects/labels'
 import Chip from '../components/ui/Chip'
 import { getMemberBySlug } from '../lib/members'
-import { getProjectById } from '../lib/projects'
+import { getProjectById, parseProjectDate } from '../lib/projects'
 import { useMembers } from '../lib/useMembers'
 import { useProjects } from '../lib/useProjects'
 import NotFoundPage from './NotFoundPage'
@@ -33,6 +33,10 @@ const dateFormat = new Intl.DateTimeFormat('fa-IR-u-ca-gregory', {
   timeZone: 'UTC',
 })
 
+const sectionNumber = new Intl.NumberFormat('fa-IR', {
+  minimumIntegerDigits: 2,
+})
+
 const projectRoute = getRouteApi('/projects/$id')
 
 export default function ProjectDetails() {
@@ -56,6 +60,7 @@ export default function ProjectDetails() {
   const project = getProjectById(state.projects, id)
   if (!project) return <NotFoundPage />
 
+  const projectDate = parseProjectDate(project.date)
   const hasLinks =
     project.liveUrl !== undefined || project.repoUrl !== undefined
 
@@ -86,19 +91,21 @@ export default function ProjectDetails() {
       <header className="project-details-header">
         <p className="project-details-meta">
           {kindLabels[project.kind]}
-          {project.date !== '' && (
+          {projectDate && (
             <>
               <span aria-hidden="true"> · </span>
               <time dateTime={project.date}>
-                {dateFormat.format(new Date(project.date))}
+                {dateFormat.format(projectDate)}
               </time>
             </>
           )}
         </p>
-        <h1 className="project-details-title" dir="auto">
-          {project.title}
+        <h1 className="project-details-title">
+          <span dir="auto">{project.title}</span>{' '}
+          <span className="project-details-subtitle" dir="auto">
+            {project.subtitle}
+          </span>
         </h1>
-        <p className="project-details-subtitle ">{project.subtitle}</p>
         <p className="project-details-description" dir="auto">
           {project.description}
         </p>
@@ -132,19 +139,52 @@ export default function ProjectDetails() {
       <div className="project-details-body">
         <div className="project-details-main">
           <section aria-labelledby="project-problem">
-            <h2 id="project-problem">{labels.problem}</h2>
+            <h2 id="project-problem">
+              <span className="project-details-section-number">
+                {sectionNumber.format(1)}
+              </span>
+              <span
+                className="project-details-section-separator"
+                aria-hidden="true"
+              >
+                {' · '}
+              </span>
+              {labels.problem}
+            </h2>
             <p className="project-details-problem" dir="auto">
               {project.problem}
             </p>
           </section>
           <section aria-labelledby="project-solution">
-            <h2 id="project-solution">{labels.solution}</h2>
+            <h2 id="project-solution">
+              <span className="project-details-section-number">
+                {sectionNumber.format(2)}
+              </span>
+              <span
+                className="project-details-section-separator"
+                aria-hidden="true"
+              >
+                {' · '}
+              </span>
+              {labels.solution}
+            </h2>
             <p className="project-details-solution" dir="auto">
               {project.solution}
             </p>
           </section>
           <section aria-labelledby="project-learned">
-            <h2 id="project-learned">{labels.learned}</h2>
+            <h2 id="project-learned">
+              <span className="project-details-section-number">
+                {sectionNumber.format(3)}
+              </span>
+              <span
+                className="project-details-section-separator"
+                aria-hidden="true"
+              >
+                {' · '}
+              </span>
+              {labels.learned}
+            </h2>
             <ul className="project-details-learned">
               {project.learned.map((item) => (
                 <li key={item} dir="auto">
@@ -169,13 +209,23 @@ export default function ProjectDetails() {
                 const member = getMemberBySlug(members, slug)
 
                 return (
-                  <li key={slug}>
+                  <li key={slug} data-member={slug}>
                     <Link
                       className="project-details-builder-link"
                       to="/team/$slug"
                       params={{ slug }}
                       dir="auto"
                     >
+                      {member && (
+                        <img
+                          className="project-details-builder-photo"
+                          src={member.photo}
+                          alt=""
+                          width="44"
+                          height="44"
+                          loading="lazy"
+                        />
+                      )}
                       <span className="project-details-builder-identity">
                         <span className="project-details-builder-name">
                           {member?.name ?? slug}
