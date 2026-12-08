@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { getMemberBySlug } from '../lib/members'
 import { getReadingMinutes, getSortedPosts } from '../lib/posts'
 import { useMembers } from '../lib/useMembers'
+import { usePosts } from '../lib/usePosts'
 import type { Member, Post } from '../types/types'
 
 import './BlogIndex.css'
@@ -32,7 +33,9 @@ function AuthorLink({ post, member }: { post: Post; member?: Member }) {
 
 export default function BlogPage() {
   const members = useMembers()
-  const [latest, ...olderPosts] = getSortedPosts()
+  const state = usePosts()
+  const [latest, ...olderPosts] =
+    state.status === 'success' ? getSortedPosts(state.posts) : []
   const latestAuthor = latest && getMemberBySlug(members, latest.author)
 
   return (
@@ -49,7 +52,11 @@ export default function BlogPage() {
         </h1>
       </header>
 
-      {latest ? (
+      {state.status === 'loading' ? (
+        <p role="status">در حال بارگذاری نوشته‌ها…</p>
+      ) : state.status === 'error' ? (
+        <p role="alert">بارگذاری نوشته‌ها با خطا روبه‌رو شد.</p>
+      ) : latest ? (
         <article className="blog-index__featured">
           <div className="blog-index__featured-copy">
             <p className="blog-index__latest">

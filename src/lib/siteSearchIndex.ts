@@ -1,4 +1,4 @@
-import type { Member, Project } from '../types/types'
+import type { Member, Post, Project } from '../types/types'
 import { navigation } from '../data/navigation'
 import { getSortedPosts } from './posts'
 
@@ -23,12 +23,14 @@ export const searchPages: SiteSearchItem[] = navigation.map(
   }),
 )
 
-export const searchPosts: SiteSearchItem[] = getSortedPosts().map((post) => ({
-  title: post.title,
-  category: 'نوشته',
-  keywords: [post.description, post.category, post.slug].join(' '),
-  destination: { to: '/blog/$slug', params: { slug: post.slug } },
-}))
+export function indexPosts(posts: Post[]): SiteSearchItem[] {
+  return getSortedPosts(posts).map((post) => ({
+    title: post.title,
+    category: 'نوشته',
+    keywords: [post.description, post.category, post.slug].join(' '),
+    destination: { to: '/blog/$slug', params: { slug: post.slug } },
+  }))
+}
 
 export function indexMembers(members: Member[]): SiteSearchItem[] {
   return members.map((member) => ({
