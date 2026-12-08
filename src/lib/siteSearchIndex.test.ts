@@ -34,7 +34,7 @@ describe('indexMembers', () => {
   it('turns each member into a member item with a link to their page', () => {
     const [item] = indexMembers([member])
     expect(item.title).toBe('Shayan')
-    expect(item.category).toBe('عضو')
+    expect(item.category).toBe('member')
     expect(item.destination).toEqual({
       to: '/team/$slug',
       params: { slug: 'shayan' },
@@ -53,7 +53,7 @@ describe('indexProjects', () => {
   it('turns each project into a project item with a link to its page', () => {
     const [item] = indexProjects([project])
     expect(item.title).toBe('Online Shop')
-    expect(item.category).toBe('پروژه')
+    expect(item.category).toBe('project')
     expect(item.destination).toEqual({
       to: '/projects/$id',
       params: { id: 'online-shop' },

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fetchPosts } from '../api/posts'
-import { useLanguage } from '../i18n/language'
+import { useLanguage, type Language } from '../i18n/language'
 import type { Post } from '../types/types'
 
 type PostsState =
@@ -8,20 +8,25 @@ type PostsState =
   | { status: 'error' }
   | { status: 'success'; posts: Post[] }
 
-export function usePosts() {
+const loadingState: PostsState = { status: 'loading' }
+
+export function usePosts(): PostsState {
   const { language } = useLanguage()
-  const [state, setState] = useState<PostsState>({ status: 'loading' })
+  const [result, setResult] = useState<{
+    language: Language
+    state: PostsState
+  }>()
 
   useEffect(() => {
     let active = true
 
     void fetchPosts(language).then(
       (posts) => {
-        if (active) setState({ status: 'success', posts })
+        if (active) setResult({ language, state: { status: 'success', posts } })
       },
       (error: unknown) => {
         console.error('Could not load posts:', error)
-        if (active) setState({ status: 'error' })
+        if (active) setResult({ language, state: { status: 'error' } })
       },
     )
 
@@ -30,5 +35,5 @@ export function usePosts() {
     }
   }, [language])
 
-  return state
+  return result?.language === language ? result.state : loadingState
 }

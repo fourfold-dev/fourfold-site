@@ -1,4 +1,4 @@
-import type { SiteSearchItem } from './siteSearchIndex'
+import type { SearchCategory, SiteSearchItem } from './siteSearchIndex'
 
 function normalize(value: string) {
   return value
@@ -11,9 +11,13 @@ function normalize(value: string) {
     .trim()
 }
 
-export function findSiteSearchItems(items: SiteSearchItem[], query: string) {
+export function findSiteSearchItems(
+  items: SiteSearchItem[],
+  query: string,
+  categoryLabels: Record<SearchCategory, string>,
+) {
   const phrase = normalize(query)
-  if (!phrase) return items.filter(({ category }) => category === 'صفحه')
+  if (!phrase) return items.filter(({ category }) => category === 'page')
 
   const words = phrase.split(/\s+/)
   const compact = (value: string) => value.replace(/\s+/g, '')
@@ -21,7 +25,9 @@ export function findSiteSearchItems(items: SiteSearchItem[], query: string) {
 
   for (const item of items) {
     const title = normalize(item.title)
-    const keywords = normalize([item.category, item.keywords].join(' '))
+    const keywords = normalize(
+      [categoryLabels[item.category], item.keywords].join(' '),
+    )
     const searchable = compact(title + ' ' + keywords)
     if (!words.every((word) => searchable.includes(word))) continue
 

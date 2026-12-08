@@ -1,20 +1,67 @@
 import { Link } from '@tanstack/react-router'
+import { arrows, locales, useLanguage, type Language } from '../i18n/language'
 import { getMemberBySlug } from '../lib/members'
 import { getReadingMinutes, getSortedPosts } from '../lib/posts'
+import { parseProjectDate } from '../lib/projects'
 import { useMembers } from '../lib/useMembers'
 import { usePosts } from '../lib/usePosts'
 import type { Member, Post } from '../types/types'
 
 import './BlogIndex.css'
 
+const fa = {
+  eyebrow: 'وبلاگ · نوشته‌های تیم',
+  titleStart: 'یادداشت‌هایی',
+  titleEmphasis: 'از مسیر ساخت',
+  loading: 'در حال بارگذاری نوشته‌ها…',
+  error: 'بارگذاری نوشته‌ها با خطا روبه‌رو شد.',
+  latest: 'تازه‌ترین نوشته',
+  empty: 'هنوز نوشته‌ای منتشر نشده است.',
+  olderPosts: 'نوشته‌های قبلی',
+  writtenBy: 'نوشتهٔ',
+  minutesOne: (count: string) => `${count} دقیقه مطالعه`,
+  minutesOther: (count: string) => `${count} دقیقه مطالعه`,
+}
+
+const en: typeof fa = {
+  eyebrow: 'Blog · Team writing',
+  titleStart: 'Notes',
+  titleEmphasis: 'from the making',
+  loading: 'Loading posts…',
+  error: 'Could not load the posts.',
+  latest: 'Latest post',
+  empty: 'No posts published yet.',
+  olderPosts: 'Earlier posts',
+  writtenBy: 'By',
+  minutesOne: (count: string) => `${count} minute read`,
+  minutesOther: (count: string) => `${count} minutes read`,
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
+
 function PostTiming({ post }: { post: Post }) {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const numberFormat = new Intl.NumberFormat(locales[language])
+  const dateFormat = new Intl.DateTimeFormat(locales[language], {
+    calendar: 'gregory',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+  const postDate = parseProjectDate(post.date)
+  const minutes = getReadingMinutes(post.body)
+
   return (
     <span>
-      <time dir="ltr" dateTime={post.date}>
-        {post.date}
+      <time dateTime={post.date}>
+        {postDate ? dateFormat.format(postDate) : post.date}
       </time>
       {' · '}
-      {getReadingMinutes(post.body)} دقیقه مطالعه
+      {minutes === 1
+        ? labels.minutesOne(numberFormat.format(minutes))
+        : labels.minutesOther(numberFormat.format(minutes))}
     </span>
   )
 }
@@ -32,6 +79,12 @@ function AuthorLink({ post, member }: { post: Post; member?: Member }) {
 }
 
 export default function BlogPage() {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const arrow = arrows[language]
+  const sectionNumber = new Intl.NumberFormat(locales[language], {
+    minimumIntegerDigits: 2,
+  })
   const membersState = useMembers()
   const members = membersState.status === 'success' ? membersState.members : []
   const state = usePosts()
@@ -40,28 +93,26 @@ export default function BlogPage() {
   const latestAuthor = latest && getMemberBySlug(members, latest.author)
 
   return (
-    <section
-      className="site-container blog-index"
-      lang="fa"
-      dir="rtl"
-      aria-labelledby="blog-title"
-    >
+    <main className="site-container blog-index" aria-labelledby="blog-title">
       <header className="blog-index__heading">
-        <p>۰۴ · وبلاگ · نوشته‌های تیم</p>
+        <p>
+          {sectionNumber.format(4)} · {labels.eyebrow}
+        </p>
         <h1 id="blog-title">
-          یادداشت‌هایی <span>از مسیر ساخت</span>
+          {labels.titleStart} <span>{labels.titleEmphasis}</span>
         </h1>
       </header>
 
       {state.status === 'loading' ? (
-        <p role="status">در حال بارگذاری نوشته‌ها…</p>
+        <p role="status">{labels.loading}</p>
       ) : state.status === 'error' ? (
-        <p role="alert">بارگذاری نوشته‌ها با خطا روبه‌رو شد.</p>
+        <p role="alert">{labels.error}</p>
       ) : latest ? (
         <article className="blog-index__featured">
           <div className="blog-index__featured-copy">
             <p className="blog-index__latest">
-              تازه‌ترین نوشته{latest.category && ` · ${latest.category}`}
+              {labels.latest}
+              {latest.category && ` · ${latest.category}`}
             </p>
             <h2>
               <Link
@@ -69,12 +120,10 @@ export default function BlogPage() {
                 to="/blog/$slug"
                 params={{ slug: latest.slug }}
               >
-                <bdi>{latest.title}</bdi>
+                {latest.title}
               </Link>
             </h2>
-            <p className="blog-index__description" dir="auto">
-              {latest.description}
-            </p>
+            <p className="blog-index__description">{latest.description}</p>
             <div className="blog-index__byline" data-author={latest.author}>
               {latestAuthor?.photo && (
                 <img src={latestAuthor.photo} alt="" width="36" height="36" />
@@ -105,11 +154,11 @@ export default function BlogPage() {
           </div>
         </article>
       ) : (
-        <p>هنوز نوشته‌ای منتشر نشده است.</p>
+        <p>{labels.empty}</p>
       )}
 
       {olderPosts.length > 0 && (
-        <ul className="blog-index__list" aria-label="نوشته‌های قبلی">
+        <ul className="blog-index__list" aria-label={labels.olderPosts}>
           {olderPosts.map((post) => (
             <li className="blog-index__row" key={post.slug}>
               <div className="blog-index__row-meta">
@@ -125,20 +174,18 @@ export default function BlogPage() {
                     to="/blog/$slug"
                     params={{ slug: post.slug }}
                   >
-                    <bdi>{post.title}</bdi>
+                    {post.title}
                   </Link>
                 </h2>
-                <p className="blog-index__description" dir="auto">
-                  {post.description}
-                </p>
+                <p className="blog-index__description">{post.description}</p>
                 <p className="blog-index__row-author">
-                  نوشتهٔ{' '}
+                  {labels.writtenBy}{' '}
                   <AuthorLink
                     post={post}
                     member={getMemberBySlug(members, post.author)}
                   />
                   <span className="blog-index__arrow" aria-hidden="true">
-                    ←
+                    {arrow.forward}
                   </span>
                 </p>
               </div>
@@ -146,6 +193,6 @@ export default function BlogPage() {
           ))}
         </ul>
       )}
-    </section>
+    </main>
   )
 }

@@ -1,15 +1,54 @@
 import { getRouteApi, Link } from '@tanstack/react-router'
+import { arrows, locales, useLanguage, type Language } from '../i18n/language'
 import { getMemberBySlug } from '../lib/members'
 import { getOtherPosts, getPostBySlug, getReadingMinutes } from '../lib/posts'
+import { parseProjectDate } from '../lib/projects'
 import { useMembers } from '../lib/useMembers'
 import { usePosts } from '../lib/usePosts'
 import type { Member, Post } from '../types/types'
 import NotFoundPage from './NotFoundPage'
 import './Blog.css'
 
+const fa = {
+  author: 'نویسنده:',
+  minutesOne: (count: string) => `${count} دقیقه مطالعه`,
+  minutesOther: (count: string) => `${count} دقیقه مطالعه`,
+  otherPosts: 'نوشته‌های دیگر',
+  loading: 'در حال بارگذاری نوشته‌ها…',
+  error: 'بارگذاری نوشته‌ها با خطا روبه‌رو شد.',
+  breadcrumb: 'مسیر صفحه',
+  blog: 'وبلاگ',
+}
+
+const en: typeof fa = {
+  author: 'Author:',
+  minutesOne: (count: string) => `${count} minute read`,
+  minutesOther: (count: string) => `${count} minutes read`,
+  otherPosts: 'Other posts',
+  loading: 'Loading posts…',
+  error: 'Could not load the posts.',
+  breadcrumb: 'Breadcrumb',
+  blog: 'Blog',
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
+
 const postRoute = getRouteApi('/blog/$slug')
 
 function PostHeader({ post, author }: { post: Post; author?: Member }) {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const numberFormat = new Intl.NumberFormat(locales[language])
+  const dateFormat = new Intl.DateTimeFormat(locales[language], {
+    calendar: 'gregory',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+  const postDate = parseProjectDate(post.date)
+  const minutes = getReadingMinutes(post.body)
+
   return (
     <header className="blog-post__header" data-author={post.author}>
       {post.category && (
@@ -17,23 +56,25 @@ function PostHeader({ post, author }: { post: Post; author?: Member }) {
           <bdi>{post.category}</bdi>
         </p>
       )}
-      <h1 dir="auto">{post.title}</h1>
+      <h1>{post.title}</h1>
       <div className="blog-post__byline">
         {author?.photo && (
           <img src={author.photo} alt="" width="44" height="44" />
         )}
         <span>
-          نویسنده:{' '}
+          {labels.author}{' '}
           <Link to="/team/$slug" params={{ slug: post.author }}>
             <bdi>{author?.name || post.author}</bdi>
           </Link>
         </span>
         <span>
-          <time dir="ltr" dateTime={post.date}>
-            {post.date}
+          <time dateTime={post.date}>
+            {postDate ? dateFormat.format(postDate) : post.date}
           </time>
           <span aria-hidden="true"> · </span>
-          {getReadingMinutes(post.body)} دقیقه مطالعه
+          {minutes === 1
+            ? labels.minutesOne(numberFormat.format(minutes))
+            : labels.minutesOther(numberFormat.format(minutes))}
         </span>
       </div>
     </header>
@@ -47,9 +88,24 @@ function RelatedPosts({
   posts: Post[]
   members: Member[]
 }) {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const dateFormat = new Intl.DateTimeFormat(locales[language], {
+    calendar: 'gregory',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+
+  function formatPostDate(date: string) {
+    const parsed = parseProjectDate(date)
+    return parsed ? dateFormat.format(parsed) : date
+  }
+
   return (
     <nav className="blog-related" aria-labelledby="other-posts-heading">
-      <h2 id="other-posts-heading">نوشته‌های دیگر</h2>
+      <h2 id="other-posts-heading">{labels.otherPosts}</h2>
       <ul>
         {posts.map((post) => (
           <li key={post.slug} data-author={post.author}>
@@ -59,17 +115,13 @@ function RelatedPosts({
                   <bdi>{post.category}</bdi>
                 </span>
               )}
-              <strong>
-                <bdi>{post.title}</bdi>
-              </strong>
+              <strong>{post.title}</strong>
               <span className="blog-related__meta">
                 <bdi>
                   {getMemberBySlug(members, post.author)?.name || post.author}
                 </bdi>
                 <span aria-hidden="true"> · </span>
-                <time dir="ltr" dateTime={post.date}>
-                  {post.date}
-                </time>
+                <time dateTime={post.date}>{formatPostDate(post.date)}</time>
               </span>
             </Link>
           </li>
@@ -80,6 +132,9 @@ function RelatedPosts({
 }
 
 export default function PostPage() {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const arrow = arrows[language]
   const membersState = useMembers()
   const members = membersState.status === 'success' ? membersState.members : []
   const { slug } = postRoute.useParams()
@@ -87,11 +142,11 @@ export default function PostPage() {
 
   if (state.status !== 'success') {
     return (
-      <main className="site-container blog-post" lang="fa" dir="rtl">
+      <main className="site-container blog-post">
         {state.status === 'loading' ? (
-          <p role="status">در حال بارگذاری نوشته‌ها…</p>
+          <p role="status">{labels.loading}</p>
         ) : (
-          <p role="alert">بارگذاری نوشته‌ها با خطا روبه‌رو شد.</p>
+          <p role="alert">{labels.error}</p>
         )}
       </main>
     )
@@ -105,25 +160,21 @@ export default function PostPage() {
   const otherPosts = getOtherPosts(state.posts, post.slug)
 
   return (
-    <main className="site-container blog-post" lang="fa" dir="rtl">
-      <nav className="blog-post__breadcrumb" aria-label="مسیر صفحه">
+    <main className="site-container blog-post">
+      <nav className="blog-post__breadcrumb" aria-label={labels.breadcrumb}>
         <ol>
           <li>
-            <Link to="/blog">وبلاگ</Link>
+            <Link to="/blog">{labels.blog}</Link>
           </li>
-          <li aria-hidden="true">‹</li>
-          <li aria-current="page">
-            <bdi>{post.title}</bdi>
-          </li>
+          <li aria-hidden="true">{arrow.separator}</li>
+          <li aria-current="page">{post.title}</li>
         </ol>
       </nav>
       <article className="blog-post__article">
         <PostHeader post={post} author={author} />
         <div className="blog-post__body">
           {post.body.map((paragraph, index) => (
-            <p key={index} dir="auto">
-              {paragraph}
-            </p>
+            <p key={index}>{paragraph}</p>
           ))}
         </div>
       </article>
