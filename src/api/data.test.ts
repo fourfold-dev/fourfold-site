@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import membersText from '../../public/api/members.json?raw'
+import postsText from '../../public/api/posts.json?raw'
 import projectsText from '../../public/api/projects.json?raw'
-import { posts } from '../data/posts'
 import { homePortraits } from '../data/team'
+import type { Post } from '../types/types'
 import { isProject } from './projects'
 
 // Reads the real data files, so a mistake in the JSON fails the tests
 const projects: unknown[] = JSON.parse(projectsText)
 const members: { slug: string }[] = JSON.parse(membersText)
+const posts: Post[] = JSON.parse(postsText)
 const memberSlugs = members.map((member) => member.slug)
 
 describe('projects.json', () => {
@@ -30,7 +32,7 @@ describe('projects.json', () => {
   })
 })
 
-describe('posts', () => {
+describe('posts.json', () => {
   it('every post slug is unique', () => {
     const slugs = posts.map((post) => post.slug)
     expect(new Set(slugs).size).toBe(slugs.length)
