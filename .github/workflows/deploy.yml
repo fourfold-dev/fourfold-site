@@ -87,7 +87,7 @@ jobs:
         run: docker build -t fourfold-site .
 
   publish:
-    needs: check
+    needs: [check, docker]
     # Only a push to main publishes an image. Pull requests stop at the
     # docker job above, so nothing unreviewed ends up in the registry.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
