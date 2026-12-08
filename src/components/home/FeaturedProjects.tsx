@@ -1,39 +1,42 @@
 import { Link } from '@tanstack/react-router'
-import { type CSSProperties, useEffect, useState } from 'react'
-import { getProjects } from '../../api/projects.ts'
-import type { Member, Project } from '../../types/types.ts'
+import type { CSSProperties } from 'react'
+import { useLanguage, type Language } from '../../i18n/language.ts'
+import { useProjects } from '../../lib/useProjects.ts'
+import type { Member } from '../../types/types.ts'
 import Card from '../ui/Card.tsx'
 import Chip from '../ui/Chip.tsx'
 import './FeaturedProjects.css'
 
-const summaries: Record<string, string> = {
-  'team-site': 'سایت مشترک تیم برای معرفی اعضا، پروژه‌ها و نوشته‌ها.',
-  'grocery-shop': 'فروشگاه آنلاین فارسی که در بوت‌کمپ فرانت‌اند ساختیم.',
+const fa = {
+  title: 'پروژه‌های منتخب',
+  hint: 'برای ورود به سایت هر فروشگاه، روی کارت اون بزنید.',
+  loading: 'در حال بارگذاری پروژه‌ها…',
+  error: 'دریافت پروژه‌ها ممکن نشد.',
+  empty: 'هنوز پروژه‌ای برای نمایش نیست.',
+  owners: 'سازندگان پروژه',
+  tools: 'فناوری‌ها',
 }
 
+const en: typeof fa = {
+  title: 'Featured projects',
+  hint: 'To visit a store, select its card.',
+  loading: 'Loading projects…',
+  error: 'Could not load the projects.',
+  empty: 'No projects to show yet.',
+  owners: 'Project builders',
+  tools: 'Technologies',
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
+
 export default function FeaturedProjects({ members }: { members: Member[] }) {
-  const [projects, setProjects] = useState<Project[] | 'loading' | 'error'>(
-    'loading',
-  )
-
-  useEffect(() => {
-    let active = true
-
-    getProjects('fa').then(
-      (data) => {
-        if (active) {
-          setProjects(data.filter((project) => project.featured))
-        }
-      },
-      () => {
-        if (active) setProjects('error')
-      },
-    )
-
-    return () => {
-      active = false
-    }
-  }, [])
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const state = useProjects()
+  const projects =
+    state.status === 'success'
+      ? state.projects.filter((project) => project.featured)
+      : state.status
 
   return (
     <section
@@ -41,20 +44,18 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
       aria-labelledby="home-projects-title"
     >
       <header className="home-projects__heading">
-        <h2 id="home-projects-title">پروژه‌های منتخب</h2>
+        <h2 id="home-projects-title">{labels.title}</h2>
         {Array.isArray(projects) && projects.some(({ liveUrl }) => liveUrl) && (
-          <p className="home-projects__hint">
-            برای ورود به سایت هر فروشگاه، روی کارت اون بزنید.
-          </p>
+          <p className="home-projects__hint">{labels.hint}</p>
         )}
       </header>
 
       {projects === 'loading' ? (
-        <p role="status">در حال بارگذاری پروژه‌ها…</p>
+        <p role="status">{labels.loading}</p>
       ) : projects === 'error' ? (
-        <p role="status">دریافت پروژه‌ها ممکن نشد.</p>
+        <p role="status">{labels.error}</p>
       ) : projects.length === 0 ? (
-        <p>هنوز پروژه‌ای برای نمایش نیست.</p>
+        <p>{labels.empty}</p>
       ) : (
         <ul className="home-projects__list">
           {projects.map(
@@ -92,11 +93,11 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
                           </Link>
                         )}
                       </h3>
-                      <p>{summaries[id] ?? description}</p>
+                      <p>{description}</p>
                       {owners.length > 0 && (
                         <ul
                           className="home-projects__owners"
-                          aria-label="سازندگان پروژه"
+                          aria-label={labels.owners}
                         >
                           {owners.map(({ slug, name, photo }) => (
                             <li key={slug}>
@@ -121,7 +122,7 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
                       )}
                       <ul
                         className="home-projects__tags"
-                        aria-label="فناوری‌ها"
+                        aria-label={labels.tools}
                       >
                         {tags.map((tag) => (
                           <li key={tag}>
