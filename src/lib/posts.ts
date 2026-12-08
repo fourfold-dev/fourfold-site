@@ -1,4 +1,4 @@
-import { posts } from '../data/posts'
+import { posts } from '../api/posts'
 import type { Post } from '../types/types'
 
 export function getSortedPosts() {
