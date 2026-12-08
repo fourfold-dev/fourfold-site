@@ -34,6 +34,23 @@
   line-height: 1.85;
 }
 
+.team-page__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+  margin-block-end: var(--space-4);
+  cursor: pointer;
+}
+
+.team-page__filter input {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  accent-color: var(--color-accent-ink);
+}
+
 .team-page__members {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

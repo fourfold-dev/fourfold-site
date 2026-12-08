@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { Member } from '../types/types'
-import { getMemberBySlug } from './members'
+import {
+  getMemberBySlug,
+  getVisibleMembers,
+  validateTeamSearch,
+} from './members'
 
 // Fills every required field, so each fake member only shows what matters
 function makeMember(fields: Partial<Member>): Member {
@@ -33,5 +37,35 @@ describe('getMemberBySlug', () => {
 
   it('returns undefined for an unknown slug', () => {
     expect(getMemberBySlug(members, 'missing')).toBeUndefined()
+  })
+})
+
+describe('validateTeamSearch', () => {
+  it('keeps the enabled availability filter', () => {
+    expect(validateTeamSearch({ available: true })).toEqual({ available: true })
+  })
+
+  it.each([undefined, false, 'false', 'yes', 1, [['true']]])(
+    'leaves the filter off for %j',
+    (available) => {
+      expect(validateTeamSearch({ available }).available).toBeUndefined()
+    },
+  )
+})
+
+describe('getVisibleMembers', () => {
+  const unavailable = makeMember({ slug: 'unavailable' })
+  const team = [rozhin, unavailable, hamed]
+
+  it('keeps only available members in their original order', () => {
+    expect(getVisibleMembers(team, true)).toEqual([rozhin, hamed])
+  })
+
+  it('restores all members when the filter is cleared', () => {
+    expect(getVisibleMembers(team, false)).toEqual(team)
+  })
+
+  it('returns no results when no members are available', () => {
+    expect(getVisibleMembers([unavailable], true)).toEqual([])
   })
 })

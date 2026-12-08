@@ -1,6 +1,8 @@
+import { getRouteApi } from '@tanstack/react-router'
 import MemberCard from '../components/team/MemberCard'
 import Button from '../components/ui/Button'
 import { useLanguage, type Language } from '../i18n/language'
+import { getVisibleMembers } from '../lib/members'
 import { useMembers } from '../lib/useMembers'
 import './TeamPage.css'
 
@@ -14,6 +16,8 @@ const fa = {
   error: 'دریافت اطلاعات اعضای تیم ممکن نشد.',
   retry: 'تلاش دوباره',
   empty: 'هنوز اطلاعاتی برای نمایش وجود ندارد.',
+  availableOnly: 'فقط اعضای آمادهٔ همکاری',
+  noAvailable: 'هیچ عضوی در حال حاضر آمادهٔ همکاری نیست.',
 }
 
 const en: typeof fa = {
@@ -26,14 +30,24 @@ const en: typeof fa = {
   error: 'Could not load the team members.',
   retry: 'Try again',
   empty: 'Nothing to show yet.',
+  availableOnly: 'Show only available members',
+  noAvailable: 'No team members are currently available for collaboration.',
 }
 
 const translations: Record<Language, typeof fa> = { fa, en }
+
+const teamRoute = getRouteApi('/team')
 
 export default function TeamPage() {
   const { language } = useLanguage()
   const labels = translations[language]
   const state = useMembers()
+  const { available } = teamRoute.useSearch()
+  const navigate = teamRoute.useNavigate()
+  const visibleMembers =
+    state.status === 'success'
+      ? getVisibleMembers(state.members, available === true)
+      : []
 
   return (
     <main className="site-container team-page">
@@ -49,6 +63,20 @@ export default function TeamPage() {
         </div>
         <p className="team-page__description">{labels.description}</p>
       </header>
+      {state.status === 'success' && state.members.length > 0 && (
+        <label className="team-page__filter">
+          <input
+            type="checkbox"
+            checked={available === true}
+            onChange={(event) =>
+              void navigate({
+                search: event.currentTarget.checked ? { available: true } : {},
+              })
+            }
+          />
+          {labels.availableOnly}
+        </label>
+      )}
       {state.status === 'loading' ? (
         <p role="status">{labels.loading}</p>
       ) : state.status === 'error' ? (
@@ -58,9 +86,11 @@ export default function TeamPage() {
         </div>
       ) : state.members.length === 0 ? (
         <p>{labels.empty}</p>
+      ) : visibleMembers.length === 0 ? (
+        <p role="status">{labels.noAvailable}</p>
       ) : (
         <ul className="team-page__members">
-          {state.members.map((member) => (
+          {visibleMembers.map((member) => (
             <li key={member.slug}>
               <MemberCard member={member} />
             </li>
