@@ -1,6 +1,8 @@
+import { getRouteApi } from '@tanstack/react-router'
 import MemberCard from '../components/team/MemberCard'
 import Button from '../components/ui/Button'
 import { useLanguage, type Language } from '../i18n/language'
+import { getVisibleMembers } from '../lib/members'
 import { useMembers } from '../lib/useMembers'
 import './TeamPage.css'
 
@@ -30,10 +32,17 @@ const en: typeof fa = {
 
 const translations: Record<Language, typeof fa> = { fa, en }
 
+const teamRoute = getRouteApi('/team')
+
 export default function TeamPage() {
   const { language } = useLanguage()
   const labels = translations[language]
   const state = useMembers()
+  const { available } = teamRoute.useSearch()
+  const visibleMembers =
+    state.status === 'success'
+      ? getVisibleMembers(state.members, available === true)
+      : []
 
   return (
     <main className="site-container team-page">
@@ -56,11 +65,11 @@ export default function TeamPage() {
           <p role="alert">{labels.error}</p>
           <Button onClick={state.retry}>{labels.retry}</Button>
         </div>
-      ) : state.members.length === 0 ? (
+      ) : visibleMembers.length === 0 ? (
         <p>{labels.empty}</p>
       ) : (
         <ul className="team-page__members">
-          {state.members.map((member) => (
+          {visibleMembers.map((member) => (
             <li key={member.slug}>
               <MemberCard member={member} />
             </li>

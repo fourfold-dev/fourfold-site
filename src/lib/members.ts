@@ -12,3 +12,10 @@ export function validateTeamSearch(search: Record<string, unknown>) {
     available: search.available === true ? true : undefined,
   }
 }
+
+export function getVisibleMembers(
+  members: readonly Member[],
+  availableOnly: boolean,
+): readonly Member[] {
+  return availableOnly ? members.filter((member) => member.available) : members
+}
