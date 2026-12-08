@@ -16,6 +16,7 @@ const fa = {
   error: 'دریافت اطلاعات اعضای تیم ممکن نشد.',
   retry: 'تلاش دوباره',
   empty: 'هنوز اطلاعاتی برای نمایش وجود ندارد.',
+  availableOnly: 'فقط اعضای آمادهٔ همکاری',
 }
 
 const en: typeof fa = {
@@ -28,6 +29,7 @@ const en: typeof fa = {
   error: 'Could not load the team members.',
   retry: 'Try again',
   empty: 'Nothing to show yet.',
+  availableOnly: 'Show only available members',
 }
 
 const translations: Record<Language, typeof fa> = { fa, en }
@@ -39,6 +41,7 @@ export default function TeamPage() {
   const labels = translations[language]
   const state = useMembers()
   const { available } = teamRoute.useSearch()
+  const navigate = teamRoute.useNavigate()
   const visibleMembers =
     state.status === 'success'
       ? getVisibleMembers(state.members, available === true)
@@ -58,6 +61,22 @@ export default function TeamPage() {
         </div>
         <p className="team-page__description">{labels.description}</p>
       </header>
+      {state.status === 'success' && state.members.length > 0 && (
+        <label className="team-page__filter">
+          <input
+            type="checkbox"
+            checked={available === true}
+            onChange={(event) =>
+              void navigate({
+                search: {
+                  available: event.currentTarget.checked ? true : undefined,
+                },
+              })
+            }
+          />
+          {labels.availableOnly}
+        </label>
+      )}
       {state.status === 'loading' ? (
         <p role="status">{labels.loading}</p>
       ) : state.status === 'error' ? (
