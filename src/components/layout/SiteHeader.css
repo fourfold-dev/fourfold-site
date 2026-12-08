@@ -213,6 +213,11 @@
     transform: translateY(0);
   }
 
+  .site-header__nav[data-focus-exit] {
+    /* Reveal the newly focused page element immediately. */
+    transition: none;
+  }
+
   .site-header__toggle::before,
   .site-header__toggle::after {
     transition: transform 280ms ease;
