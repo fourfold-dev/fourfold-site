@@ -1,4 +1,4 @@
-import bundledPosts from '../../public/api/posts.json'
+import { posts as bundledPosts } from '../data/posts'
 import type { Post } from '../types/types'
 
 export function getSortedPosts(posts: Post[] = bundledPosts) {
