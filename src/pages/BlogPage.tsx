@@ -93,7 +93,7 @@ export default function BlogPage() {
   const latestAuthor = latest && getMemberBySlug(members, latest.author)
 
   return (
-    <section className="site-container blog-index" aria-labelledby="blog-title">
+    <main className="site-container blog-index" aria-labelledby="blog-title">
       <header className="blog-index__heading">
         <p>
           {sectionNumber.format(4)} · {labels.eyebrow}
@@ -193,6 +193,6 @@ export default function BlogPage() {
           ))}
         </ul>
       )}
-    </section>
+    </main>
   )
 }
