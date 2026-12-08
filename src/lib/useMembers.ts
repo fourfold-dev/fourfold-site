@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getMembers } from '../api/members'
-import { useLanguage } from '../i18n/language'
+import { useLanguage, type Language } from '../i18n/language'
 import type { Member } from '../types/types'
 
 export type MembersState =
@@ -8,26 +8,32 @@ export type MembersState =
   | { status: 'error'; retry: () => void }
   | { status: 'success'; members: Member[] }
 
-export function useMembers() {
+const loadingState: MembersState = { status: 'loading' }
+
+export function useMembers(): MembersState {
   const { language } = useLanguage()
-  const [state, setState] = useState<MembersState>({ status: 'loading' })
+  const [result, setResult] = useState<{
+    language: Language
+    state: MembersState
+  }>()
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let active = true
 
     function retry() {
-      setState({ status: 'loading' })
+      setResult(undefined)
       setAttempt((previous) => previous + 1)
     }
 
     getMembers(language)
       .then((members) => {
-        if (active) setState({ status: 'success', members })
+        if (active)
+          setResult({ language, state: { status: 'success', members } })
       })
       .catch((error: unknown) => {
         console.error('Could not load members:', error)
-        if (active) setState({ status: 'error', retry })
+        if (active) setResult({ language, state: { status: 'error', retry } })
       })
 
     return () => {
@@ -35,5 +41,5 @@ export function useMembers() {
     }
   }, [language, attempt])
 
-  return state
+  return result?.language === language ? result.state : loadingState
 }
