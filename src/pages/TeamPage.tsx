@@ -70,9 +70,7 @@ export default function TeamPage() {
             checked={available === true}
             onChange={(event) =>
               void navigate({
-                search: {
-                  available: event.currentTarget.checked ? true : undefined,
-                },
+                search: event.currentTarget.checked ? { available: true } : {},
               })
             }
           />

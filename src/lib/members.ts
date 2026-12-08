@@ -7,10 +7,10 @@ export function getMemberBySlug(
   return members.find((member) => member.slug === slug)
 }
 
-export function validateTeamSearch(search: Record<string, unknown>) {
-  return {
-    available: search.available === true ? true : undefined,
-  }
+export function validateTeamSearch(search: Record<string, unknown>): {
+  available?: boolean
+} {
+  return search.available === true ? { available: true } : {}
 }
 
 export function getVisibleMembers(
