@@ -1,0 +1,24 @@
+.member-availability {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  max-inline-size: 100%;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.member-availability[data-available='true'] {
+  color: var(--color-accent-ink);
+}
+
+.member-availability::before {
+  flex: 0 0 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}

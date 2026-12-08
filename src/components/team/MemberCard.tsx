@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { arrows, useLanguage, type Language } from '../../i18n/language'
 import type { Member } from '../../types/types'
 import Chip from '../ui/Chip'
+import MemberAvailability from './MemberAvailability'
 import './MemberCard.css'
 
 const fa = {
@@ -35,6 +36,11 @@ export default function MemberCard({ member }: { member: Member }) {
         <h2>{member.name}</h2>
         <p className="member-card__position">{member.position}</p>
       </div>
+      {member.available && (
+        <div>
+          <MemberAvailability available={member.available} />
+        </div>
+      )}
       <ul className="member-card__skills" aria-label={labels.skills}>
         {member.skills.slice(0, 4).map((skill) => (
           <li key={skill}>

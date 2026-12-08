@@ -1,5 +1,6 @@
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
+import MemberAvailability from '../components/team/MemberAvailability'
 import MemberPosts from '../components/team/MemberPosts'
 import MemberProjects from '../components/team/MemberProjects'
 import { arrows, locales, useLanguage, type Language } from '../i18n/language'
@@ -170,13 +171,16 @@ export default function MemberPage() {
           <h1>{member.name}</h1>
           <p className="member-resume__position">{member.position}</p>
           <p className="member-resume__duty">{member.duty}</p>
-          <a
-            className="member-resume__download"
-            href={member.resumeUrl}
-            download
-          >
-            {labels.downloadResume}
-          </a>
+          <div className="member-resume__download-row">
+            <a
+              className="member-resume__download"
+              href={member.resumeUrl}
+              download
+            >
+              {labels.downloadResume}
+            </a>
+            <MemberAvailability available={member.available} />
+          </div>
           <nav className="member-resume__contacts" aria-label={labels.contacts}>
             {member.links.email && (
               <CopyMemberEmail
