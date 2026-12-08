@@ -1,0 +1,306 @@
+/* Page: width and side padding come from .site-container */
+.project-details {
+  --project-ink: var(--color-accent-ink);
+
+  padding-block: 2.5rem 8.75rem; /* TODO: theme variable */
+}
+
+/* Elements inside the page can carry their own member (e.g. each builder);
+   without a match below they fall back to the default accent */
+.project-details [data-member] {
+  --project-ink: var(--color-accent-ink);
+}
+
+/* TODO: move this member color mapping to the theme,
+   so it lives in one place instead of seven */
+.project-details[data-member='rozhin'],
+.project-details [data-member='rozhin'] {
+  --project-ink: var(--color-accent-violet-ink);
+}
+
+.project-details[data-member='hamed'],
+.project-details [data-member='hamed'] {
+  --project-ink: var(--color-accent-coral-ink);
+}
+
+.project-details[data-member='shayan'],
+.project-details [data-member='shayan'] {
+  --project-ink: var(--color-accent-cyan-ink);
+}
+
+/* Breadcrumb */
+.project-details-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: 0.875rem; /* TODO: theme variable */
+}
+
+.project-details-breadcrumb a {
+  color: var(--color-text-muted);
+}
+
+.project-details-breadcrumb [aria-current='page'] {
+  color: var(--color-text);
+}
+
+/* Header */
+.project-details-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: calc(var(--space-8) * 2) calc(var(--space-6) * 2);
+}
+
+.project-details-header > * {
+  margin: 0;
+}
+
+.project-details-meta {
+  color: var(--color-text-muted);
+  font-size: 0.875rem; /* TODO: theme variable */
+}
+
+.project-details-title {
+  font-size: clamp(1.75rem, 4vw, 3.5rem); /* TODO: theme variable */
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.project-details-subtitle {
+  display: block;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.project-details-description {
+  color: var(--color-text-soft);
+  font-size: 1.125rem; /* TODO: theme variable */
+  line-height: 1.8;
+}
+
+/* Links: pills like the clear-filters button */
+.project-details-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.project-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px; /* TODO: theme variable */
+  padding-inline: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: 999px; /* TODO: theme variable */
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.project-details-link:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+/* Live site: filled, with the same colors as the shared Button */
+.project-details-link-primary,
+.project-details-link-primary:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+/* Decorative preview in the member's color */
+.project-details-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 15rem; /* TODO: theme variable */
+  padding-inline: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem; /* TODO: theme variable */
+  background-color: var(--color-surface);
+  color: var(--project-ink);
+  font-size: 2.5rem; /* TODO: theme variable */
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+
+/* Body: one column, two from 62rem (main twice as wide as the aside) */
+.project-details-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space-8) * 2);
+  padding-block-start: calc(var(--space-8) * 2);
+}
+
+@media (min-width: 62rem) {
+  .project-details-body {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.project-details-main,
+.project-details-facts {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-6) * 2);
+}
+
+.project-details-body h2 {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: 0.875rem; /* TODO: theme variable */
+  font-weight: 500;
+}
+
+.project-details-problem {
+  margin: 0;
+  font-size: 1.5rem; /* TODO: theme variable */
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.project-details-solution {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 1.125rem; /* TODO: theme variable */
+  line-height: 1.8;
+}
+
+/* Learned: a list with a line between items */
+.project-details-learned {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.project-details-learned li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--color-border);
+  line-height: 1.7;
+}
+
+.project-details-builders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-details-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Bottom: back to the list */
+.project-details-more {
+  margin-block-start: calc(var(--space-8) * 3);
+  padding-block-start: var(--space-8);
+  border-block-start: 1px solid var(--color-border);
+}
+
+/* Numbered section headings */
+.project-details-section-number {
+  color: var(--project-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-details-section-separator {
+  color: var(--color-text-muted);
+}
+
+.project-details-learned-arrow {
+  flex: 0 0 auto;
+  color: var(--project-ink);
+  font-weight: 700;
+}
+
+/* Builder links */
+.project-details-builder-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Photo: same image rules as the home page owners, ring like the blog byline */
+.project-details-builder-photo {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(1);
+  outline: 2px solid var(--project-ink);
+  outline-offset: 2px;
+}
+
+.project-details-builder-identity {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-details-builder-name {
+  font-weight: 600;
+}
+
+.project-details-builder-position {
+  color: var(--color-text-muted);
+  font-size: 0.875rem; /* TODO: theme variable */
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.project-details-builder-arrow {
+  flex: 0 0 auto;
+  color: var(--project-ink);
+  transition: transform 0.2s ease;
+}
+
+.project-details-builder-link:hover {
+  color: var(--project-ink);
+}
+
+.project-details-builder-link:hover .project-details-builder-arrow {
+  transform: translateX(calc(var(--space-2) / -2));
+}
+
+.project-details-builder-link:focus-visible {
+  outline: 2px solid var(--color-accent-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-details-builder-arrow {
+    transition: none;
+  }
+
+  .project-details-builder-link:hover .project-details-builder-arrow {
+    transform: none;
+  }
+}
