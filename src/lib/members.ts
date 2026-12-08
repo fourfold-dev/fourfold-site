@@ -6,3 +6,9 @@ export function getMemberBySlug(
 ): Member | undefined {
   return members.find((member) => member.slug === slug)
 }
+
+export function validateTeamSearch(search: Record<string, unknown>) {
+  return {
+    available: search.available === true ? true : undefined,
+  }
+}
