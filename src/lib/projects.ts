@@ -56,6 +56,12 @@ export function filterProjects(
   return results
 }
 
+export function parseProjectDate(date: string): Date | undefined {
+  if (date === '') return undefined
+  const parsed = new Date(date)
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed
+}
+
 export function getProjectById(
   projects: Project[],
   id: string,
