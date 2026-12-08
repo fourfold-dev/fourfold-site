@@ -1,42 +1,49 @@
 import { Link } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
-import { getMembers } from '../api/members.ts'
 import FeaturedProjects from '../components/home/FeaturedProjects.tsx'
 import { homePortraits, team } from '../data/team.ts'
+import { useLanguage, type Language } from '../i18n/language.ts'
 import { getMemberBySlug } from '../lib/members.ts'
-import type { Member } from '../types/types.ts'
+import { useMembers } from '../lib/useMembers.ts'
 import './HomePage.css'
 import LatestPosts from '../components/home/LatestPosts.tsx'
 
+const fa = {
+  teamMembers: 'اعضای تیم',
+  resumeOf: (name: string) => `رزومهٔ ${name}`,
+  contactTitle: 'تماس با تیم',
+  contactText: 'برای ایمیل زدن، یکی از اعضای تیم رو انتخاب کنید.',
+  emailTo: (name: string) => `ایمیل به ${name}`,
+}
+
+const en: typeof fa = {
+  teamMembers: 'Team members',
+  resumeOf: (name: string) => `${name}'s résumé`,
+  contactTitle: 'Contact the team',
+  contactText: 'To send an email, choose a team member.',
+  emailTo: (name: string) => `Email ${name}`,
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
+
 export default function HomePage() {
-  const [members, setMembers] = useState<Member[]>([])
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const teamText = team[language]
+  const membersState = useMembers()
+  const members = membersState.status === 'success' ? membersState.members : []
   const contacts = members.filter(({ links }) => links.email)
-
-  useEffect(() => {
-    let active = true
-
-    getMembers('fa')
-      .catch(() => [])
-      .then((data) => {
-        if (active) setMembers(data)
-      })
-
-    return () => {
-      active = false
-    }
-  }, [])
 
   return (
     <main>
       <section className="theme-hero home-hero" aria-labelledby="home-title">
         <div className="home-hero__intro">
-          <p>{team.name}</p>
+          <p>{teamText.name}</p>
 
-          <h1 id="home-title">{team.headline}</h1>
-          <p>{team.description}</p>
+          <h1 id="home-title">{teamText.headline}</h1>
+          <p>{teamText.description}</p>
         </div>
 
-        <ul className="home-hero__portraits" aria-label="اعضای تیم">
+        <ul className="home-hero__portraits" aria-label={labels.teamMembers}>
           {homePortraits.map(({ slug, width, height }) => {
             const member = getMemberBySlug(members, slug)
             const dutyId = `home-portrait-duty-${slug}`
@@ -48,7 +55,7 @@ export default function HomePage() {
                   params={{ slug }}
                   className="home-hero__portrait"
                   data-member={slug}
-                  aria-label={`رزومهٔ ${member?.name ?? slug}`}
+                  aria-label={labels.resumeOf(member?.name ?? slug)}
                   aria-describedby={member ? dutyId : undefined}
                 >
                   <img
@@ -78,14 +85,14 @@ export default function HomePage() {
           className="site-container home-contact"
           aria-labelledby="team-contact-title"
         >
-          <h2 id="team-contact-title">تماس با تیم</h2>
-          <p>برای ایمیل زدن، یکی از اعضای تیم رو انتخاب کنید.</p>
+          <h2 id="team-contact-title">{labels.contactTitle}</h2>
+          <p>{labels.contactText}</p>
           <ul className="home-contact__links">
             {contacts.map(({ slug, name, links }) => (
               <li key={slug}>
                 <a
                   href={`mailto:${links.email}`}
-                  aria-label={`ایمیل به ${name}`}
+                  aria-label={labels.emailTo(name)}
                   data-member={slug}
                 >
                   {name}
