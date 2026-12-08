@@ -10,6 +10,7 @@ import LatestPosts from '../components/home/LatestPosts.tsx'
 
 export default function HomePage() {
   const [members, setMembers] = useState<Member[]>([])
+  const contacts = members.filter(({ links }) => links.email)
 
   useEffect(() => {
     let active = true
@@ -71,6 +72,29 @@ export default function HomePage() {
       <FeaturedProjects members={members} />
 
       <LatestPosts members={members} />
+
+      {contacts.length > 0 && (
+        <section
+          className="site-container home-contact"
+          aria-labelledby="team-contact-title"
+        >
+          <h2 id="team-contact-title">تماس با تیم</h2>
+          <p>برای ایمیل زدن، یکی از اعضای تیم رو انتخاب کنید.</p>
+          <ul className="home-contact__links">
+            {contacts.map(({ slug, name, links }) => (
+              <li key={slug}>
+                <a
+                  href={`mailto:${links.email}`}
+                  aria-label={`ایمیل به ${name}`}
+                  data-member={slug}
+                >
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   )
 }
