@@ -6,10 +6,26 @@ import Button from '../ui/Button.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 import './SiteHeader.css'
 
+const mobileMenuQuery = '(max-width: 760px)'
+
 export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia(mobileMenuQuery).matches,
+  )
   const toggleRef = useRef<HTMLButtonElement>(null)
   const router = useRouter()
+
+  useEffect(() => {
+    const breakpoint = window.matchMedia(mobileMenuQuery)
+    const updateViewport = () => {
+      setIsMobile(breakpoint.matches)
+      setMenuOpen(false)
+    }
+
+    breakpoint.addEventListener('change', updateViewport)
+    return () => breakpoint.removeEventListener('change', updateViewport)
+  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -83,12 +99,15 @@ export default function SiteHeader({ onSearch }: { onSearch: () => void }) {
           aria-label="منوی اصلی"
           className="site-header__nav"
           data-open={menuOpen}
+          inert={isMobile && !menuOpen}
         >
-          {navigation.map(({ to, label }) => (
-            <Link key={to} to={to} onClick={closeMenu}>
-              {label}
-            </Link>
-          ))}
+          <div className="site-header__nav-links">
+            {navigation.map(({ to, label }) => (
+              <Link key={to} to={to} onClick={closeMenu}>
+                {label}
+              </Link>
+            ))}
+          </div>
         </nav>
         <div className="site-header__actions">
           <ThemeToggle />
