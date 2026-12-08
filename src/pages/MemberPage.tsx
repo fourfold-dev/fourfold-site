@@ -3,13 +3,58 @@ import { useEffect, useState } from 'react'
 import { getMembers } from '../api/members'
 import MemberPosts from '../components/team/MemberPosts'
 import MemberProjects from '../components/team/MemberProjects'
+import { arrows, locales, useLanguage, type Language } from '../i18n/language'
 import { getMemberBySlug } from '../lib/members'
+import { parseProjectDate } from '../lib/projects'
 import type { Member } from '../types/types'
+import NotFoundPage from './NotFoundPage'
 import './MemberPage.css'
+
+const fa = {
+  pageTitle: 'رزومهٔ عضو',
+  loading: 'در حال بارگذاری رزومه…',
+  error: 'دریافت اطلاعات رزومه ممکن نشد.',
+  teamMembers: 'اعضای تیم',
+  breadcrumb: 'مسیر صفحه',
+  downloadResume: 'دانلود رزومه (PDF)',
+  contacts: 'راه‌های ارتباطی',
+  about: 'دربارهٔ من',
+  skills: 'مهارت‌ها',
+  experience: 'سوابق و تحصیلات',
+  until: 'تا',
+  present: 'اکنون',
+  teamNav: 'رزومهٔ اعضای تیم',
+  copyEmail: 'کپی ایمیل',
+  copied: (name: string) => `ایمیل ${name} کپی شد.`,
+  copyFailed: 'کپی ایمیل انجام نشد. آدرس را دستی کپی کنید.',
+}
+
+const en: typeof fa = {
+  pageTitle: 'Member résumé',
+  loading: 'Loading résumé…',
+  error: 'Could not load the résumé.',
+  teamMembers: 'Team members',
+  breadcrumb: 'Breadcrumb',
+  downloadResume: 'Download résumé (PDF)',
+  contacts: 'Contact',
+  about: 'About me',
+  skills: 'Skills',
+  experience: 'Experience and education',
+  until: 'to',
+  present: 'present',
+  teamNav: 'Team résumés',
+  copyEmail: 'Copy email',
+  copied: (name: string) => `${name}'s email was copied.`,
+  copyFailed: 'Could not copy the email. Copy the address by hand.',
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
 
 const memberRoute = getRouteApi('/team/$slug')
 
 function CopyMemberEmail({ email, name }: { email: string; name: string }) {
+  const { language } = useLanguage()
+  const labels = translations[language]
   const [copyState, setCopyState] = useState<
     'idle' | 'copying' | 'copied' | 'error'
   >('idle')
@@ -38,7 +83,7 @@ function CopyMemberEmail({ email, name }: { email: string; name: string }) {
       <button
         type="button"
         className="member-resume__copy-email"
-        aria-label="کپی ایمیل"
+        aria-label={labels.copyEmail}
         aria-disabled={copyState === 'copying'}
         onClick={copyEmail}
       >
@@ -60,10 +105,10 @@ function CopyMemberEmail({ email, name }: { email: string; name: string }) {
         {email}
       </span>
       <p className="member-resume__copy-notice" role="status">
-        {copyState === 'copied' && <span>ایمیل {name} کپی شد.</span>}
+        {copyState === 'copied' && <span>{labels.copied(name)}</span>}
         {copyState === 'error' && (
           <span>
-            کپی ایمیل انجام نشد. آدرس را دستی کپی کنید. <bdi>{email}</bdi>
+            {labels.copyFailed} <bdi>{email}</bdi>
           </span>
         )}
       </p>
@@ -72,6 +117,20 @@ function CopyMemberEmail({ email, name }: { email: string; name: string }) {
 }
 
 export default function MemberPage() {
+  const { language } = useLanguage()
+  const labels = translations[language]
+  const arrow = arrows[language]
+  const monthFormat = new Intl.DateTimeFormat(locales[language], {
+    calendar: 'gregory',
+    year: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  })
+  const yearFormat = new Intl.DateTimeFormat(locales[language], {
+    calendar: 'gregory',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
   const { slug } = memberRoute.useParams()
   const [members, setMembers] = useState<Member[] | 'loading' | 'error'>(
     'loading',
@@ -94,49 +153,35 @@ export default function MemberPage() {
     }
   }, [])
 
+  function formatExperienceDate(date: string) {
+    const parsed = parseProjectDate(date)
+    if (!parsed) return ''
+    return date.length === 4
+      ? yearFormat.format(parsed)
+      : monthFormat.format(parsed)
+  }
+
   if (members === 'loading' || members === 'error') {
     return (
-      <main className="member-resume" lang="fa" dir="rtl">
-        <h1>رزومهٔ عضو</h1>
+      <main className="member-resume">
+        <h1>{labels.pageTitle}</h1>
         {members === 'loading' ? (
-          <p role="status">در حال بارگذاری رزومه…</p>
+          <p role="status">{labels.loading}</p>
         ) : (
-          <p role="alert">دریافت اطلاعات رزومه ممکن نشد.</p>
+          <p role="alert">{labels.error}</p>
         )}
       </main>
     )
   }
 
   const member = getMemberBySlug(members, slug)
-  if (!member) {
-    return (
-      <main className="member-resume" lang="fa" dir="rtl">
-        <h1>۴۰۴ · عضو پیدا نشد</h1>
-        <p>رزومه‌ای برای این آدرس پیدا نشد.</p>
-        <nav aria-label="بازگشت از صفحهٔ رزومه">
-          <ul>
-            <li>
-              <Link to="/team">اعضای تیم</Link>
-            </li>
-            <li>
-              <Link to="/">صفحهٔ اصلی</Link>
-            </li>
-          </ul>
-        </nav>
-      </main>
-    )
-  }
+  if (!member) return <NotFoundPage />
 
   return (
-    <main
-      className="member-resume"
-      lang="fa"
-      dir="rtl"
-      data-member={member.slug}
-    >
-      <nav className="member-resume__breadcrumb" aria-label="مسیر صفحه">
-        <Link to="/team">اعضای تیم</Link>
-        <span aria-hidden="true">‹</span>
+    <main className="member-resume" data-member={member.slug}>
+      <nav className="member-resume__breadcrumb" aria-label={labels.breadcrumb}>
+        <Link to="/team">{labels.teamMembers}</Link>
+        <span aria-hidden="true">{arrow.separator}</span>
         <span aria-current="page">{member.name}</span>
       </nav>
       <header className="member-resume__profile">
@@ -149,9 +194,9 @@ export default function MemberPage() {
             href={member.resumeUrl}
             download
           >
-            دانلود رزومه (PDF)
+            {labels.downloadResume}
           </a>
-          <nav className="member-resume__contacts" aria-label="راه‌های ارتباطی">
+          <nav className="member-resume__contacts" aria-label={labels.contacts}>
             {member.links.email && (
               <CopyMemberEmail
                 key={member.slug}
@@ -203,7 +248,7 @@ export default function MemberPage() {
         className="member-resume__section"
         aria-labelledby="resume-about"
       >
-        <h2 id="resume-about">دربارهٔ من</h2>
+        <h2 id="resume-about">{labels.about}</h2>
         <p>{member.about}</p>
       </section>
       {member.skills.length > 0 && (
@@ -211,7 +256,7 @@ export default function MemberPage() {
           className="member-resume__section member-resume__section--skills"
           aria-labelledby="resume-skills"
         >
-          <h2 id="resume-skills">مهارت‌ها</h2>
+          <h2 id="resume-skills">{labels.skills}</h2>
           <ul className="member-resume__skills">
             {member.skills.map((skill) => (
               <li key={skill}>
@@ -226,7 +271,7 @@ export default function MemberPage() {
           className="member-resume__section"
           aria-labelledby="resume-experience"
         >
-          <h2 id="resume-experience">سوابق و تحصیلات</h2>
+          <h2 id="resume-experience">{labels.experience}</h2>
           <ol className="member-resume__timeline">
             {member.experience.map((entry) => (
               <li
@@ -237,18 +282,18 @@ export default function MemberPage() {
                 ])}
               >
                 <p className="member-resume__dates">
-                  <time dateTime={entry.startDate} dir="ltr">
-                    {entry.startDate}
+                  <time dateTime={entry.startDate}>
+                    {formatExperienceDate(entry.startDate)}
                   </time>
                   {entry.endDate !== entry.startDate && (
                     <>
-                      {' تا '}
+                      {` ${labels.until} `}
                       {entry.endDate ? (
-                        <time dateTime={entry.endDate} dir="ltr">
-                          {entry.endDate}
+                        <time dateTime={entry.endDate}>
+                          {formatExperienceDate(entry.endDate)}
                         </time>
                       ) : (
-                        'اکنون'
+                        labels.present
                       )}
                     </>
                   )}
@@ -263,7 +308,7 @@ export default function MemberPage() {
       )}
       <MemberProjects slug={member.slug} />
       <MemberPosts slug={member.slug} />
-      <nav className="member-resume__team-nav" aria-label="رزومهٔ اعضای تیم">
+      <nav className="member-resume__team-nav" aria-label={labels.teamNav}>
         <ul>
           {members.map((teammate) => (
             <li
