@@ -15,7 +15,7 @@ export default function HomePage() {
   useEffect(() => {
     let active = true
 
-    getMembers()
+    getMembers('fa')
       .catch(() => [])
       .then((data) => {
         if (active) setMembers(data)

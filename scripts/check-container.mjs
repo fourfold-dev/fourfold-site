@@ -41,7 +41,7 @@ for (const [, path] of assets) {
 
 console.log('Homepage, direct blog navigation, and asset caching passed.')
 
-for (const path of ['/api/members.json', '/api/projects.json']) {
+for (const path of ['/api/fa/members.json', '/api/fa/projects.json']) {
   const response = await request(path)
   assert.equal(response.status, 200, path)
   assert.match(

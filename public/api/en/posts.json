@@ -1,0 +1,232 @@
+[
+  {
+    "slug": "designing-fourfold-blog-pages",
+    "title": "From the Initial Design to the Fourfold Blog Pages",
+    "description": "How I redesigned the blog index and article page for Persian content and checked the readability of each page.",
+    "body": [
+      "When I started redesigning the Fourfold blog, the two pages had different jobs. The index had to help readers scan the topics quickly and decide which post to open. The article page needed to provide a calm space for reading. The reference design captured the difference with a large card for the latest post and a narrower column for the article text. Those two ideas became my starting point.",
+      "On the index, I put the latest post’s title and summary in the featured card and grouped the date, author name, and reading time together. Older posts went below the card so readers could compare their topics. On the article page, I put the link back to the blog above the title and the author information below it. I limited the width of the text column so readers on desktop would not have to follow very long lines.",
+      "To adapt the design for Persian, I set the layout to right-to-left and kept the date and example path left-to-right. After the team’s changes were merged, I checked both pages with the Vazirmatn font and the site’s shared styling. I then tested the pages at mobile widths. The card and text fit the available space, and the long English path inside the panel wrapped onto the next line without widening the page.",
+      "I learned to start by identifying what the reader needs to do on each page. That gives me a basis for choosing heading sizes, spacing, and link placement, and I can test those choices with several posts."
+    ],
+    "author": "hamed",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "connecting-fourfold-posts-to-author-profiles",
+    "title": "How I Linked Fourfold Posts to Author Profiles",
+    "description": "How I linked each post to its author’s page and used a shared source for the blog index, article pages, and member profiles.",
+    "body": [
+      "While working on the Fourfold blog, I wanted readers to be able to follow the author’s name to their profile and see their other posts. We stored each article with an author ID. For example, Rozhin’s ID in the post data matches her profile ID. That simple link let us keep article data and member data separate and connect them on the page.",
+      "Each article’s title, summary, date, and body are stored in the blog data. The author’s name comes from the team member data, and the same ID is used to build the profile link. If the member data is unavailable, readers can still read the article. The article page also calculates reading time from the word count, so I do not have to update it manually after editing a post.",
+      "When Rozhin’s four posts were added, I could check the links between pages with real data. I opened each post from the index and confirmed that the Other Posts section never suggested the article I was already reading. Then I visited Rozhin’s profile. All four posts appeared there, and the link to the fourth opened the correct article. With just one test post, I could not check that whole journey in the same way.",
+      "This showed me that the author link is part of the reading experience. A reader can go from the index to an article, learn who wrote it, and find another article through the author’s profile. Each step is worth checking on its own."
+    ],
+    "author": "hamed",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "testing-fourfold-blog-with-real-posts",
+    "title": "Why I Retested the Fourfold Blog with Real Posts",
+    "description": "From translating Rozhin’s posts to checking long titles, related posts, and the mobile layout on the Fourfold blog.",
+    "body": [
+      "The first version of the Fourfold blog had one short test post. I could confirm that the index and article page opened, but I still did not know how the design would look with several different posts. When Rozhin’s articles on routing, the shared theme, and site navigation were ready, I could test the blog with the content people would actually read.",
+      "We translated the four articles into Persian and gave each one a title, summary, and slug. I tried to preserve Rozhin’s first-person voice so readers could understand the problem she faced and how she approached it. I kept technical terms such as React and CSS Grid as they were. For posts without a separate summary, I wrote a short description for the blog card based on the topic.",
+      "With the articles in place, I could check parts of the blog that a single post could not exercise. The latest post appeared in the large card, older posts appeared below it, and each article page linked to the others. Long titles and mixed Persian and English text were also useful for testing mobile. At phone widths, the text and cards fit the page, and the long panel URL did not overflow.",
+      "Test data gave me a starting point, and real content let me check the next layer. Once the team’s posts were on the blog, I could follow the full reading journey, from choosing a post in the index to opening a related article and finding more by the same author on their profile."
+    ],
+    "author": "hamed",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "separating-fourfold-blog-logic-from-layout",
+    "title": "How I Separated Fourfold’s Blog Logic from Its Layout",
+    "description": "How I separated post sorting and reading-time calculations from the pages so they were easier to redesign.",
+    "body": [
+      "While working on the Fourfold blog, I saw that the index and the article page both needed post data, but they asked different questions. The index needed to know which post was newest. The article page needed to find the post whose slug matched the URL. I moved those decisions into the blog utility module so I could focus on layout and presentation in the pages.",
+      "To sort the posts, I first copy the array and then sort that copy by date. This preserves the order of the original data. The blog index displays the first result in the large card and puts the rest below it. When two posts have the same date, their original order determines which one appears first. Knowing that makes the display predictable when we add several articles at once.",
+      "The article page takes the slug from the route and passes it to the lookup function. If it finds the post, the same data provides the title, summary, and body. A separate function removes the current article from the Other Posts list. The page can then render the results as cards without an extra conditional.",
+      "Reading time is calculated from the article text. I allow one minute for every 200 words and round up. If the article changes length, the reading time on the index and article page stays consistent. Separating these responsibilities made it easier to redesign the blog."
+    ],
+    "author": "hamed",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "how-i-set-up-routing-in-fourfold",
+    "title": "How I Set Up Routing in Fourfold",
+    "description": "Setting up routing in Fourfold taught me how URLs map to React pages and how a small pull request can help teammates start working independently.",
+    "body": [
+      "My first pull request for Fourfold gave each page its own URL. The team was going to work on member profiles, projects, and blog posts in parallel. Before we started, we had to agree on a URL for each page. I built a React component for each one. Most of them only displayed a heading, which was enough to tell me I had reached the right page.",
+      "I first defined the routes with React Router. When we decided to switch to TanStack Router, I had to learn how it organizes routes. I started with the homepage. I created a root route, nested the homepage route under it, and connected the router to the app using RouterProvider. Once I understood how those parts worked together, I could follow the same pattern for the remaining routes.",
+      "The member profile route helped me understand dynamic URLs. When someone visits /team/rozhin, the router matches the URL against /team/$slug and gives the page rozhin as the slug. The team can use that value to look up the right member. I also checked that a URL matching none of the route patterns shows a 404 page with a link back to the homepage.",
+      "We opened the pull request early so everyone could build on the same routes. This task showed me why a small pull request can matter. A few placeholder pages with agreed URLs were enough for everyone to start, even while the page content was still being developed."
+    ],
+    "author": "rozhin",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "what-i-learned-building-fourfolds-shared-theme",
+    "title": "What I Learned Building Fourfold’s Shared Theme",
+    "description": "In Fourfold, I learned to check contrast in both themes and try shared React components in real interactions, from opening a menu to submitting a form.",
+    "body": [
+      "When I started working on Fourfold, I thought my job was to pick colors for the homepage. Once my teammates started building their pages, I realized we needed all of them to look like parts of the same site. We put the light and dark palettes, font settings, and spacing values in a shared CSS file.",
+      "Contrast was one of the first challenges. The bright green in our design stood out against a dark background, but a border in the same color almost disappeared against a light background. We kept bright green for button backgrounds with dark text and used a darker green for links and keyboard focus indicators in the light theme. I learned to test colors in the context where they would actually appear.",
+      "The shared button taught me another lesson. It looked finished in the first preview. Then I noticed that it displayed its label but did not accept an onClick handler. We fixed that by forwarding the standard button props to the HTML button element. My teammates can now use the same component to open the mobile menu, submit a form, or disable the button when needed.",
+      "Trying the pieces together in a real example helped me most. I put a card with a React tag on the homepage and checked how the components looked together before removing the preview. I learned to check a component’s behavior as carefully as its appearance, especially when other people will build their pages with it."
+    ],
+    "author": "rozhin",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "building-fourfolds-header-footer-and-mobile-menu",
+    "title": "How I Built Fourfold’s Header, Footer, and Mobile Menu",
+    "description": "Building Fourfold’s shared header and footer, centering links with CSS Grid, and making the mobile menu work with a keyboard.",
+    "body": [
+      "When I built Fourfold’s shared header, I thought arranging the links would be the easiest part. In the first version, I used Flexbox to spread the elements across the header. The logo sat on the left, but the navigation went all the way to the right. The reference design placed the links in the center. I switched to a three-column CSS Grid with equal space on either side. That kept the links centered and left room for another item on the right.",
+      "The layout also had to work on phones. On narrow screens, I replaced the visible links with a hamburger button that opens the menu. I kept the open state in React and passed it to aria-expanded so screen readers could announce whether the menu was open or closed. The icon becomes a close symbol when the menu opens. The menu closes on navigation or when Escape is pressed. Escape also moves keyboard focus back to the menu button.",
+      "I used the same shared layout for the footer. The header and footer sit above and below the router’s Outlet, where the current page is rendered. The content area fills the remaining space so the footer stays at the bottom even on pages with very little content.",
+      "I learned to check how a design behaves at different screen sizes and when using a keyboard. Centering the links and making the mobile menu easy to use were separate problems, each with its own solution."
+    ],
+    "author": "rozhin",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "what-i-learned-building-fourfolds-navigation",
+    "title": "What I Learned Building Fourfold’s Navigation",
+    "description": "Centering the header links, closing the mobile menu on navigation, and returning focus to the button with Escape.",
+    "body": [
+      "In the first version of the Fourfold header, the logo was on the left and the navigation links were on the right. The links worked, and I thought the header was ready. Then I opened the reference design and saw that the links belonged in the center. My CSS was pushing the two groups apart across the available space. I changed the header to a three-column grid with equal-width outer columns. That centered the navigation and left space on the right.",
+      "The mobile layout raised another question. What should happen to the hamburger menu after someone chooses a page? The header is shared across routes, so it stays mounted when the page changes. I stored the menu’s open state in React and made it close when a user navigates elsewhere. Pressing Escape also closes it and returns keyboard focus to the button. The button uses aria-expanded so screen readers can announce the menu’s state.",
+      "While building the footer, I ran into another layout detail. At the time the homepage only had a heading, leaving very little content between the header and footer. I made the middle row of the shared layout fill the remaining space so the footer would stay at the bottom on short pages too.",
+      "I learned to check what happens after a user interacts with a control. Opening the menu was the first step. Closing it and returning focus were just as important."
+    ],
+    "author": "rozhin",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "agreeing-on-shared-project-data",
+    "title": "A Simple Agreement That Made Teamwork Easier",
+    "description": "Shayan explains how the team agreed on shared categories, tags, and fields for project data.",
+    "body": [
+      "Each of us was going to build part of the site. I worked on the team and résumé pages, and another teammate was responsible for the projects page. Even though the work was split up, each résumé page also had to display that member’s projects. We needed to agree on what information to record for every project.",
+      "For example, if a project’s category had one name in one part of the site and another elsewhere, it might show up in the main listing but be missing from a member’s résumé. We put together a shared list of project categories and tags. Then we decided which fields every project needed. We recorded a subtitle and date for each project and made the duration optional, since the exact duration was not always known.",
+      "That decision let each person work on their section knowing what data to expect. Once the project data was ready, we compared its fields against the shared definition. This gave us a chance to catch differences before connecting the pages.",
+      "What interested me was how team coordination began with one simple decision. We discussed names, categories, and required fields before building the pages. Adding projects later became easier because everyone already knew what information each project needed and how it would appear across the site."
+    ],
+    "author": "shayan",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "keeping-member-data-in-one-place",
+    "title": "Why We Kept Member Data in One Place",
+    "description": "Using one file for member cards and résumé pages, with checks for empty and duplicate IDs.",
+    "body": [
+      "Each member’s information appears on a team card and on their résumé page. When I started this work, I had to decide where that information should live. If someone changes their bio or a contact link, for example, the person maintaining the site should be able to make the edit once and see the result on both pages.",
+      "I put all four members’ information in one shared file. Each page takes the fields it needs from there. The team card shows the name, role, and a few skills. The résumé page shows a fuller bio and work history. This helped when we localized the site into Persian. We updated the text in one place, and both pages used the same Persian version.",
+      "During review, Rozhin pointed out something I had not paid much attention to. Each person has an ID in their résumé URL. If two people share an ID, one URL would refer to both of them. I added checks for empty and duplicate IDs. I also checked that an incomplete record would still allow the other members’ information to appear.",
+      "A shared file works best when the rules are clear. The team needs to know where to edit a profile and which fields are used elsewhere. Now if someone’s bio changes, a single edit updates both their card and their résumé."
+    ],
+    "author": "shayan",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "why-retry-was-not-retrying",
+    "title": "Why Was the Retry Button Not Retrying?",
+    "description": "How a cached invalid response broke the Retry button and how a teammate’s review helped track down the problem.",
+    "body": [
+      "I added a Retry button for cases where the data could not load. I tested it with a server error. The page showed the right message, and clicking the button fetched the data again. I thought that test covered the button’s behavior.",
+      "During review, Rozhin tried a different case. The server reported success, but the response did not contain a member list. The page correctly recognized that it could not display the data and showed an error. The problem started after that. The Retry button seemed to respond, but no request went to the server and the user saw the same error again.",
+      "I found that the site cached the previous response to avoid duplicate requests. Because the server had reported success, the invalid response was cached too. Each click reused that response instead of fetching a fresh one.",
+      "I moved the response-shape check earlier to fix the problem. If the response is not a member list, the site discards it, and the next click sends a fresh request. I tested both cases in the browser. Once valid data arrived, the cards appeared. An empty list had its own message.",
+      "I learned to test a feature against several failure cases. My first test covered one kind of error. My teammate’s review uncovered a different case that was just as frustrating for a visitor."
+    ],
+    "author": "shayan",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "one-page-for-four-resumes",
+    "title": "One Page for Four Résumés",
+    "description": "How a shared template uses the URL, project data, and blog posts to build each member’s résumé.",
+    "body": [
+      "Each team member needed a résumé page. One straightforward approach would have been to make a separate page for each person and put their details directly on it. With four people, that was manageable, but changing the photo placement, section order, or styling later would mean repeating the same edit on four pages.",
+      "I built one shared page that uses the URL to decide whose résumé to show. Everyone has their own link to share. When the page opens, it shows that person’s photo, bio, skills, and experience. For an invalid URL, I added a page in Persian that leads visitors back to the team list.",
+      "Next came projects and posts. Each project identifies its contributors, and each post has an author. The résumé page uses the same data. For example, the group project appears on all four résumés, and Fatemeh’s individual project appears on hers. If someone has yet to publish a post, their page shows a short message in that section.",
+      "I opened all four pages in the browser and checked on mobile that the sections stacked in the intended order and the text was comfortable to read. The benefit became clear when we thought about updating the site. If a teammate publishes a post tomorrow, recording the author in the blog data is enough for it to appear on their résumé too."
+    ],
+    "author": "shayan",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "typescript-api-runtime-validation",
+    "title": "Why Doesn’t TypeScript Catch Invalid API Data?",
+    "description": "Why TypeScript types alone are insufficient for API responses and how runtime validation helps.",
+    "body": [
+      "In one course exercise, the shop loaded data from a JSON file with fetch and had a type for that data. The initial assumption was that TypeScript would catch invalid data. That assumption was incorrect.",
+      "TypeScript types exist at compile time and are erased during the build. The response.json() method returns a value of type any, so the compiler has no information about its actual contents. An expression such as as Product[] tells the compiler what to assume and performs no runtime checks.",
+      "This has practical consequences. If a JSON field is renamed or a price is stored as a string rather than a number, the compiler reports no error. The problem surfaces in the browser at runtime, often far from its source, such as when code tries to call a method on undefined.",
+      "Three common approaches reduce this risk. A type guard checks the shape of the data at runtime. A schema library such as Zod can derive the type and the validation from the same definition. A CI test can compare JSON files against the expected structure. For static data, the test is the least costly option.",
+      "One design principle helps here. Validate in one place, in the function that fetches the data. Once the data crosses that boundary, the rest of the application can rely on its types.",
+      "A type is a contract within the code. Data from an API, a file, or localStorage still needs to pass through a validation boundary before the application uses it."
+    ],
+    "author": "fatemeh",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "url-as-state-without-sync",
+    "title": "The URL as State: One Source, No Synchronization",
+    "description": "How putting filters in the URL makes sharing links and using the Back button easier.",
+    "body": [
+      "Every user interface has to answer a basic question. Where does each piece of data live? When a value such as the search query is kept in both component state and the URL, the two copies must stay in sync. If an update is missed, they can disagree and cause bugs. The single-source-of-truth principle gives each piece of data one owner.",
+      "The URL is a natural place to store list filters. It gives us shareable links, persistence across reloads, and correct Back button behavior without extra work. On this site’s projects page, the search box and filter buttons have no independent state. They update the URL, and the rest of the page reads from it. Like any external data, those URL values are validated before use.",
+      "Derived state is a related idea. The filtered list is calculated on each render from the original data and the URL. It is never stored separately. Storing a value that can already be calculated from existing data would create a second source of truth.",
+      "The last detail is browser history. A push creates a new history entry, while a replace updates the current entry. We use replace for typing in the search box because each keystroke is not a separate decision. We use push for filter clicks because each click is a complete decision, and the user expects Back to undo that exact choice."
+    ],
+    "author": "fatemeh",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "docker-multi-architecture-builds",
+    "title": "Why Wouldn’t the Docker Image Run on ARM? A Lesson in Multi-Architecture Builds",
+    "description": "What happened when I ran a Docker image on ARM and how I built a version that supports multiple architectures.",
+    "body": [
+      "In one course exercise, the pipeline had succeeded and the image was published, but docker run failed on a laptop with the error no matching manifest for linux/arm64/v8. The image existed, but it had not been built for that CPU.",
+      "A Docker image is built for a particular CPU architecture. The GitHub Actions runners we used were amd64, also known as x86-64, so the image contained only amd64 binaries. The laptop was arm64, like Apple Silicon computers and many cloud servers. Docker looked for an arm64 variant and stopped when it could not find one.",
+      "The solution is to build a multi-architecture image. One tag can point to a manifest list that maps each platform to its own image. Docker then pulls the image that matches the machine.",
+      "Implementing this in GitHub Actions takes three pieces. QEMU emulates the other architecture on the amd64 runner. Buildx builds for multiple platforms in one run. Finally, the build-push-action step receives the platforms: linux/amd64,linux/arm64 setting.",
+      "There is a cost. Building under emulation is slower and adds time to the pipeline. That tradeoff is acceptable for a small static site. For heavier builds, native arm64 runners are a better fit.",
+      "Two lessons apply more broadly. A green pipeline confirms that the build finished successfully, and running the published output on another machine checks whether it works there. It also helps to remember that “it works on my machine” describes a particular combination of CPU architecture, operating system, and software versions."
+    ],
+    "author": "fatemeh",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "designing-team-frontend-ci-cd",
+    "title": "Designing CI/CD for a Team Frontend Project",
+    "description": "How we designed code checks, preview builds, and site deployment for a team project.",
+    "body": [
+      "When four people work in parallel on one codebase, the health of the main branch should not depend on each person remembering every check. We designed the pipeline with two goals. Keep failing code out of main and make each change available to inspect in a real environment before merging.",
+      "The check stage runs four steps on every pull request in this order: formatting, linting, type checking, and the build. The faster checks run first so simple errors surface sooner. The Node version comes from a shared file so CI and local development use the same version. Branch protection requires the checks to pass and a reviewer to approve before a merge.",
+      "The deployment stage runs only after the checks pass. Each pull request gets a preview at its own URL, and merging into main deploys the production version. We disabled Vercel’s automatic deployments so releases go through this pipeline and every release is checked.",
+      "We also made a few choices for security and efficiency. Access keys are stored only in GitHub Secrets. Pull requests from forks skip deployment so they cannot access those keys. The workflow has read-only repository permissions. When new commits are pushed to a branch, the previous run is canceled so resources are spent checking the latest code.",
+      "The result is a process in which every teammate can merge with confidence once the pipeline confirms that the code passes the checks."
+    ],
+    "author": "fatemeh",
+    "category": "Technical Experience",
+    "date": "2026-12-06"
+  }
+]

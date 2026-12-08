@@ -14,7 +14,7 @@ export default function TeamPage() {
   useEffect(() => {
     let active = true
 
-    getMembers().then(
+    getMembers('fa').then(
       (data) => {
         if (active) setMembers(data)
       },

@@ -71,17 +71,14 @@ export default function ProjectCard({
               className="project-card-link"
               to="/projects/$id"
               params={{ id: project.id }}
-              dir="auto"
             >
-              {project.title}
+              <span dir="auto">{project.title}</span>
               {' — '}
               {project.subtitle}
             </Link>
           </h2>
 
-          <p className="project-card-description" dir="auto">
-            {project.description}
-          </p>
+          <p className="project-card-description">{project.description}</p>
 
           <p className="project-card-members">
             {labels.by}{' '}
