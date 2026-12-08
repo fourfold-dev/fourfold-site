@@ -19,6 +19,13 @@
         }
 
         document.documentElement.dataset.theme = theme
+
+        try {
+          if (window.localStorage.getItem('language') === 'en') {
+            document.documentElement.lang = 'en'
+            document.documentElement.dir = 'ltr'
+          }
+        } catch {}
       })()
     </script>
     <link rel="stylesheet" href="/src/styles/theme.css" />
