@@ -1,5 +1,5 @@
-import { Link, useLocation } from '@tanstack/react-router'
-import { useEffect, useRef } from 'react'
+import { Link, useLocation, useRouter } from '@tanstack/react-router'
+import { useLayoutEffect, useRef } from 'react'
 import { navigationLabels } from '../data/navigation'
 import { arrows, locales, useLanguage, type Language } from '../i18n/language'
 import './NotFoundPage.css'
@@ -39,12 +39,17 @@ export default function NotFoundPage() {
   const arrow = arrows[language]
   const numberFormat = new Intl.NumberFormat(locales[language])
   const pathname = useLocation({ select: (location) => location.pathname })
-
+  const router = useRouter()
   const headingRef = useRef<HTMLHeadingElement>(null)
 
-  useEffect(() => {
-    headingRef.current?.focus()
-  }, [pathname])
+  useLayoutEffect(() => {
+    // Keep the browser's normal focus order when the error is the first page.
+    return router.subscribe('onRendered', ({ fromLocation, pathChanged }) => {
+      if (fromLocation && pathChanged) {
+        headingRef.current?.focus({ preventScroll: true })
+      }
+    })
+  }, [router])
 
   return (
     <main className="not-found-page">
