@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react'
+import { useLanguage, type Language } from '../../i18n/language.ts'
 import Button from '../ui/Button.tsx'
 
 type ThemePreference = 'system' | 'light' | 'dark'
@@ -17,7 +18,21 @@ function readThemePreference(): ThemePreference {
   return 'system'
 }
 
+const fa = {
+  lightTheme: 'فعال کردن تم روشن',
+  darkTheme: 'فعال کردن تم تیره',
+}
+
+const en: typeof fa = {
+  lightTheme: 'Switch to light theme',
+  darkTheme: 'Switch to dark theme',
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
+
 export default function ThemeToggle() {
+  const { language } = useLanguage()
+  const labels = translations[language]
   const [themePreference, setThemePreference] = useState(readThemePreference)
   const [systemIsDark, setSystemIsDark] = useState(
     () => window.matchMedia(systemThemeQuery).matches,
@@ -54,9 +69,7 @@ export default function ThemeToggle() {
   return (
     <Button
       className="site-header__theme"
-      aria-label={
-        nextTheme === 'light' ? 'فعال کردن تم روشن' : 'فعال کردن تم تیره'
-      }
+      aria-label={nextTheme === 'light' ? labels.lightTheme : labels.darkTheme}
       onClick={toggleTheme}
     >
       <svg

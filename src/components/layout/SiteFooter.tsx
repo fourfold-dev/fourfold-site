@@ -1,33 +1,51 @@
 import { Link } from '@tanstack/react-router'
-import { navigation } from '../../data/navigation.ts'
+import { navigation, navigationLabels } from '../../data/navigation.ts'
+import { useLanguage, type Language } from '../../i18n/language.ts'
+
+const fa = {
+  social: 'شبکه‌های اجتماعی',
+  github: 'گیت‌هاب',
+  linkedin: 'لینکدین در پروفایل اعضا',
+  sitePages: 'صفحه‌های سایت',
+  home: 'فورفولد، صفحهٔ خانه',
+}
+
+const en: typeof fa = {
+  social: 'Social',
+  github: 'GitHub',
+  linkedin: 'LinkedIn on member profiles',
+  sitePages: 'Site pages',
+  home: 'Fourfold, home page',
+}
+
+const translations: Record<Language, typeof fa> = { fa, en }
 
 export default function SiteFooter() {
+  const { language } = useLanguage()
+  const labels = translations[language]
+
   return (
     <footer className="site-footer">
       <div className="site-container site-footer__inner">
         <div className="site-footer__social">
-          <p className="site-footer__label">شبکه‌های اجتماعی</p>
-          <a href="https://github.com/fourfold-dev">گیت‌هاب</a>
-          <Link to="/team">لینکدین در پروفایل اعضا</Link>
+          <p className="site-footer__label">{labels.social}</p>
+          <a href="https://github.com/fourfold-dev">{labels.github}</a>
+          <Link to="/team">{labels.linkedin}</Link>
         </div>
 
         <nav className="site-footer__nav" aria-labelledby="footer-navigation">
           <p className="site-footer__label" id="footer-navigation">
-            صفحه‌های سایت
+            {labels.sitePages}
           </p>
-          {navigation.map(({ to, label }) => (
+          {navigation.map(({ key, to }) => (
             <Link key={to} to={to}>
-              {label}
+              {navigationLabels[language][key]}
             </Link>
           ))}
         </nav>
 
         <div className="site-footer__branding">
-          <Link
-            to="/"
-            className="site-footer__brand"
-            aria-label="فورفولد، صفحهٔ خانه"
-          >
+          <Link to="/" className="site-footer__brand" aria-label={labels.home}>
             <img
               src={`${import.meta.env.BASE_URL}favicon.svg`}
               alt=""
