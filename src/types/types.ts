@@ -7,6 +7,7 @@ export type Experience = {
 }
 
 export type Member = {
+  available: boolean
   slug: string
   name: string
   position: string
