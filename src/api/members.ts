@@ -1,3 +1,4 @@
+import type { Language } from '../i18n/language'
 import type { Experience, Member } from '../types/types'
 import { fetchJson } from './client'
 import { isRecord, keepValidData } from './validation'
@@ -24,7 +25,7 @@ function isMemberLinks(value: unknown): value is Member['links'] {
   )
 }
 
-function isMember(value: unknown): value is Member {
+export function isMember(value: unknown): value is Member {
   return (
     isRecord(value) &&
     typeof value.slug === 'string' &&
@@ -43,8 +44,9 @@ function isMember(value: unknown): value is Member {
   )
 }
 
-export async function getMembers(): Promise<Member[]> {
-  const rawMembers = await fetchJson(MEMBERS_FILE, { expectArray: true })
+export async function getMembers(language: Language): Promise<Member[]> {
+  const fileName = `${language}/${MEMBERS_FILE}`
+  const rawMembers = await fetchJson(fileName, { expectArray: true })
   const seenSlugs = new Set<string>()
 
   function isUniqueMember(value: unknown): value is Member {
@@ -56,5 +58,5 @@ export async function getMembers(): Promise<Member[]> {
     return true
   }
 
-  return keepValidData(rawMembers, isUniqueMember, MEMBERS_FILE)
+  return keepValidData(rawMembers, isUniqueMember, fileName)
 }

@@ -1,0 +1,189 @@
+[
+  {
+    "slug": "fatemeh",
+    "name": "Fatemeh Tayebi Salar",
+    "position": "Front-end developer",
+    "duty": "Projects and site deployment",
+    "about": "Computer engineering graduate focused on front-end development with React and TypeScript, with back-end experience in Node.js, Express and MongoDB.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Docker",
+      "GitHub Actions",
+      "Vercel"
+    ],
+    "experience": [
+      {
+        "title": "Advanced Front-End Engineering Bootcamp",
+        "company": "Hamrah-e Aval Academy",
+        "startDate": "2026-09",
+        "description": "Built and shipped an online store with Docker, GitHub Actions and Vercel."
+      },
+      {
+        "title": "B.Sc. in Computer Engineering",
+        "company": "University of Zanjan",
+        "startDate": "2017",
+        "endDate": "2022",
+        "description": "Completed a bachelor's degree in computer engineering."
+      }
+    ],
+    "links": {
+      "email": "fatemehtayebi98@gmail.com",
+      "github": "https://github.com/FatemehTayebiSalar",
+      "linkedin": "https://www.linkedin.com/in/fatemehtayebisalar/"
+    },
+    "photo": "/images/fatemeh.webp",
+    "resumeUrl": "/resumes/Fatemeh-TayebiSalar-Resume.pdf"
+  },
+  {
+    "slug": "rozhin",
+    "name": "Rozhin Hesadi",
+    "position": "Front-end developer",
+    "duty": "Home page and shared layout",
+    "about": "Computer engineering student interested in front-end development, software engineering and artificial intelligence. I enjoy problem-solving and working with others on software projects.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Responsive Design",
+      "Python",
+      "Java",
+      "Git"
+    ],
+    "experience": [
+      {
+        "title": "Advanced Front-End Engineering Bootcamp",
+        "company": "Hamrah-e Aval Academy",
+        "startDate": "2026-09",
+        "description": "Currently taking the advanced front-end development course."
+      },
+      {
+        "title": "B.Sc. in Computer Engineering",
+        "company": "Kharazmi University",
+        "startDate": "2025",
+        "description": "Currently studying computer engineering."
+      }
+    ],
+    "links": {
+      "email": "rojinh84@gmail.com",
+      "github": "https://github.com/rojinh84-lgtm",
+      "linkedin": "https://www.linkedin.com/in/rozhinhesadi-dev1385/"
+    },
+    "photo": "/images/rozhin.webp",
+    "resumeUrl": "/resumes/Rozhin-Hesadi-Resume.pdf"
+  },
+  {
+    "slug": "hamed",
+    "name": "Hamed Abbasi",
+    "position": "Front-end developer",
+    "duty": "Blog, search and Docker",
+    "about": "Junior front-end developer. I build responsive web apps with React, TypeScript and Tailwind CSS, with a focus on reusable components and maintainable code.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "React Router",
+      "React Query",
+      "Zustand",
+      "Axios",
+      "Vite",
+      "Tailwind CSS",
+      "Git"
+    ],
+    "experience": [
+      {
+        "title": "Advanced Front-End Engineering Bootcamp",
+        "company": "Hamrah-e Aval Academy",
+        "startDate": "2026-09",
+        "description": "Working on front-end projects in the academy's bootcamp."
+      },
+      {
+        "title": "Front-End Development Bootcamp",
+        "company": "Quera",
+        "startDate": "2026-05",
+        "endDate": "2026-08",
+        "description": "Completed a front-end development course focused on React."
+      },
+      {
+        "title": "M.Sc. in Software Engineering",
+        "company": "Islamic Azad University, Science and Research Branch",
+        "startDate": "2023",
+        "description": "Currently studying for a master's degree in software engineering."
+      },
+      {
+        "title": "B.Sc. in Computer Engineering",
+        "company": "Islamic Azad University, South Tehran Branch",
+        "startDate": "2019-01",
+        "endDate": "2023",
+        "description": "Completed a bachelor's degree in computer engineering."
+      }
+    ],
+    "links": {
+      "email": "abbassi1379.ha@gmail.com",
+      "github": "https://github.com/hamed-abbassi",
+      "linkedin": "https://www.linkedin.com/in/hamed-abbassi/"
+    },
+    "photo": "/images/hamed.webp",
+    "resumeUrl": "/resumes/Hamed-Abbasi-Resume.pdf"
+  },
+  {
+    "slug": "shayan",
+    "name": "Shayan Khoshniyat",
+    "position": "Front-end developer",
+    "duty": "Members page and resumes",
+    "about": "Computer engineering graduate focused on front-end development. I build personal and business websites and develop web apps with React and TypeScript.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Python",
+      "Git",
+      "REST APIs",
+      "WordPress"
+    ],
+    "experience": [
+      {
+        "title": "Advanced Front-End Engineering Bootcamp",
+        "company": "Hamrah-e Aval Academy",
+        "startDate": "2026-09",
+        "description": "Currently taking the advanced front-end development course."
+      },
+      {
+        "title": "Intern",
+        "company": "InfoTech",
+        "startDate": "2021",
+        "endDate": "2021",
+        "description": "Completed an internship at InfoTech."
+      },
+      {
+        "title": "Employee",
+        "company": "Arman Vision",
+        "startDate": "2019",
+        "endDate": "2022",
+        "description": "Worked at Arman Vision."
+      },
+      {
+        "title": "B.Sc. in Computer Engineering (Software)",
+        "company": "Islamic Azad University, South Tehran Branch",
+        "startDate": "2019-09",
+        "endDate": "2023-07",
+        "description": "Completed a bachelor's degree in computer engineering, software track."
+      }
+    ],
+    "links": {
+      "email": "shayan2001kh@gmail.com",
+      "github": "https://github.com/ShayanKhoshniyat",
+      "linkedin": "https://www.linkedin.com/in/shayan-khoshniyat-0b3945353/"
+    },
+    "photo": "/images/shayan.webp",
+    "resumeUrl": "/resumes/Shayan-Khoshniyat-Resume.pdf"
+  }
+]

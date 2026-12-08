@@ -56,7 +56,8 @@ export default function ProjectsPage() {
   const labels = translations[language]
   const numberFormat = new Intl.NumberFormat(locales[language])
   const state = useProjects()
-  const members = useMembers()
+  const membersState = useMembers()
+  const members = membersState.status === 'success' ? membersState.members : []
   const search = projectsRoute.useSearch()
   const navigate = projectsRoute.useNavigate()
   const statusRef = useRef<HTMLParagraphElement>(null)

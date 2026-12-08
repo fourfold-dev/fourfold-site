@@ -19,7 +19,7 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
   useEffect(() => {
     let active = true
 
-    getProjects().then(
+    getProjects('fa').then(
       (data) => {
         if (active) {
           setProjects(data.filter((project) => project.featured))

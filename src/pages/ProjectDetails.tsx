@@ -66,7 +66,8 @@ export default function ProjectDetails() {
   })
   const { id } = projectRoute.useParams()
   const state = useProjects()
-  const members = useMembers()
+  const membersState = useMembers()
+  const members = membersState.status === 'success' ? membersState.members : []
 
   if (state.status === 'loading' || state.status === 'error') {
     return (
@@ -126,13 +127,9 @@ export default function ProjectDetails() {
         </p>
         <h1 className="project-details-title">
           <span dir="auto">{project.title}</span>{' '}
-          <span className="project-details-subtitle" dir="auto">
-            {project.subtitle}
-          </span>
+          <span className="project-details-subtitle">{project.subtitle}</span>
         </h1>
-        <p className="project-details-description" dir="auto">
-          {project.description}
-        </p>
+        <p className="project-details-description">{project.description}</p>
         {hasLinks && (
           <ul className="project-details-links" aria-label={labels.links}>
             {project.liveUrl !== undefined && (
@@ -175,9 +172,7 @@ export default function ProjectDetails() {
               </span>
               {labels.problem}
             </h2>
-            <p className="project-details-problem" dir="auto">
-              {project.problem}
-            </p>
+            <p className="project-details-problem">{project.problem}</p>
           </section>
           <section aria-labelledby="project-solution">
             <h2 id="project-solution">
@@ -192,9 +187,7 @@ export default function ProjectDetails() {
               </span>
               {labels.solution}
             </h2>
-            <p className="project-details-solution" dir="auto">
-              {project.solution}
-            </p>
+            <p className="project-details-solution">{project.solution}</p>
           </section>
           <section aria-labelledby="project-learned">
             <h2 id="project-learned">
@@ -218,7 +211,7 @@ export default function ProjectDetails() {
                   >
                     {arrow.forward}
                   </span>
-                  <span dir="auto">{item}</span>
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>

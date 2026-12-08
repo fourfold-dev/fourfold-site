@@ -28,7 +28,7 @@ export function useSiteSearchItems() {
       if (active) setPending((count) => count - 1)
     }
 
-    void getMembers()
+    void getMembers('fa')
       .then(indexMembers)
       .then((items) => {
         if (active) setMembers(items)
@@ -36,7 +36,7 @@ export function useSiteSearchItems() {
       .catch(handleError)
       .finally(handleSettled)
 
-    void getProjects()
+    void getProjects('fa')
       .then(indexProjects)
       .then((items) => {
         if (active) setProjects(items)
@@ -44,7 +44,7 @@ export function useSiteSearchItems() {
       .catch(handleError)
       .finally(handleSettled)
 
-    void fetchPosts()
+    void fetchPosts('fa')
       .then(indexPosts)
       .then((items) => {
         if (active) setPosts(items)

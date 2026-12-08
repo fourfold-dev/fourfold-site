@@ -1,0 +1,288 @@
+[
+  {
+    "id": "team-site",
+    "title": "Fourfold",
+    "subtitle": "Our team website",
+    "description": "A shared site for our four team members, with resumes, projects and a blog, built from one data source and one design system.",
+    "problem": "Four people had to build a consistent site in a short time on one shared codebase, without breaking each other's work.",
+    "solution": "We split the work by site section, and all data is read through one shared layer. Every change goes through code review and a CI/CD pipeline that builds a preview for each pull request before it's merged.",
+    "learned": [
+      "Splitting work and file ownership in a team of four",
+      "Code review and writing small pull requests",
+      "Keeping filter state in the page URL",
+      "Accessible, right-to-left design"
+    ],
+    "tags": ["React", "TypeScript", "Router", "Docker", "CSS"],
+    "collaborators": ["fatemeh", "hamed", "rozhin", "shayan"],
+    "liveUrl": "https://fourfold-site.vercel.app/",
+    "repoUrl": "https://github.com/fourfold-dev/fourfold-site",
+    "kind": "Team project",
+    "date": "2026-12",
+    "featured": false
+  },
+  {
+    "id": "grocery-shop",
+    "title": "Big-O",
+    "subtitle": "An RTL store with automated releases",
+    "description": "A responsive Persian storefront built in the Hamrah-e Aval bootcamp, with URL-based state and data fetched from an API.",
+    "problem": "The store had to work well on every device, have shareable page links, and ship each new version without manual work.",
+    "solution": "Page state lives in the URL, and the site is packaged with a two-stage Docker build and Nginx. On every push to the main branch, the checks, the image build, the Vercel deploy and publishing the image to GHCR all run automatically.",
+    "learned": [
+      "Building a multi-architecture image for amd64 and arm64",
+      "A two-stage Docker build with Nginx",
+      "Fully automated releases with GitHub Actions",
+      "Reaching an accessibility score of 100 in Lighthouse"
+    ],
+    "tags": ["React", "TypeScript", "CSS", "Docker"],
+    "collaborators": ["fatemeh"],
+    "liveUrl": "https://big-o-shop.vercel.app/",
+    "repoUrl": "https://github.com/FatemehTayebiSalar/big-o-shop",
+    "kind": "Gang of Forty",
+    "date": "2026-11",
+    "featured": true
+  },
+  {
+    "id": "herman-shop",
+    "title": "Herman Shop",
+    "subtitle": "An RTL store with light and dark themes",
+    "description": "A Persian storefront with product categories, sorting by price, a persistent cart, and light and dark themes.",
+    "problem": "Users needed to search and compare products easily, without losing their cart when the page reloads.",
+    "solution": "Products were grouped into categories and sorting by price was added. The cart was made persistent with Zustand, routes were built with TanStack Router, and light and dark themes were added.",
+    "learned": [
+      "Designing product categories and sorting",
+      "Managing global state with Zustand",
+      "Routing with TanStack Router",
+      "Building light and dark themes"
+    ],
+    "tags": ["React", "TypeScript", "Router", "Docker"],
+    "collaborators": ["rozhin"],
+    "liveUrl": "https://deadlock-shop-u6g1.vercel.app/",
+    "repoUrl": "https://github.com/rojinh84-lgtm/deadlock-shop",
+    "kind": "Gang of Forty",
+    "date": "2026-11",
+    "featured": true
+  },
+  {
+    "id": "batshop",
+    "title": "Batshop",
+    "subtitle": "An RTL store connected to an API",
+    "description": "A Persian storefront that loads its data from a store API, packaged with Docker and Nginx.",
+    "problem": "The store had to read real data from an API and run the same way in every environment.",
+    "solution": "The store API was connected to the site, and the site was packaged with Docker and Nginx. Building and deploying were also automated with GitHub Actions.",
+    "learned": [
+      "Connecting to a REST API and managing data",
+      "Packaging a site with Docker and Nginx",
+      "Setting up a CI/CD pipeline with GitHub Actions"
+    ],
+    "tags": ["React", "TypeScript", "Docker"],
+    "collaborators": ["hamed"],
+    "liveUrl": "https://composition-shop.vercel.app/",
+    "repoUrl": "https://github.com/hamed-abbassi/composition-shop",
+    "kind": "Gang of Forty",
+    "date": "2026-11",
+    "featured": true
+  },
+  {
+    "id": "shayan-shop",
+    "title": "Shayan Shop",
+    "subtitle": "An RTL store with a persistent cart",
+    "description": "A Persian storefront with a persistent cart and checkout, built in the Hamrah-e Aval bootcamp.",
+    "problem": "The user's cart shouldn't be lost on reload or when the page is closed, and each new version had to ship without manual work.",
+    "solution": "Cart state is managed and persisted with Zustand, and routes are built with TanStack Router. Building and deploying to Vercel were also automated with GitHub Actions.",
+    "learned": [
+      "Managing global state with Zustand",
+      "Routing with TanStack Router",
+      "Automating builds and deploys with GitHub Actions"
+    ],
+    "tags": ["React", "TypeScript", "Router", "Docker"],
+    "collaborators": ["shayan"],
+    "liveUrl": "https://liskov-shop.vercel.app/",
+    "repoUrl": "https://github.com/ShayanKhoshniyat/liskov-shop",
+    "kind": "Gang of Forty",
+    "date": "2026-11",
+    "featured": true
+  },
+  {
+    "id": "socially",
+    "title": "Socially",
+    "subtitle": "A social media web app",
+    "description": "A team-built social media web app with posts, comments, search and notifications.",
+    "problem": "A social network has many connected features that a team has to build at the same time.",
+    "solution": "Posts, comments, search and notifications were built with React and TypeScript. Server data is managed with React Query, and global state with Zustand.",
+    "learned": [
+      "Teamwork with Git, with more than 30 pull requests",
+      "Managing server data with React Query",
+      "Managing global state with Zustand"
+    ],
+    "tags": ["React", "TypeScript", "Tailwind"],
+    "collaborators": ["hamed"],
+    "repoUrl": "https://github.com/bitaarabi29-design/Socially",
+    "kind": "Team project",
+    "date": ""
+  },
+  {
+    "id": "task-manager",
+    "title": "Task Manager",
+    "subtitle": "A task manager, a Quera team project",
+    "description": "A responsive Persian, right-to-left task manager with task editing, priorities and theme switching.",
+    "problem": "Users needed to prioritize and edit their tasks without losing anything when they close the page.",
+    "solution": "The right-to-left interface was built with JavaScript and Tailwind, tasks are saved in local storage, and priorities and theme switching were added.",
+    "learned": [
+      "Building a responsive right-to-left interface",
+      "Saving data in local storage",
+      "Building theme switching"
+    ],
+    "tags": ["JavaScript", "Tailwind"],
+    "collaborators": ["hamed"],
+    "repoUrl": "https://github.com/hamed-abbassi/task-manager",
+    "kind": "Team project",
+    "date": ""
+  },
+  {
+    "id": "think-board",
+    "title": "Think Board",
+    "subtitle": "A notes app",
+    "description": "A responsive notes app that creates, reads, updates and deletes notes through an API.",
+    "problem": "Notes are stored on a server, so the interface also has to show loading and error states correctly.",
+    "solution": "CRUD operations were connected to the API with Axios, loading and error states were handled, and the data layer was separated from the components.",
+    "learned": [
+      "Working with an API and CRUD operations",
+      "Handling loading and error states",
+      "Separating the data layer from the UI"
+    ],
+    "tags": ["React", "Tailwind"],
+    "collaborators": ["hamed"],
+    "repoUrl": "https://github.com/hamed-abbassi/think-board",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "karagarage",
+    "title": "Karagarage",
+    "subtitle": "A business website",
+    "description": "Design and development of the Karagarage business website with WordPress.",
+    "problem": "The business needed an introduction website whose content was easy to manage.",
+    "solution": "The website was designed and built with WordPress, so its content can be updated without programming.",
+    "learned": [
+      "Designing and launching a website with WordPress",
+      "Working on a real project for a business"
+    ],
+    "tags": ["WordPress"],
+    "collaborators": ["shayan"],
+    "liveUrl": "https://www.karagarage.ir/",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "shayan-portfolio",
+    "title": "Portfolio",
+    "subtitle": "Shayan's personal website",
+    "description": "A personal website to present his work, built with HTML and CSS.",
+    "problem": "A simple page was needed to present skills and work.",
+    "solution": "The personal website was built with HTML and CSS, without a framework.",
+    "learned": ["Structuring a page with HTML", "Styling a page with CSS"],
+    "tags": ["CSS"],
+    "collaborators": ["shayan"],
+    "repoUrl": "https://github.com/ShayanKhoshniyat/personal-portfolio-website",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "persian-task-board",
+    "title": "Persian Task Board",
+    "subtitle": "A Trello-style task board",
+    "description": "A Persian web app for organizing tasks on a Trello-like board.",
+    "problem": "Persian-speaking users needed a simple tool to see their tasks and move them between columns.",
+    "solution": "A Persian task board was built with HTML, CSS and JavaScript that organizes tasks into separate columns.",
+    "learned": [
+      "Working with the DOM and events in JavaScript",
+      "Building a Persian interface"
+    ],
+    "tags": ["CSS", "JavaScript"],
+    "collaborators": ["shayan"],
+    "repoUrl": "https://github.com/ShayanKhoshniyat/persian-task-board",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "psychology-platform",
+    "title": "Psychology Services Platform",
+    "subtitle": "A psychology services platform",
+    "description": "A platform that connects psychologists and clients, with authentication, session booking and role-based access.",
+    "problem": "Psychologists and clients need to book sessions, and each user should only reach the parts their role allows.",
+    "solution": "The backend was built with Node.js, Express and MongoDB, and the APIs were documented with Swagger. The React front end connects to these APIs with reusable components.",
+    "learned": [
+      "Designing and documenting a REST API with Swagger",
+      "Authentication and role-based access",
+      "Connecting a React interface to an API"
+    ],
+    "tags": ["React", "Node.js"],
+    "collaborators": ["fatemeh"],
+    "repoUrl": "https://github.com/FatemehTayebiSalar/psychology-platform-frontend",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "fatemeh-portfolio",
+    "title": "Portfolio",
+    "subtitle": "Fatemeh's personal website",
+    "description": "A personal website with a Flask backend and an HTML, CSS and JavaScript front end.",
+    "problem": "A personal website was needed with both pages and server-side logic.",
+    "solution": "The backend was written with Flask, and the interface was built with HTML, CSS and JavaScript.",
+    "learned": [
+      "Building a simple backend with Flask",
+      "Connecting the interface to the server"
+    ],
+    "tags": ["Python", "CSS", "JavaScript"],
+    "collaborators": ["fatemeh"],
+    "repoUrl": "https://github.com/FatemehTayebiSalar/portfolio-website",
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "smartchef",
+    "title": "SmartChef",
+    "subtitle": "A meal planning app",
+    "description": "A desktop app for meal planning, user management, recipes, ingredients and shopping lists.",
+    "problem": "A lot of information, such as recipes, ingredients and shopping lists, had to be managed in one app and stored in a database.",
+    "solution": "The app was built with Java and Swing, and database access was separated from the rest of the app with the DAO pattern.",
+    "learned": [
+      "Object-oriented programming in Java",
+      "Building a desktop interface with Swing",
+      "Separating data access with the DAO pattern"
+    ],
+    "tags": ["Java"],
+    "collaborators": ["rozhin"],
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "minishop",
+    "title": "MiniShop",
+    "subtitle": "A sample online store",
+    "description": "A sample online store with product pages, a shopping cart and an About Us page.",
+    "problem": "A store needs at least product pages, a cart and an introduction page.",
+    "solution": "The store pages were designed and built with HTML and CSS.",
+    "learned": ["Designing store pages with HTML and CSS"],
+    "tags": ["CSS"],
+    "collaborators": ["rozhin"],
+    "kind": "Personal project",
+    "date": ""
+  },
+  {
+    "id": "hotel-reservation",
+    "title": "Hotel Reservation System",
+    "subtitle": "A hotel reservation system",
+    "description": "A command-line hotel reservation system with user sign-up and login, room and booking management, and user ratings.",
+    "problem": "User, room and booking data had to be stored and managed without a database.",
+    "solution": "The system was written in Python, and the data is stored in text files.",
+    "learned": [
+      "Structuring a command-line program in Python",
+      "Storing data in text files"
+    ],
+    "tags": ["Python"],
+    "collaborators": ["rozhin"],
+    "kind": "Personal project",
+    "date": ""
+  }
+]
