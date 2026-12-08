@@ -3,6 +3,7 @@ import type { Project } from '../types/types'
 import {
   filterProjects,
   getProjectById,
+  getProjectsByMember,
   getUsedMemberSlugs,
   getUsedTags,
   parseProjectDate,
@@ -104,6 +105,16 @@ describe('getProjectById', () => {
 
   it('returns undefined for an unknown id', () => {
     expect(getProjectById(projects, 'missing')).toBeUndefined()
+  })
+})
+
+describe('getProjectsByMember', () => {
+  it('returns the projects of the given member', () => {
+    expect(getProjectsByMember(projects, 'hamed')).toEqual([shop, api])
+  })
+
+  it('returns an empty list for a member with no projects', () => {
+    expect(getProjectsByMember(projects, 'shayan')).toEqual([])
   })
 })
 
