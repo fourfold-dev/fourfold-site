@@ -71,6 +71,7 @@ export default function TeamPage() {
             onChange={(event) =>
               void navigate({
                 search: event.currentTarget.checked ? { available: true } : {},
+                resetScroll: false,
               })
             }
           />
