@@ -42,11 +42,9 @@ export default function MemberCard({ member }: { member: Member }) {
         <h2>{firstName}</h2>
         <p className="member-card__position">{member.position}</p>
       </div>
-      {member.available && (
-        <div>
-          <MemberAvailability available={member.available} />
-        </div>
-      )}
+      <div>
+        <MemberAvailability available={member.available} />
+      </div>
       <ul className="member-card__skills" aria-label={labels.skills}>
         {member.skills.slice(0, 4).map((skill) => (
           <li key={skill}>

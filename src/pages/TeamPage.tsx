@@ -71,6 +71,7 @@ export default function TeamPage() {
             onChange={(event) =>
               void navigate({
                 search: event.currentTarget.checked ? { available: true } : {},
+                resetScroll: false,
               })
             }
           />
@@ -89,7 +90,7 @@ export default function TeamPage() {
       ) : visibleMembers.length === 0 ? (
         <p role="status">{labels.noAvailable}</p>
       ) : (
-        <ul className="team-page__members">
+        <ul className="team-page__members" data-filtered={available === true}>
           {visibleMembers.map((member) => (
             <li key={member.slug}>
               <MemberCard member={member} />
