@@ -170,9 +170,9 @@
 }
 
 .home-projects__window::before {
+  justify-self: right;
   inline-size: 0.375rem;
   block-size: 0.375rem;
-  margin-inline-end: 1.25rem;
   border-radius: 50%;
   background-color: currentColor;
   box-shadow:
