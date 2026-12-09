@@ -1,4 +1,3 @@
-/* One row: the label keeps its column, only the chips wrap */
 .filter-chips {
   display: flex;
   align-items: baseline;
@@ -7,12 +6,11 @@
 
 .filter-chips-label {
   flex: none;
-  min-inline-size: 4.5rem; /* TODO: theme variable */
+  min-inline-size: 4.5rem;
   color: var(--color-text-muted);
-  font-size: 0.875rem; /* TODO: theme variable */
+  font-size: 0.875rem;
 }
 
-/* The chips: they take the rest of the row and wrap under each other */
 .filter-chips-options {
   display: flex;
   flex: 1;
@@ -26,15 +24,15 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 44px; /* TODO: theme variable */
+  min-height: 44px;
   padding-block: 0;
-  padding-inline: 0.875rem; /* TODO: theme variable */
+  padding-inline: 0.875rem;
   border: 1px solid var(--color-border);
-  border-radius: 999px; /* TODO: theme variable */
+  border-radius: 999px;
   background-color: transparent;
   color: var(--color-text-muted);
   font: inherit;
-  font-size: 0.875rem; /* TODO: theme variable */
+  font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
   transition:
@@ -48,26 +46,22 @@
   color: var(--color-text);
 }
 
-/* Selected chip: filled with the text color */
 .filter-chips-chip[aria-pressed='true'] {
   border-color: var(--color-text);
   background-color: var(--color-text);
   color: var(--color-background);
 }
 
-/* Member dot: a small circle in the member's color */
 .filter-chips-dot {
   --chip-dot: var(--color-accent);
 
   flex: none;
-  inline-size: 0.5rem; /* TODO: theme variable */
-  block-size: 0.5rem; /* TODO: theme variable */
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
   border-radius: 50%;
   background-color: var(--chip-dot);
 }
 
-/* TODO: move this member color mapping to the theme,
-   so it lives in one place instead of seven */
 .filter-chips-dot[data-member='rozhin'] {
   --chip-dot: var(--color-accent-violet);
 }
@@ -91,14 +85,10 @@
   }
 }
 
-/* Phones: one scrolling row instead of many wrapped lines */
 @media (max-width: 40rem) {
   .filter-chips-options {
     flex-wrap: nowrap;
     overflow-x: auto;
-    /* Room for the focus outline (2px + 3px offset), which overflow would cut off.
-       The negative margin cancels the padding, so the chips stay in line
-       with the search box. */
     padding: var(--space-2);
     margin: calc(var(--space-2) * -1);
   }

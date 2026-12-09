@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getReadingMinutes } from './posts'
 
-// Makes a text with the given number of words
 function makeWords(count: number): string {
   return Array(count).fill('word').join(' ')
 }

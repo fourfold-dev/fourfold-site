@@ -102,9 +102,6 @@ export default function ProjectsPage() {
         tag: undefined,
       }),
     })
-    // The clear button disappears after this click, so keyboard focus would
-    // fall back to the start of the page. Move it to the status message instead:
-    // the user keeps their place and hears the new count.
     statusRef.current?.focus()
   }
 

@@ -7,7 +7,6 @@ import {
   validateTeamSearch,
 } from './members'
 
-// Fills every required field, so each fake member only shows what matters
 function makeMember(fields: Partial<Member>): Member {
   return {
     slug: 'member',
