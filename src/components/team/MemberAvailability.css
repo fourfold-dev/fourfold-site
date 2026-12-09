@@ -1,14 +1,17 @@
 .member-availability {
-  display: inline-flex;
-  align-items: baseline;
+  display: inline-grid;
+  grid-template-columns: 0.5rem auto;
+  align-items: center;
+  flex: none;
   gap: var(--space-2);
-  max-inline-size: 100%;
+  inline-size: max-content;
   padding: 0.25rem 0.625rem;
   border: 1px solid currentColor;
   border-radius: 999px;
   color: var(--color-text-muted);
   font-size: 0.875rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .member-availability[data-available='true'] {
@@ -16,9 +19,16 @@
 }
 
 .member-availability::before {
-  flex: 0 0 0.5rem;
   block-size: 0.5rem;
   border-radius: 50%;
   background: currentColor;
   content: '';
+}
+
+@media (min-width: 62rem) and (max-width: 70rem) {
+  .member-card .member-availability {
+    gap: 0.25rem;
+    padding-inline: var(--space-2);
+    font-size: 0.75rem;
+  }
 }
