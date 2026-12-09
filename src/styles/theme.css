@@ -32,7 +32,8 @@
 
 :root {
   color-scheme: dark;
-  --font-body: Vazirmatn, system-ui, sans-serif;
+  --font-persian: Vazirmatn, system-ui, sans-serif;
+  --font-body: var(--font-persian);
   --font-mono: ui-monospace, monospace;
   --space-2: 0.5rem;
   --space-4: 1rem;

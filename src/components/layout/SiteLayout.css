@@ -39,6 +39,7 @@
 .site-footer {
   border-top-width: 1px;
   border-top-style: solid;
+  font-family: var(--font-persian);
 }
 
 .site-footer__inner {
