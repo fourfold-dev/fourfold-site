@@ -10,7 +10,7 @@ import type { Member, Post } from '../types/types'
 import './BlogIndex.css'
 
 const fa = {
-  eyebrow: 'وبلاگ · نوشته‌های تیم',
+  eyebrow: 'وبلاگ',
   titleStart: 'یادداشت‌هایی',
   titleEmphasis: 'از مسیر ساخت',
   loading: 'در حال بارگذاری نوشته‌ها…',
@@ -24,7 +24,7 @@ const fa = {
 }
 
 const en: typeof fa = {
-  eyebrow: 'Blog · Team writing',
+  eyebrow: 'Blog',
   titleStart: 'Notes',
   titleEmphasis: 'from the making',
   loading: 'Loading posts…',
@@ -82,9 +82,6 @@ export default function BlogPage() {
   const { language } = useLanguage()
   const labels = translations[language]
   const arrow = arrows[language]
-  const sectionNumber = new Intl.NumberFormat(locales[language], {
-    minimumIntegerDigits: 2,
-  })
   const membersState = useMembers()
   const members = membersState.status === 'success' ? membersState.members : []
   const state = usePosts()
@@ -95,9 +92,7 @@ export default function BlogPage() {
   return (
     <main className="site-container blog-index" aria-labelledby="blog-title">
       <header className="blog-index__heading">
-        <p>
-          {sectionNumber.format(4)} · {labels.eyebrow}
-        </p>
+        <p>{labels.eyebrow}</p>
         <h1 id="blog-title">
           {labels.titleStart} <span>{labels.titleEmphasis}</span>
         </h1>
