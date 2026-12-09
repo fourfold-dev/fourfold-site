@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Member } from '../types/types'
 import {
+  getFirstName,
   getMemberBySlug,
   getVisibleMembers,
   validateTeamSearch,
@@ -67,5 +68,23 @@ describe('getVisibleMembers', () => {
 
   it('returns no results when no members are available', () => {
     expect(getVisibleMembers([unavailable], true)).toEqual([])
+  })
+})
+
+describe('getFirstName', () => {
+  it('returns the first word of a Persian name', () => {
+    expect(getFirstName('فاطمه طیبی سالار')).toBe('فاطمه')
+  })
+
+  it('returns the first word of an English name', () => {
+    expect(getFirstName('Fatemeh Tayebi Salar')).toBe('Fatemeh')
+  })
+
+  it('keeps a half-space in the last name out of the first name', () => {
+    expect(getFirstName('شایان خوش‌نیت')).toBe('شایان')
+  })
+
+  it('returns a single-word name as it is', () => {
+    expect(getFirstName('Hamed')).toBe('Hamed')
   })
 })
