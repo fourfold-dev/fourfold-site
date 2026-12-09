@@ -78,8 +78,6 @@ jobs:
           url=$(vercel deploy --prebuilt $PROD_FLAG --token=$VERCEL_TOKEN)
           echo "### $TARGET: $url" >> "$GITHUB_STEP_SUMMARY"
 
-  # Builds the image on every pull request and push, so a broken Dockerfile
-  # fails CI before anything is published.
   docker:
     runs-on: ubuntu-latest
     steps:
@@ -91,8 +89,6 @@ jobs:
 
   publish:
     needs: [check, docker]
-    # Only a push to main publishes an image. Pull requests stop at the
-    # docker job above, so nothing unreviewed ends up in the registry.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -113,8 +109,6 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # QEMU lets this x86 runner build the arm64 image too (for example for
-      # Apple Silicon Macs), without a separate arm64 machine.
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
 

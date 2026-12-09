@@ -7,6 +7,10 @@ export function getMemberBySlug(
   return members.find((member) => member.slug === slug)
 }
 
+export function getFirstName(name: string): string {
+  return name.split(' ')[0]
+}
+
 export function validateTeamSearch(search: Record<string, unknown>): {
   available?: boolean
 } {

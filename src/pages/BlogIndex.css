@@ -1,10 +1,10 @@
 .blog-index {
-  padding-block: clamp(3rem, 8vw, 6rem) clamp(4rem, 10vw, 8.75rem);
+  padding-block: clamp(2.5rem, 8vw, 6rem) clamp(4rem, 10vw, 8rem);
   overflow-wrap: anywhere;
 }
 
 .blog-index__heading {
-  margin-block-end: clamp(2.5rem, 6vw, 4.5rem);
+  margin-block-end: clamp(2.5rem, 6vw, 5rem);
 }
 
 .blog-index__heading p,
@@ -15,14 +15,15 @@
 }
 
 .blog-index__heading p {
-  margin: 0 0 1.25rem;
+  margin: 0 0 var(--space-4);
+  font-size: 0.875rem;
 }
 
 .blog-index__heading h1 {
   margin: 0;
-  font-size: clamp(2.75rem, 8vw, 7rem);
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.25;
 }
 
 .blog-index__heading h1 span {

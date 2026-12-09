@@ -16,7 +16,9 @@ import type { Tag } from '../types/types'
 import './ProjectsPage.css'
 
 const fa = {
-  title: 'پروژه‌ها',
+  eyebrow: 'پروژه‌ها',
+  titleStart: 'هر آنچه',
+  titleEmphasis: 'منتشر کردیم.',
   loading: 'در حال بارگذاری پروژه‌ها…',
   error: 'دریافت اطلاعات پروژه‌ها ممکن نشد.',
   empty: 'هنوز پروژه‌ای ثبت نشده.',
@@ -32,7 +34,9 @@ const fa = {
 }
 
 const en: typeof fa = {
-  title: 'Projects',
+  eyebrow: 'Projects',
+  titleStart: 'Everything',
+  titleEmphasis: "we've shipped.",
   loading: 'Loading projects…',
   error: 'Could not load the projects.',
   empty: 'No projects yet.',
@@ -98,9 +102,6 @@ export default function ProjectsPage() {
         tag: undefined,
       }),
     })
-    // The clear button disappears after this click, so keyboard focus would
-    // fall back to the start of the page. Move it to the status message instead:
-    // the user keeps their place and hears the new count.
     statusRef.current?.focus()
   }
 
@@ -169,8 +170,16 @@ export default function ProjectsPage() {
   }
 
   return (
-    <main className="site-container projects-page">
-      <h1>{labels.title}</h1>
+    <main
+      className="site-container projects-page"
+      aria-labelledby="projects-title"
+    >
+      <header className="projects-heading">
+        <p>{labels.eyebrow}</p>
+        <h1 id="projects-title">
+          {labels.titleStart} <span>{labels.titleEmphasis}</span>
+        </h1>
+      </header>
       <div className="projects-filters" role="search">
         <ProjectsSearch
           value={search.q ?? ''}

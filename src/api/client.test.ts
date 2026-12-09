@@ -1,13 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fetchJson } from './client'
 
-// fetchJson caches each file name, so every test uses its own file name.
-
 afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-// Replaces the real fetch with a fake one that returns the given responses
 function fakeFetch(...responses: Response[]) {
   const fetchMock = vi.fn()
   for (const response of responses) {

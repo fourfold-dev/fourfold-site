@@ -1,13 +1,29 @@
 .projects-page {
-  padding-block: 6rem 8.75rem; /* TODO: theme variable */
+  padding-block: clamp(2.5rem, 8vw, 6rem) clamp(4rem, 10vw, 8rem);
 }
 
-.projects-page > h1 {
+.projects-heading {
+  margin-block-end: clamp(2.5rem, 6vw, 5rem);
+}
+
+.projects-heading p {
   margin: 0;
-  margin-block-end: calc(var(--space-6) + var(--space-8));
-  font-size: clamp(1.75rem, 4vw, 3.5rem); /* TODO: theme variable */
+  margin-block-end: var(--space-4);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.projects-heading h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
   font-weight: 800;
   line-height: 1.25;
+}
+
+.projects-heading h1 span {
+  display: block;
+  color: var(--color-text-muted);
+  font-weight: 500;
 }
 
 .projects-filters {
@@ -18,7 +34,6 @@
   border-block-end: 1px solid var(--color-border);
 }
 
-/* Results bar: count on one side, clear button on the other */
 .projects-results-bar {
   display: flex;
   flex-wrap: wrap;
@@ -30,7 +45,7 @@
 
 .projects-count {
   margin: 0;
-  font-size: 1.625rem; /* TODO: theme variable */
+  font-size: 1.625rem;
   font-weight: 600;
 }
 
@@ -38,11 +53,11 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 44px; /* TODO: theme variable */
+  min-height: 44px;
   padding-block: 0;
   padding-inline: var(--space-4);
   border: 1px solid var(--color-border);
-  border-radius: 999px; /* TODO: theme variable */
+  border-radius: 999px;
   background-color: transparent;
   color: var(--color-text);
   font: inherit;

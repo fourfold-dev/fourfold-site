@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { arrows, useLanguage, type Language } from '../../i18n/language'
+import { getFirstName } from '../../lib/members'
 import type { Member } from '../../types/types'
 import Chip from '../ui/Chip'
 import MemberAvailability from './MemberAvailability'
@@ -23,17 +24,22 @@ export default function MemberCard({ member }: { member: Member }) {
   const { language } = useLanguage()
   const labels = translations[language]
   const arrow = arrows[language]
+  const firstName = getFirstName(member.name)
 
   return (
     <article className="member-card" data-member={member.slug}>
       <div className="member-card__frame">
         <div className="member-card__portrait">
-          <img className="member-card__photo" src={member.photo} alt="" />
+          <img
+            className="member-card__photo"
+            src={member.photo}
+            alt={member.name}
+          />
         </div>
       </div>
       <div className="member-card__identity">
         <p className="member-card__duty">{member.duty}</p>
-        <h2>{member.name}</h2>
+        <h2>{firstName}</h2>
         <p className="member-card__position">{member.position}</p>
       </div>
       {member.available && (

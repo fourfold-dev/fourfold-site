@@ -11,7 +11,6 @@ import { isMember } from './members'
 import { isPost } from './posts'
 import { isProject } from './projects'
 
-// Reads the real data files, so a mistake in the JSON fails the tests
 const projects: unknown[] = JSON.parse(projectsText)
 const members: { slug: string }[] = JSON.parse(membersText)
 const posts: Post[] = JSON.parse(postsText)

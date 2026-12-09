@@ -10,7 +10,6 @@ import {
   validateProjectsSearch,
 } from './projects'
 
-// Fills every required field, so each fake project only shows what matters
 function makeProject(fields: Partial<Project>): Project {
   return {
     id: 'project',
