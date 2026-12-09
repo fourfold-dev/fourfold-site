@@ -21,8 +21,18 @@
   --project-ink: var(--color-accent-cyan-ink);
 }
 
-.project-card:hover {
+.project-card .ui-card {
+  transition: border-color 0.35s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
   transform: translateY(calc(var(--space-2) / -2));
+}
+
+.project-card:hover .ui-card,
+.project-card:focus-within .ui-card {
+  border-color: var(--project-ink);
 }
 
 .project-card:focus-within {
@@ -113,11 +123,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card {
+  .project-card,
+  .project-card .ui-card {
     transition: none;
   }
 
-  .project-card:hover {
+  .project-card:hover,
+  .project-card:focus-within {
     transform: none;
   }
 }
