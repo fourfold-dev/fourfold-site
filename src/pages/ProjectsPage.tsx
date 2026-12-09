@@ -197,6 +197,7 @@ export default function ProjectsPage() {
               options={getUsedTags(state.projects).map((tag) => ({
                 value: tag,
                 label: tag,
+                sharedLabel: true,
               }))}
               selected={search.tag}
               onSelect={handleTagSelect}

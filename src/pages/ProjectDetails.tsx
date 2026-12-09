@@ -108,7 +108,7 @@ export default function ProjectDetails() {
           </li>
           <li aria-hidden="true">{arrow.separator}</li>
           <li aria-current="page">
-            <span dir="auto">{project.title}</span>
+            <bdi className="shared-text">{project.title}</bdi>
           </li>
         </ol>
       </nav>
@@ -126,7 +126,7 @@ export default function ProjectDetails() {
           )}
         </p>
         <h1 className="project-details-title">
-          <span dir="auto">{project.title}</span>{' '}
+          <bdi className="shared-text">{project.title}</bdi>{' '}
           <span className="project-details-subtitle">{project.subtitle}</span>
         </h1>
         <p className="project-details-description">{project.description}</p>

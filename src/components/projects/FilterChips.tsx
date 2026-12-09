@@ -5,6 +5,7 @@ type FilterOption<T extends string> = {
   value: T
   label: string
   member?: string
+  sharedLabel?: boolean
 }
 
 type FilterChipsProps<T extends string> = {
@@ -58,7 +59,9 @@ export default function FilterChips<T extends string>({
                 aria-hidden="true"
               />
             )}
-            <span dir="auto">{option.label}</span>
+            <bdi className={option.sharedLabel ? 'shared-text' : undefined}>
+              {option.label}
+            </bdi>
           </button>
         ))}
       </div>

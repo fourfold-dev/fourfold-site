@@ -22,14 +22,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/assets/fonts/JetBrainsMono.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
 :root {
   color-scheme: dark;
   --font-persian: Vazirmatn, system-ui, sans-serif;
@@ -70,11 +62,26 @@
 :root[lang='en'] {
   --font-body: Geist, Vazirmatn, system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque', var(--font-body);
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-:root[lang='en'] :where(h1, h2, h3, h4, h5, h6, .site-header__brand) {
+:root[lang='en'] :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-display);
+}
+
+:where(
+  .shared-text,
+  .site-header__brand,
+  .home-projects__tags,
+  .home-projects__window > bdi,
+  .project-card-preview,
+  .project-card-tags,
+  .project-details-preview,
+  .project-details-tools,
+  .member-card__skills,
+  .member-resume__skills,
+  .member-resume__project-tags
+) {
+  font-family: var(--font-persian);
 }
 
 :root[data-theme='light'] {

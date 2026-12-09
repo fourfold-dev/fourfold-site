@@ -81,7 +81,7 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
                       <h3>
                         {liveUrl ? (
                           <a className="home-projects__link" href={liveUrl}>
-                            <bdi>{title}</bdi>
+                            <bdi className="shared-text">{title}</bdi>
                           </a>
                         ) : (
                           <Link
@@ -89,7 +89,7 @@ export default function FeaturedProjects({ members }: { members: Member[] }) {
                             to="/projects/$id"
                             params={{ id }}
                           >
-                            <bdi>{title}</bdi>
+                            <bdi className="shared-text">{title}</bdi>
                           </Link>
                         )}
                       </h3>

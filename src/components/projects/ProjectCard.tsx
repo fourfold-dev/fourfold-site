@@ -72,7 +72,7 @@ export default function ProjectCard({
               to="/projects/$id"
               params={{ id: project.id }}
             >
-              <span dir="auto">{project.title}</span>
+              <bdi className="shared-text">{project.title}</bdi>
               {' — '}
               {project.subtitle}
             </Link>
