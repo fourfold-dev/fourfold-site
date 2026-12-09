@@ -89,7 +89,7 @@ export default function TeamPage() {
       ) : visibleMembers.length === 0 ? (
         <p role="status">{labels.noAvailable}</p>
       ) : (
-        <ul className="team-page__members">
+        <ul className="team-page__members" data-filtered={available === true}>
           {visibleMembers.map((member) => (
             <li key={member.slug}>
               <MemberCard member={member} />

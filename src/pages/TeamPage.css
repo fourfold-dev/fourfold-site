@@ -37,7 +37,7 @@
 .team-page__filter {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   min-block-size: 44px;
   margin-block-end: var(--space-4);
   cursor: pointer;
@@ -52,12 +52,29 @@
 }
 
 .team-page__members {
+  --member-columns: 4;
+
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--member-columns), minmax(0, 1fr));
   gap: var(--space-8);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.team-page__members[data-filtered='true'] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.team-page__members[data-filtered='true'] > li {
+  flex: 0 0
+    calc(
+      (100% - (var(--member-columns) - 1) * var(--space-8)) /
+        var(--member-columns)
+    );
+  min-inline-size: 0;
 }
 
 .team-page__error p {
@@ -66,7 +83,7 @@
 
 @media (max-width: 62rem) {
   .team-page__members {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --member-columns: 2;
   }
 }
 
@@ -78,6 +95,6 @@
 
 @media (max-width: 34rem) {
   .team-page__members {
-    grid-template-columns: minmax(0, 1fr);
+    --member-columns: 1;
   }
 }
