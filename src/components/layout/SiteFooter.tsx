@@ -13,7 +13,7 @@ const fa = {
 const en: typeof fa = {
   social: 'Social',
   github: 'GitHub',
-  linkedin: 'LinkedIn on member profiles',
+  linkedin: 'LinkedIn per member',
   sitePages: 'Site pages',
   home: 'Fourfold, home page',
 }
@@ -30,7 +30,9 @@ export default function SiteFooter() {
         <div className="site-footer__social">
           <p className="site-footer__label">{labels.social}</p>
           <a href="https://github.com/fourfold-dev">{labels.github}</a>
-          <Link to="/team">{labels.linkedin}</Link>
+          <Link to="/team" className="site-footer__linkedin">
+            {labels.linkedin}
+          </Link>
         </div>
 
         <nav className="site-footer__nav" aria-labelledby="footer-navigation">

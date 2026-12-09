@@ -95,7 +95,7 @@ export default function MemberProjects({ slug }: { slug: string }) {
                     </p>
                     <h3 id={`resume-project-${project.id}`}>
                       <bdi>
-                        {project.title}
+                        <span className="shared-text">{project.title}</span>
                         {project.subtitle && ` — ${project.subtitle}`}
                       </bdi>
                     </h3>

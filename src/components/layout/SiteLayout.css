@@ -39,6 +39,7 @@
 .site-footer {
   border-top-width: 1px;
   border-top-style: solid;
+  font-family: var(--font-persian);
 }
 
 .site-footer__inner {
@@ -86,6 +87,10 @@
 .site-footer__nav a,
 .site-footer__social a {
   color: var(--color-text);
+}
+
+.site-footer__linkedin:lang(en) {
+  white-space: nowrap;
 }
 
 .site-footer a:hover {
