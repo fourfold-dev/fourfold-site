@@ -1,17 +1,21 @@
-# AI usage
+# AI Usage
 
-Fourfold used Codex as a coding and writing assistant during development.
-The entries below describe assistance documented in Shayan's project work.
+We used AI coding assistants as part of our workflow on this project, the same way we use other developer tools.
 
-| Area                         | How AI assisted                                                                                                                                | Review and verification                                                                                                                                                                                                                                                                                                                                                                      |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Shared types and member data | Helped structure the TypeScript contracts and trace a retry bug where an HTTP `200` response containing an object stayed in the request cache. | The retry issue came from teammate review. The fix moved the array check into the cached request so a rejected response can be retried. See [#7](https://github.com/fourfold-dev/fourfold-site/pull/7), [#11](https://github.com/fourfold-dev/fourfold-site/pull/11), and [#12](https://github.com/fourfold-dev/fourfold-site/pull/12).                                                      |
-| Members and résumés          | Assisted with implementation and iteration on member cards, résumé sections, downloadable PDFs, print styles, and copy-to-clipboard messages.  | The changes entered through separate PRs reviewed by the team. See [#17](https://github.com/fourfold-dev/fourfold-site/pull/17), [#22](https://github.com/fourfold-dev/fourfold-site/pull/22), [#24](https://github.com/fourfold-dev/fourfold-site/pull/24), [#38](https://github.com/fourfold-dev/fourfold-site/pull/38), and [#61](https://github.com/fourfold-dev/fourfold-site/pull/61). |
-| Collaboration availability   | Assisted with the badge and résumé status, plus later adjustments to the team filter layout and scroll behavior.                               | The work used the shared boolean from [#53](https://github.com/fourfold-dev/fourfold-site/pull/53). The automated suite passed after the filter adjustments. See [#58](https://github.com/fourfold-dev/fourfold-site/pull/58) and [#63](https://github.com/fourfold-dev/fourfold-site/pull/63).                                                                                              |
-| Writing and handoff          | Helped draft Shayan's development posts, PR descriptions, review comments, and the final handoff documentation.                                | PR links and implementation details in the delivery documents were checked against the repository history. See [#26](https://github.com/fourfold-dev/fourfold-site/pull/26) for the integration of Shayan's posts.                                                                                                                                                                           |
+## Tools
 
-## Team disclosures pending
+- **Fatemeh:** Claude
+- **Rozhin, Hamed and Shayan:** Codex
 
-Before final submission, collect the AI-use notes from Rozhin, Fatemeh, and Hamed
-and add their confirmed entries here. Each entry should name the tool, explain
-where and how it was used, and describe the validation that happened.
+Each of us used the assistant in two ways:
+
+- As a coding agent that wrote code from our step-by-step instructions.
+- As a chat for explaining concepts and reviewing our plans before we built them.
+
+## How we worked
+
+- We planned the site ourselves: the split of work, the data structure, the folder rules, and the design decisions on each page.
+- The assistants wrote code from our instructions, one small step at a time. Each of us decided what to build and how, and chose between the options when there was more than one way.
+- Every change went through a pull request and was reviewed by a teammate before it was merged. `main` can't be merged without an approval and a passing CI check.
+- CI runs formatting, lint, type checking, tests and the build on every pull request, for all code, whoever or whatever wrote it.
+- The assistants never committed or pushed. Each of us made our own commits.
