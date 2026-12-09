@@ -193,36 +193,44 @@
   list-style: none;
 }
 
-.home-contact__links a {
+.home-contact__links button {
   --contact-accent: var(--color-accent-ink);
 
   display: flex;
   align-items: center;
   justify-content: center;
+  inline-size: 100%;
   min-block-size: 44px;
   padding-inline: var(--space-2);
   border: 1px solid var(--color-control-border);
   border-radius: 0.75rem;
+  background-color: transparent;
   color: var(--color-text);
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
 }
 
-.home-contact__links a[data-member='rozhin'] {
+.home-contact__links button[data-member='rozhin'] {
   --contact-accent: var(--color-accent-violet-ink);
 }
 
-.home-contact__links a[data-member='hamed'] {
+.home-contact__links button[data-member='hamed'] {
   --contact-accent: var(--color-accent-coral-ink);
 }
 
-.home-contact__links a[data-member='shayan'] {
+.home-contact__links button[data-member='shayan'] {
   --contact-accent: var(--color-accent-cyan-ink);
 }
 
-.home-contact__links a:is(:hover, :focus-visible) {
+.home-contact__links button:is(:hover, :focus-visible) {
   border-color: var(--contact-accent);
   color: var(--contact-accent);
   outline-color: var(--contact-accent);
+}
+
+.home-contact__notice:empty {
+  margin: 0;
 }
 
 .home-hero__portraits {

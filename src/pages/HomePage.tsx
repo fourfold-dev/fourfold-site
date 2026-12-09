@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { useState } from 'react'
 import FeaturedProjects from '../components/home/FeaturedProjects.tsx'
 import { homePortraits, team } from '../data/team.ts'
 import { useLanguage, type Language } from '../i18n/language.ts'
@@ -11,27 +12,45 @@ const fa = {
   teamMembers: 'اعضای تیم',
   resumeOf: (name: string) => `رزومهٔ ${name}`,
   contactTitle: 'تماس با تیم',
-  contactText: 'برای ایمیل زدن، یکی از اعضای تیم رو انتخاب کنید.',
-  emailTo: (name: string) => `ایمیل به ${name}`,
+  contactText: 'برای کپی ایمیل، روی اسم یکی از اعضا بزنید.',
+  copyEmail: (name: string) => `کپی ایمیل ${name}`,
+  copied: (name: string) => `ایمیل ${name} کپی شد.`,
+  copyFailed: 'ایمیل کپی نشد. آدرس رو دستی کپی کنید.',
 }
 
 const en: typeof fa = {
   teamMembers: 'Team members',
   resumeOf: (name: string) => `${name}'s résumé`,
   contactTitle: 'Contact the team',
-  contactText: 'To send an email, choose a team member.',
-  emailTo: (name: string) => `Email ${name}`,
+  contactText: 'Select a team member to copy their email address.',
+  copyEmail: (name: string) => `Copy email address for ${name}`,
+  copied: (name: string) => `${name}'s email address was copied.`,
+  copyFailed: 'Could not copy the email address. Copy it manually.',
 }
 
 const translations: Record<Language, typeof fa> = { fa, en }
 
 export default function HomePage() {
   const { language } = useLanguage()
+  const [copyResult, setCopyResult] = useState<{
+    slug: string
+    copied: boolean
+  }>()
   const labels = translations[language]
   const teamText = team[language]
   const membersState = useMembers()
   const members = membersState.status === 'success' ? membersState.members : []
   const contacts = members.filter(({ links }) => links.email)
+  const resultMember = copyResult && getMemberBySlug(contacts, copyResult.slug)
+
+  async function copyEmail(slug: string, email: string) {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopyResult({ slug, copied: true })
+    } catch {
+      setCopyResult({ slug, copied: false })
+    }
+  }
 
   return (
     <main>
@@ -90,16 +109,27 @@ export default function HomePage() {
           <ul className="home-contact__links">
             {contacts.map(({ slug, name, links }) => (
               <li key={slug}>
-                <a
-                  href={`mailto:${links.email}`}
-                  aria-label={labels.emailTo(name)}
+                <button
+                  type="button"
+                  aria-label={labels.copyEmail(name)}
                   data-member={slug}
+                  onClick={() => copyEmail(slug, links.email)}
                 >
                   {name}
-                </a>
+                </button>
               </li>
             ))}
           </ul>
+          <p className="home-contact__notice" role="status">
+            {resultMember &&
+              (copyResult.copied ? (
+                labels.copied(resultMember.name)
+              ) : (
+                <>
+                  {labels.copyFailed} <bdi>{resultMember.links.email}</bdi>
+                </>
+              ))}
+          </p>
         </section>
       )}
     </main>
