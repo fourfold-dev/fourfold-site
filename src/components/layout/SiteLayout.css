@@ -88,6 +88,10 @@
   color: var(--color-text);
 }
 
+.site-footer__linkedin:lang(en) {
+  white-space: nowrap;
+}
+
 .site-footer a:hover {
   color: var(--color-accent-ink);
 }
