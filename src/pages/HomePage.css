@@ -168,6 +168,67 @@
   line-height: 1.25;
 }
 
+.home-hero__source-toggle.ui-button {
+  display: inline-flex;
+  justify-self: center;
+  align-items: center;
+  gap: var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: 0.75rem;
+  background-color: transparent;
+  color: var(--color-text-on-light);
+}
+
+.home-hero__source-toggle:is(:hover, [aria-pressed='true']) {
+  background-color: var(--color-text-on-light);
+  color: var(--color-band);
+}
+
+.home-hero__source-toggle:focus-visible {
+  outline-color: var(--color-text-on-light);
+}
+
+.home-hero__source {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 18%;
+  z-index: 3;
+  display: grid;
+  gap: var(--space-2);
+  padding: clamp(0.375rem, 1.25vw, 0.875rem);
+  border: 1px solid var(--portrait-accent);
+  border-radius: 0.75rem;
+  background-color: var(--color-text-on-light);
+  color: var(--color-band);
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 1vw, 0.875rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-align: start;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-hero__source-file {
+  color: var(--portrait-accent);
+}
+
+.home-hero__source code {
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+.home-hero__portrait:focus-visible .home-hero__source,
+.home-hero__portraits[data-show-source='true'] .home-hero__source {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .home-hero__portrait:hover .home-hero__source {
+    opacity: 1;
+  }
+}
+
 .home-contact {
   padding-block: clamp(2.5rem, 6vw, 4rem);
   text-align: center;

@@ -1,6 +1,7 @@
 import { Outlet, useRouter } from '@tanstack/react-router'
 import { useEffect, useState, type FocusEvent } from 'react'
 import SiteSearch from '../search/SiteSearch'
+import SiteCursor from './SiteCursor.tsx'
 import SiteFooter from './SiteFooter.tsx'
 import SiteHeader from './SiteHeader.tsx'
 import './SiteLayout.css'
@@ -73,6 +74,7 @@ export default function SiteLayout() {
         <SiteFooter />
       </div>
       {searchOpen && <SiteSearch onDismiss={() => setSearchOpen(false)} />}
+      <SiteCursor />
     </>
   )
 }

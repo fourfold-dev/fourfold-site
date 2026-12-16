@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import FeaturedProjects from '../components/home/FeaturedProjects.tsx'
+import Button from '../components/ui/Button.tsx'
 import { homePortraits, team } from '../data/team.ts'
 import { useLanguage, type Language } from '../i18n/language.ts'
 import { getMemberBySlug } from '../lib/members.ts'
@@ -11,6 +12,9 @@ import LatestPosts from '../components/home/LatestPosts.tsx'
 const fa = {
   teamMembers: 'اعضای تیم',
   resumeOf: (name: string) => `رزومهٔ ${name}`,
+  viewSource: 'نمایش کد',
+  hideSource: 'پنهان کردن کد',
+  readSource: 'دیدن کد',
   contactTitle: 'تماس با تیم',
   contactText: 'برای کپی ایمیل، روی اسم یکی از اعضا بزنید.',
   copyEmail: (name: string) => `کپی ایمیل ${name}`,
@@ -21,6 +25,9 @@ const fa = {
 const en: typeof fa = {
   teamMembers: 'Team members',
   resumeOf: (name: string) => `${name}'s résumé`,
+  viewSource: 'View source',
+  hideSource: 'Hide source',
+  readSource: 'Read source',
   contactTitle: 'Contact the team',
   contactText: 'Select a team member to copy their email address.',
   copyEmail: (name: string) => `Copy email address for ${name}`,
@@ -32,6 +39,7 @@ const translations: Record<Language, typeof fa> = { fa, en }
 
 export default function HomePage() {
   const { language } = useLanguage()
+  const [showSource, setShowSource] = useState(false)
   const [copyResult, setCopyResult] = useState<{
     slug: string
     copied: boolean
@@ -60,12 +68,34 @@ export default function HomePage() {
 
           <h1 id="home-title">{teamText.headline}</h1>
           <p>{teamText.description}</p>
+          <Button
+            className="home-hero__source-toggle"
+            aria-label={labels.viewSource}
+            aria-pressed={showSource}
+            aria-controls="home-portraits"
+            onClick={() => setShowSource((visible) => !visible)}
+          >
+            <span aria-hidden="true">{'{ }'}</span>
+            {showSource ? labels.hideSource : labels.viewSource}
+          </Button>
         </div>
 
-        <ul className="home-hero__portraits" aria-label={labels.teamMembers}>
-          {homePortraits.map(({ slug, width, height }) => {
+        <ul
+          id="home-portraits"
+          className="home-hero__portraits"
+          aria-label={labels.teamMembers}
+          data-show-source={showSource}
+        >
+          {homePortraits.map(({ slug, width, height, source, code }) => {
             const member = getMemberBySlug(members, slug)
             const dutyId = `home-portrait-duty-${slug}`
+            const sourceId = `home-portrait-source-${slug}`
+            const description = [
+              member ? dutyId : '',
+              showSource ? sourceId : '',
+            ]
+              .filter(Boolean)
+              .join(' ')
 
             return (
               <li key={slug}>
@@ -74,8 +104,9 @@ export default function HomePage() {
                   params={{ slug }}
                   className="home-hero__portrait"
                   data-member={slug}
+                  data-cursor-label={labels.readSource}
                   aria-label={labels.resumeOf(member?.name ?? slug)}
-                  aria-describedby={member ? dutyId : undefined}
+                  aria-describedby={description || undefined}
                 >
                   <img
                     src={`${import.meta.env.BASE_URL}images/home/${slug}-cut.webp`}
@@ -83,6 +114,15 @@ export default function HomePage() {
                     width={width}
                     height={height}
                   />
+                  <span
+                    className="home-hero__source"
+                    id={sourceId}
+                    dir="ltr"
+                    aria-hidden={!showSource}
+                  >
+                    <span className="home-hero__source-file">{source}</span>
+                    <code>{code}</code>
+                  </span>
                   {member && (
                     <span className="home-hero__badge">
                       <strong>{member.name}</strong>
