@@ -18,8 +18,55 @@ export const team: Record<
 }
 
 export const homePortraits = [
-  { slug: 'shayan', width: 700, height: 819 },
-  { slug: 'fatemeh', width: 503, height: 860 },
-  { slug: 'hamed', width: 571, height: 860 },
-  { slug: 'rozhin', width: 587, height: 860 },
+  {
+    slug: 'shayan',
+    width: 700,
+    height: 819,
+    source: 'MemberPage.tsx',
+    code: [
+      'const { slug } = memberRoute.useParams()',
+      'const membersState = useMembers()',
+      '',
+      'const member = getMemberBySlug(members, slug)',
+      'if (!member) return <NotFoundPage />',
+    ].join('\n'),
+  },
+  {
+    slug: 'fatemeh',
+    width: 503,
+    height: 860,
+    source: 'projects.ts',
+    code: [
+      'export type ProjectsSearch = {',
+      '  q?: string',
+      '  member?: string',
+      '  tag?: Tag',
+      '}',
+    ].join('\n'),
+  },
+  {
+    slug: 'hamed',
+    width: 571,
+    height: 860,
+    source: 'siteSearch.ts',
+    code: [
+      'const phrase = normalize(query)',
+      'if (!phrase) return items.filter(',
+      "  ({ category }) => category === 'page',",
+      ')',
+    ].join('\n'),
+  },
+  {
+    slug: 'rozhin',
+    width: 587,
+    height: 860,
+    source: 'router.ts',
+    code: [
+      'const memberRoute = createRoute({',
+      '  getParentRoute: () => rootRoute,',
+      "  path: '/team/$slug',",
+      '  component: MemberPage,',
+      '})',
+    ].join('\n'),
+  },
 ]
