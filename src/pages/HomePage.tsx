@@ -14,7 +14,7 @@ const fa = {
   resumeOf: (name: string) => `رزومهٔ ${name}`,
   viewSource: 'نمایش کد',
   hideSource: 'پنهان کردن کد',
-  readSource: 'دیدن کد',
+  openResume: 'مشاهدهٔ رزومه',
   contactTitle: 'تماس با تیم',
   contactText: 'برای کپی ایمیل، روی اسم یکی از اعضا بزنید.',
   copyEmail: (name: string) => `کپی ایمیل ${name}`,
@@ -27,7 +27,7 @@ const en: typeof fa = {
   resumeOf: (name: string) => `${name}'s résumé`,
   viewSource: 'View source',
   hideSource: 'Hide source',
-  readSource: 'Read source',
+  openResume: 'View résumé',
   contactTitle: 'Contact the team',
   contactText: 'Select a team member to copy their email address.',
   copyEmail: (name: string) => `Copy email address for ${name}`,
@@ -81,7 +81,7 @@ export default function HomePage() {
             className="home-hero__source-toggle"
             aria-label={labels.viewSource}
             aria-pressed={showSource}
-            aria-controls="home-portraits"
+            aria-controls="home-portraits home-readable-source"
             onClick={() => setShowSource((visible) => !visible)}
           >
             <span aria-hidden="true">{'{ }'}</span>
@@ -108,13 +108,12 @@ export default function HomePage() {
               .join(' ')
 
             return (
-              <li key={slug}>
+              <li key={slug} className="home-hero__member" data-member={slug}>
                 <Link
                   to="/team/$slug"
                   params={{ slug }}
                   className="home-hero__portrait"
-                  data-member={slug}
-                  data-cursor-label={labels.readSource}
+                  data-cursor-label={labels.openResume}
                   aria-label={labels.resumeOf(member?.name ?? slug)}
                   aria-describedby={description || undefined}
                 >
@@ -156,6 +155,27 @@ export default function HomePage() {
               </li>
             )
           })}
+        </ul>
+
+        <ul
+          id="home-readable-source"
+          className="home-hero__readable-source"
+          aria-label={labels.viewSource}
+          hidden={!showSource}
+        >
+          {showSource &&
+            homePortraits.map(({ slug, source, code }) => (
+              <li key={slug} className="home-hero__member" data-member={slug}>
+                <strong>{getMemberBySlug(members, slug)?.name ?? slug}</strong>
+                <pre dir="ltr">
+                  <code>
+                    <span className="home-hero__source-file">{`// ${source}`}</span>
+                    {'\n'}
+                    {code}
+                  </code>
+                </pre>
+              </li>
+            ))}
         </ul>
       </section>
       <FeaturedProjects members={members} />
