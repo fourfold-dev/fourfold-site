@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useState, type CSSProperties, type PointerEvent } from 'react'
 import FeaturedProjects from '../components/home/FeaturedProjects.tsx'
 import Button from '../components/ui/Button.tsx'
 import { homePortraits, team } from '../data/team.ts'
@@ -36,6 +36,15 @@ const en: typeof fa = {
 }
 
 const translations: Record<Language, typeof fa> = { fa, en }
+
+function moveSourceLens(event: PointerEvent<HTMLSpanElement>) {
+  if (event.pointerType === 'touch') return
+
+  const portrait = event.currentTarget
+  const { left, top } = portrait.getBoundingClientRect()
+  portrait.style.setProperty('--source-x', `${event.clientX - left}px`)
+  portrait.style.setProperty('--source-y', `${event.clientY - top}px`)
+}
 
 export default function HomePage() {
   const { language } = useLanguage()
@@ -88,6 +97,7 @@ export default function HomePage() {
         >
           {homePortraits.map(({ slug, width, height, source, code }) => {
             const member = getMemberBySlug(members, slug)
+            const imageUrl = `${import.meta.env.BASE_URL}images/home/${slug}-cut.webp`
             const dutyId = `home-portrait-duty-${slug}`
             const sourceId = `home-portrait-source-${slug}`
             const description = [
@@ -108,20 +118,33 @@ export default function HomePage() {
                   aria-label={labels.resumeOf(member?.name ?? slug)}
                   aria-describedby={description || undefined}
                 >
-                  <img
-                    src={`${import.meta.env.BASE_URL}images/home/${slug}-cut.webp`}
-                    alt=""
-                    width={width}
-                    height={height}
-                  />
                   <span
-                    className="home-hero__source"
-                    id={sourceId}
-                    dir="ltr"
-                    aria-hidden={!showSource}
+                    className="home-hero__portrait-art"
+                    style={
+                      {
+                        '--portrait-image': `url("${imageUrl}")`,
+                      } as CSSProperties
+                    }
+                    onPointerMove={moveSourceLens}
                   >
-                    <span className="home-hero__source-file">{source}</span>
-                    <code>{code}</code>
+                    <img src={imageUrl} alt="" width={width} height={height} />
+                    <span
+                      className="home-hero__source"
+                      dir="ltr"
+                      aria-hidden={!showSource}
+                    >
+                      {Array.from({ length: 6 }, (_, index) => (
+                        <code
+                          key={index}
+                          id={index === 0 ? sourceId : undefined}
+                          aria-hidden={index > 0}
+                        >
+                          <span className="home-hero__source-file">{`// ${source}`}</span>
+                          {'\n'}
+                          {code}
+                        </code>
+                      ))}
+                    </span>
                   </span>
                   {member && (
                     <span className="home-hero__badge">
