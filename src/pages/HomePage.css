@@ -430,7 +430,7 @@
   display: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1024px), (hover: none) {
   .home-hero__portraits[data-show-source='true'] .home-hero__source {
     display: none;
   }
@@ -438,7 +438,8 @@
   .home-hero__readable-source:not([hidden]) {
     display: grid;
     gap: var(--space-3);
-    margin: var(--space-6) var(--space-4);
+    inline-size: min(64rem, 100% - 2 * var(--space-4));
+    margin: var(--space-6) auto;
     padding: 0;
     list-style: none;
   }
