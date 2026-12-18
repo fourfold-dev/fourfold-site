@@ -1,5 +1,7 @@
 import type { Language } from '../i18n/language'
 
+export const teamEmail = 'Fourfold.dev@gmail.com'
+
 export const team: Record<
   Language,
   { name: string; headline: string; description: string }

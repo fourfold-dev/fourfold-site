@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useState, type CSSProperties, type PointerEvent } from 'react'
 import FeaturedProjects from '../components/home/FeaturedProjects.tsx'
 import Button from '../components/ui/Button.tsx'
-import { homePortraits, team } from '../data/team.ts'
+import { homePortraits, team, teamEmail } from '../data/team.ts'
 import { useLanguage, type Language } from '../i18n/language.ts'
 import { getMemberBySlug } from '../lib/members.ts'
 import { useMembers } from '../lib/useMembers.ts'
@@ -16,7 +16,9 @@ const fa = {
   hideSource: 'پنهان کردن کد',
   openResume: 'مشاهدهٔ رزومه',
   contactTitle: 'تماس با تیم',
-  contactText: 'برای کپی ایمیل، روی اسم یکی از اعضا بزنید.',
+  contactText: 'برای تماس مستقیم با هر عضو، روی اسمش بزنید تا ایمیلش کپی شود.',
+  copyTeamEmail: 'کپی ایمیل تیم',
+  teamEmailCopied: 'ایمیل تیم کپی شد.',
   copyEmail: (name: string) => `کپی ایمیل ${name}`,
   copied: (name: string) => `ایمیل ${name} کپی شد.`,
   copyFailed: 'ایمیل کپی نشد. آدرس رو دستی کپی کنید.',
@@ -29,7 +31,9 @@ const en: typeof fa = {
   hideSource: 'Hide source',
   openResume: 'View résumé',
   contactTitle: 'Contact the team',
-  contactText: 'Select a team member to copy their email address.',
+  contactText: 'For individual inquiries, select a member to copy their email.',
+  copyTeamEmail: 'Copy team email',
+  teamEmailCopied: 'The team email address was copied.',
   copyEmail: (name: string) => `Copy email address for ${name}`,
   copied: (name: string) => `${name}'s email address was copied.`,
   copyFailed: 'Could not copy the email address. Copy it manually.',
@@ -50,7 +54,7 @@ export default function HomePage() {
   const { language } = useLanguage()
   const [showSource, setShowSource] = useState(false)
   const [copyResult, setCopyResult] = useState<{
-    slug: string
+    slug?: string
     copied: boolean
   }>()
   const labels = translations[language]
@@ -58,9 +62,14 @@ export default function HomePage() {
   const membersState = useMembers()
   const members = membersState.status === 'success' ? membersState.members : []
   const contacts = members.filter(({ links }) => links.email)
-  const resultMember = copyResult && getMemberBySlug(contacts, copyResult.slug)
+  const resultMember =
+    copyResult?.slug && getMemberBySlug(contacts, copyResult.slug)
+  const copiedMessage = resultMember
+    ? labels.copied(resultMember.name)
+    : labels.teamEmailCopied
+  const attemptedEmail = resultMember ? resultMember.links.email : teamEmail
 
-  async function copyEmail(slug: string, email: string) {
+  async function copyEmail(email: string, slug?: string) {
     try {
       await navigator.clipboard.writeText(email)
       setCopyResult({ slug, copied: true })
@@ -81,7 +90,7 @@ export default function HomePage() {
             className="home-hero__source-toggle"
             aria-label={labels.viewSource}
             aria-pressed={showSource}
-            aria-controls="home-portraits home-readable-source"
+            aria-controls="home-portraits"
             onClick={() => setShowSource((visible) => !visible)}
           >
             <span aria-hidden="true">{'{ }'}</span>
@@ -156,65 +165,54 @@ export default function HomePage() {
             )
           })}
         </ul>
-
-        <ul
-          id="home-readable-source"
-          className="home-hero__readable-source"
-          aria-label={labels.viewSource}
-          hidden={!showSource}
-        >
-          {showSource &&
-            homePortraits.map(({ slug, source, code }) => (
-              <li key={slug} className="home-hero__member" data-member={slug}>
-                <strong>{getMemberBySlug(members, slug)?.name ?? slug}</strong>
-                <pre dir="ltr">
-                  <code>
-                    <span className="home-hero__source-file">{`// ${source}`}</span>
-                    {'\n'}
-                    {code}
-                  </code>
-                </pre>
-              </li>
-            ))}
-        </ul>
       </section>
       <FeaturedProjects members={members} />
 
       <LatestPosts members={members} />
 
-      {contacts.length > 0 && (
-        <section
-          className="site-container home-contact"
-          aria-labelledby="team-contact-title"
+      <section
+        className="site-container home-contact"
+        aria-labelledby="team-contact-title"
+      >
+        <h2 id="team-contact-title">{labels.contactTitle}</h2>
+        <button
+          className="home-contact__team-email"
+          type="button"
+          aria-label={`${labels.copyTeamEmail} (${teamEmail})`}
+          onClick={() => copyEmail(teamEmail)}
         >
-          <h2 id="team-contact-title">{labels.contactTitle}</h2>
-          <p>{labels.contactText}</p>
-          <ul className="home-contact__links">
-            {contacts.map(({ slug, name, links }) => (
-              <li key={slug}>
-                <button
-                  type="button"
-                  aria-label={labels.copyEmail(name)}
-                  data-member={slug}
-                  onClick={() => copyEmail(slug, links.email)}
-                >
-                  {name}
-                </button>
-              </li>
-            ))}
-          </ul>
-          <p className="home-contact__notice" role="status">
-            {resultMember &&
-              (copyResult.copied ? (
-                labels.copied(resultMember.name)
-              ) : (
-                <>
-                  {labels.copyFailed} <bdi>{resultMember.links.email}</bdi>
-                </>
+          <bdi>{teamEmail}</bdi>
+        </button>
+        {contacts.length > 0 && (
+          <>
+            <p>{labels.contactText}</p>
+            <ul className="home-contact__links">
+              {contacts.map(({ slug, name, links }) => (
+                <li key={slug}>
+                  <button
+                    type="button"
+                    aria-label={labels.copyEmail(name)}
+                    data-member={slug}
+                    onClick={() => copyEmail(links.email, slug)}
+                  >
+                    {name}
+                  </button>
+                </li>
               ))}
-          </p>
-        </section>
-      )}
+            </ul>
+          </>
+        )}
+        <p className="home-contact__notice" role="status">
+          {copyResult &&
+            (copyResult.copied ? (
+              copiedMessage
+            ) : (
+              <>
+                {labels.copyFailed} <bdi>{attemptedEmail}</bdi>
+              </>
+            ))}
+        </p>
+      </section>
     </main>
   )
 }

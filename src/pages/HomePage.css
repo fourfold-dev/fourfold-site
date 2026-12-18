@@ -273,6 +273,7 @@
   list-style: none;
 }
 
+.home-contact__team-email,
 .home-contact__links button {
   --contact-accent: var(--color-accent-ink);
 
@@ -289,6 +290,24 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+}
+
+.home-contact__team-email {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-block: var(--space-4);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+  border-color: var(--contact-accent);
+  color: var(--contact-accent);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.home-contact__team-email:is(:hover, :focus-visible) {
+  background-color: var(--contact-accent);
+  color: var(--color-background);
+  outline-color: var(--contact-accent);
 }
 
 .home-contact__links button[data-member='rozhin'] {
@@ -426,44 +445,9 @@
   }
 }
 
-.home-hero__readable-source {
-  display: none;
-}
-
-@media (max-width: 1024px), (hover: none) {
-  .home-hero__portraits[data-show-source='true'] .home-hero__source {
+@media (max-width: 1024px), (hover: none), (pointer: coarse) {
+  .home-hero__source-toggle.ui-button,
+  .home-hero__source {
     display: none;
-  }
-
-  .home-hero__readable-source:not([hidden]) {
-    display: grid;
-    gap: var(--space-3);
-    inline-size: min(64rem, 100% - 2 * var(--space-4));
-    margin: var(--space-6) auto;
-    padding: 0;
-    list-style: none;
-  }
-
-  .home-hero__readable-source li {
-    min-inline-size: 0;
-    padding: var(--space-3);
-    border-radius: 0.75rem;
-    background-color: var(--color-text-on-light);
-    color: var(--color-band);
-  }
-
-  .home-hero__readable-source pre {
-    margin: var(--space-2) 0 0;
-    color: var(--portrait-accent);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    line-height: 1.5;
-    text-align: start;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  .home-hero__readable-source code {
-    font: inherit;
   }
 }
