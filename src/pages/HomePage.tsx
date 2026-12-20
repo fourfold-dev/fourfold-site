@@ -55,6 +55,7 @@ export default function HomePage() {
   const [showSource, setShowSource] = useState(false)
   const [copyResult, setCopyResult] = useState<{
     slug?: string
+    email: string
     copied: boolean
   }>()
   const labels = translations[language]
@@ -67,14 +68,13 @@ export default function HomePage() {
   const copiedMessage = resultMember
     ? labels.copied(resultMember.name)
     : labels.teamEmailCopied
-  const attemptedEmail = resultMember ? resultMember.links.email : teamEmail
 
   async function copyEmail(email: string, slug?: string) {
     try {
       await navigator.clipboard.writeText(email)
-      setCopyResult({ slug, copied: true })
+      setCopyResult({ slug, email, copied: true })
     } catch {
-      setCopyResult({ slug, copied: false })
+      setCopyResult({ slug, email, copied: false })
     }
   }
 
@@ -208,7 +208,7 @@ export default function HomePage() {
               copiedMessage
             ) : (
               <>
-                {labels.copyFailed} <bdi>{attemptedEmail}</bdi>
+                {labels.copyFailed} <bdi>{copyResult.email}</bdi>
               </>
             ))}
         </p>
