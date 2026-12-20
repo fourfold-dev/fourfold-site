@@ -54,7 +54,7 @@ export default function HomePage() {
   const { language } = useLanguage()
   const [showSource, setShowSource] = useState(false)
   const [copyResult, setCopyResult] = useState<{
-    slug?: string
+    member?: { slug: string; name: string }
     email: string
     copied: boolean
   }>()
@@ -63,18 +63,22 @@ export default function HomePage() {
   const membersState = useMembers()
   const members = membersState.status === 'success' ? membersState.members : []
   const contacts = members.filter(({ links }) => links.email)
-  const resultMember =
-    copyResult?.slug && getMemberBySlug(contacts, copyResult.slug)
-  const copiedMessage = resultMember
-    ? labels.copied(resultMember.name)
+  const copiedMember = copyResult?.member
+  const copiedMessage = copiedMember
+    ? labels.copied(
+        getMemberBySlug(members, copiedMember.slug)?.name ?? copiedMember.name,
+      )
     : labels.teamEmailCopied
 
-  async function copyEmail(email: string, slug?: string) {
+  async function copyEmail(
+    email: string,
+    member?: { slug: string; name: string },
+  ) {
     try {
       await navigator.clipboard.writeText(email)
-      setCopyResult({ slug, email, copied: true })
+      setCopyResult({ member, email, copied: true })
     } catch {
-      setCopyResult({ slug, email, copied: false })
+      setCopyResult({ member, email, copied: false })
     }
   }
 
@@ -193,7 +197,7 @@ export default function HomePage() {
                     type="button"
                     aria-label={labels.copyEmail(name)}
                     data-member={slug}
-                    onClick={() => copyEmail(links.email, slug)}
+                    onClick={() => copyEmail(links.email, { slug, name })}
                   >
                     {name}
                   </button>
