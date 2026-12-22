@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "who-we-are",
+    "number": 0,
+    "title": "ما کی هستیم؟",
+    "summary": "چهار نفر با چهار مسیر متفاوت، که یه پروژه کنار هم نشوندشون، و حالا می‌خوان درباره‌ی اتفاق‌های دنیای تکنولوژی با هم حرف بزنن.",
+    "description": "در اپیزود صفر خودمان را معرفی می‌کنیم، می‌گوییم چطور در بوت‌کمپ کنار هم رسیدیم، و این پادکست قرار است چه باشد.",
+    "speakers": ["fatemeh", "rozhin", "hamed", "shayan"],
+    "tags": ["team", "bootcamp"],
+    "date": "2027-01-08",
+    "audio": {
+      "url": "https://storage.example/podcast/episode-00.mp3",
+      "durationSeconds": 450
+    },
+    "sources": []
+  },
+  {
+    "slug": "tanstack-npm-supply-chain-attack",
+    "number": 1,
+    "title": "حملهٔ زنجیرهٔ تأمین npm به TanStack",
+    "summary": "اتفاقی که شش دقیقه طول کشید: یکی از کتابخانه‌هایی که سایت ما با آن ساخته شده، بدون دزدیده شدن حتی یک رمز هک شد.",
+    "description": "حملهٔ زنجیرهٔ تأمین npm به TanStack در مه ۲۰۲۶: چه اتفاقی افتاد، چطور کار کرد، و برای تیم کوچکی مثل ما که با همین کتابخانه‌ها سایت می‌سازد چه معنایی دارد.",
+    "speakers": ["fatemeh", "rozhin", "hamed", "shayan"],
+    "tags": ["npm", "security", "supply-chain"],
+    "date": "2027-01-15",
+    "sources": [
+      {
+        "site": "TanStack Blog",
+        "title": "Postmortem: TanStack npm supply-chain compromise",
+        "url": "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem"
+      }
+    ]
+  }
+]
