@@ -98,5 +98,4 @@ export type Episode = {
   date: string
   audio?: EpisodeAudio
   sources: EpisodeSource[]
-  transcript: TranscriptLine[]
 }
