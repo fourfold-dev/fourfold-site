@@ -69,3 +69,34 @@ export type Post = {
   category?: string
   date: string
 }
+
+export type TranscriptLine = {
+  speaker: string
+  startSeconds: number
+  text: string
+}
+
+export type EpisodeSource = {
+  site: string
+  title: string
+  url: string
+}
+
+export type EpisodeAudio = {
+  url: string
+  durationSeconds: number
+}
+
+export type Episode = {
+  slug: string
+  number: number
+  title: string
+  summary: string
+  description: string
+  speakers: string[]
+  tags: string[]
+  date: string
+  audio?: EpisodeAudio
+  sources: EpisodeSource[]
+  transcript: TranscriptLine[]
+}
